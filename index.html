@@ -182,6 +182,20 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
  .mbar.on{transform:none}.mbar small{display:block;color:var(--soft);font-size:13px}.mbar b{font-family:Fredoka;font-size:26px;color:var(--ink)}
  .mbar button{background:#1f6fc4;color:#fff;border:0;border-radius:999px;min-height:52px;padding:0 26px;font-weight:800;font-size:17px;cursor:pointer}.mbar button:disabled{opacity:.45}
  footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:-4px -4px 16px;padding:4px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #1d2b4f;background:#fff;color:#1d2b4f;font-weight:800;cursor:pointer;font-size:15px}
+.tabs button[aria-selected=true]{background:#1d2b4f;color:#fff}
+.tab[hidden]{display:none}
+.ctabs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:6px;scrollbar-width:thin}
+.ctabs button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:#fff;color:#1d2b4f;font-weight:700;font-size:14px;cursor:pointer}
+.ctabs button[aria-pressed=true]{border-color:#1d2b4f;background:#bfe3fa}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;max-height:310px;overflow-y:auto;padding:2px}
+.cb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 6px;border:2px solid var(--line);border-radius:16px;background:#fff;color:#1d2b4f;cursor:pointer;font-size:12px;font-weight:700;line-height:1.15;text-align:center;transition:transform .15s}
+.cb svg{width:44px;height:44px}
+.cb small{color:var(--soft);font-weight:600;font-size:11px}
+.cb:active{transform:scale(.94)}.cb:disabled{opacity:.4;cursor:not-allowed}
+.mine:empty::after{content:"Nenhuma ainda. Escolha abaixo.";color:var(--soft);font-size:14px}
 /* ===== direção de arte: detalhes no estilo do logo ===== */
 .stage{background:radial-gradient(60% 55% at 50% 62%,#e6f5ff 0,rgba(230,245,255,0) 70%)}
 .over h1{color:#1f6fc4;text-shadow:0 .06em 0 #1d2b4f;letter-spacing:-.5px}
@@ -250,23 +264,36 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
       <div class="drag" id="dragHint">Arraste para girar</div>
     </div>
     <div class="panel">
-      <div class="group"><label class="lbl" for="word">Nome ou palavra</label><input type="text" id="word" maxlength="14" value="BEADZ" autocomplete="off"><p class="hint" id="wordHint"></p></div>
-      <div class="group"><span class="lbl">Contas especiais</span><div class="chips" id="charmAdd"></div><div class="mine" id="charmMine"></div><p class="hint" id="charmHint"></p></div>
-      <div class="row group">
-        <div><label class="lbl" for="wrist">Pulso (cm)</label><input type="number" id="wrist" min="11" max="24" step="0.5" value="16" inputmode="decimal"></div>
-        <div><span class="lbl">Caimento</span><div class="chips" id="fits"></div></div>
+      <div class="tabs" role="tablist" id="tabs">
+        <button role="tab" data-t="nome" aria-selected="true">Nome</button>
+        <button role="tab" data-t="especiais" aria-selected="false">Especiais</button>
+        <button role="tab" data-t="contas" aria-selected="false">Contas</button>
+        <button role="tab" data-t="acab" aria-selected="false">Acabamento</button>
+      </div>
+      <div class="tab" data-t="nome">
+        <div class="group"><label class="lbl" for="word">Nome, palavra ou número</label><input type="text" id="word" maxlength="14" value="BEADZ" autocomplete="off"><p class="hint" id="wordHint"></p></div>
+        <div class="row group">
+          <div><label class="lbl" for="wrist">Pulso (cm)</label><input type="number" id="wrist" min="11" max="24" step="0.5" value="16" inputmode="decimal"></div>
+          <div><span class="lbl">Caimento</span><div class="chips" id="fits"></div></div>
+        </div>
+        <div class="group"><span class="lbl">Letras</span><div class="chips" id="lstyles"></div></div>
+      </div>
+      <div class="tab" data-t="especiais" hidden>
+        <div class="group"><span class="lbl">Na sua pulseira</span><div class="mine" id="charmMine"></div></div>
+        <div class="ctabs" id="charmTabs"></div>
+        <div class="cgrid" id="charmAdd"></div>
+        <p class="hint" id="charmHint"></p>
+      </div>
+      <div class="tab" data-t="contas" hidden>
+        <div class="group"><span class="lbl">Cores</span><div class="chips" id="pals"></div></div>
+        <div class="group"><span class="lbl">Formato</span><div class="chips" id="shapes"></div></div>
+        <div class="group"><span class="lbl">Tamanho</span><div class="chips" id="sizes"></div></div>
+      </div>
+      <div class="tab" data-t="acab" hidden>
+        <div class="group"><span class="lbl">Acabamento</span><div class="chips" id="fins"></div><p class="hint" id="finHint"></p></div>
+        <div class="group"><span class="lbl">Fechamento</span><div class="chips" id="clasps"></div></div>
       </div>
       <div class="fit" id="fitBox" aria-live="polite"></div>
-      <div class="group"><span class="lbl">Cores</span><div class="chips" id="pals"></div></div>
-      <div class="group"><span class="lbl">Formato das contas</span><div class="chips" id="shapes"></div></div>
-      <div class="row group">
-        <div><span class="lbl">Tamanho</span><div class="chips" id="sizes"></div></div>
-        <div><span class="lbl">Letras</span><div class="chips" id="lstyles"></div></div>
-      </div>
-      <div class="row group">
-        <div><span class="lbl">Acabamento</span><div class="chips" id="fins"></div></div>
-        <div><span class="lbl">Fechamento</span><div class="chips" id="clasps"></div></div>
-      </div>
       <div class="price"><div><small>Preço estimado</small><b class="big" id="total" aria-live="polite">R$ 0,00</b><small id="each"></small></div>
         <div><small>Quantidade</small><div class="stepper"><button id="minus" aria-label="Menos uma">−</button><b id="qty" style="font-size:22px">1</b><button id="plus" aria-label="Mais uma">+</button></div></div></div>
       <button class="add" id="add">Adicionar ao carrinho</button>
@@ -406,25 +433,119 @@ const CLASP={elastico:{n:'Elástico',mm:0},fecho:{n:'Com fecho',mm:12}}; // comp
 const LETTER_MM=7;   // largura de cada letra ao longo do fio
 const MIN_BEADS=4;   // contas lisas mínimas
 const WRIST_MIN=11,WRIST_MAX=24;
-const CHARMS={ // contas especiais: largura no fio (mm) e cor
- smile:{n:'Smile',mm:12,c:'#cfeaff'},coracao:{n:'Coração',mm:12,c:'#ff6fae'},estrela:{n:'Estrela',mm:12,c:'#ffcf3f'},
- flor:{n:'Flor',mm:13,c:'#ffffff'},nuvem:{n:'Nuvem',mm:14,c:'#ffffff'}};
+// ===== Catálogo de peças =====
+// Contornos das peças em coordenadas de -1 a 1 (y para baixo, como no SVG).
+const SIL=(()=>{
+ const polar=(f,N=96,sy=1,rot=0)=>Array.from({length:N},(_,i)=>{const a=i/N*Math.PI*2;const r=f(a);return[r*Math.cos(a+rot),r*Math.sin(a+rot)*sy]});
+ const up=-Math.PI/2;
+ const heart=Array.from({length:96},(_,i)=>{const t=i/96*Math.PI*2;return[16*Math.sin(t)**3/17,-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17+.12]});
+ const star=Array.from({length:10},(_,i)=>{const a=up+i*Math.PI/5,r=i%2?.47:1;return[r*Math.cos(a),r*Math.sin(a)+.08]});
+ const moon=(()=>{const o=[],c=[.42,-.18],ri=.82;for(let i=0;i<=120;i++){const a=.95+i/120*(2*Math.PI-1.9)+Math.atan2(c[1],c[0]);const p=[Math.cos(a),Math.sin(a)];if(Math.hypot(p[0]-c[0],p[1]-c[1])>=ri)o.push(p)}
+  const inn=[];for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;const p=[c[0]+ri*Math.cos(a),c[1]+ri*Math.sin(a)];if(Math.hypot(p[0],p[1])<=1)inn.push([p,Math.atan2(p[1]-c[1],p[0]-c[0])])}
+  const ang0=Math.atan2(o[o.length-1][1]-c[1],o[o.length-1][0]-c[0]);
+  inn.sort((a,b)=>{const d=x=>((ang0-x)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);return d(a[1])-d(b[1])});
+  return o.concat(inn.map(x=>x[0]))})();
+ const arch=(r1,r2,cy)=>{const o=[];for(let i=0;i<=48;i++){const a=Math.PI+i/48*Math.PI;o.push([r1*Math.cos(a),cy+r1*Math.sin(a)])}for(let i=48;i>=0;i--){const a=Math.PI+i/48*Math.PI;o.push([r2*Math.cos(a),cy+r2*Math.sin(a)])}return o};
+ const slice=(()=>{const o=[];for(let i=0;i<=48;i++){const a=i/48*Math.PI;o.push([Math.cos(a),-.35+Math.sin(a)*1.1])}return o})();
+ const mush=(()=>{const o=[];for(let i=0;i<=40;i++){const a=Math.PI+i/40*Math.PI;o.push([Math.cos(a),.12+Math.sin(a)*.95])}o.push([.36,.12],[.4,.95],[-.4,.95],[-.36,.12]);return o})();
+ const bolt=[[.2,-1],[-.55,.12],[-.05,.12],[-.28,1],[.6,-.22],[.08,-.22],[.36,-1]];
+ return{
+  circle:polar(()=>1),rounded:polar(a=>1/Math.pow(Math.abs(Math.cos(a))**4+Math.abs(Math.sin(a))**4,.25)*.92),
+  heart,star,moon,bolt,mush,slice,rainbow:arch(1,.42,.42),
+  cloud:polar(a=>.8+.2*Math.abs(Math.sin(3*a+.5)),96,.78),
+  flower:polar(a=>.58+.42*Math.abs(Math.cos(2.5*(a-up))),120),
+  clover:polar(a=>.5+.5*Math.abs(Math.cos(2*a+Math.PI/2))**.7,120,1,Math.PI/4),
+  sun:polar(a=>.82+.18*Math.abs(Math.cos(6*a)),144),
+  butterfly:polar(a=>.4+.6*Math.abs(Math.sin(2*a))**.55,120,.9),
+  cat:polar(a=>{let r=.84;[-Math.PI*.28,-Math.PI*.72].forEach(e=>{const d=Math.abs(a-(e+2*Math.PI)%(2*Math.PI));r+=.32*Math.max(0,1-Math.min(d,2*Math.PI-d)/.32)});return r},144,1),
+  egg:polar(a=>1-.26*Math.max(0,Math.sin(a)),96),
+  shell:polar(a=>(1-.3*Math.max(0,Math.sin(a)))*(1-.07*Math.abs(Math.cos(4.5*(a-up)))),144)
+ };
+})();
+const silPath=k=>'M'+SIL[k].map(p=>(p[0]*48).toFixed(1)+' '+(p[1]*48).toFixed(1)).join('L')+'Z';
+const NV='#1d2b4f',SW='stroke="#1d2b4f" stroke-linejoin="round" stroke-linecap="round"';
+const eyes=(y=-6,dx=13)=>`<ellipse cx="${-dx}" cy="${y}" rx="4.5" ry="6.5" fill="${NV}"/><ellipse cx="${dx}" cy="${y}" rx="4.5" ry="6.5" fill="${NV}"/>`;
+const cheeks=(y=10,dx=26)=>`<ellipse cx="${-dx}" cy="${y}" rx="7" ry="4" fill="#ff8fb8"/><ellipse cx="${dx}" cy="${y}" rx="7" ry="4" fill="#ff8fb8"/>`;
+const grin=(y=4,w=20)=>`<path d="M${-w} ${y}Q0 ${y+w*1.2} ${w} ${y}" fill="none" ${SW} stroke-width="6"/>`;
+const glyph=(t,fs=50,col='#ffe57a',y=17)=>`<text x="0" y="${y}" text-anchor="middle" font-family="'Apple Symbols','Segoe UI Symbol','DejaVu Sans',sans-serif" font-size="${fs}" font-weight="700" fill="${col}">${t}&#xFE0E;</text>`;
+const SIGNOS=[['aries','Áries','&#9800;'],['touro','Touro','&#9801;'],['gemeos','Gêmeos','&#9802;'],['cancer','Câncer','&#9803;'],['leao','Leão','&#9804;'],['virgem','Virgem','&#9805;'],['libra','Libra','&#9806;'],['escorpiao','Escorpião','&#9807;'],['sagitario','Sagitário','&#9808;'],['capricornio','Capricórnio','&#9809;'],['aquario','Aquário','&#9810;'],['peixes','Peixes','&#9811;']];
+// n: nome · cat: aba · mm: largura no fio · th: espessura · sil: contorno · f: cor · det: desenho do rosto · fil: filamento sugerido
+const CHARMS={
+ smile:{n:'Smile',cat:'fofos',mm:12,th:5,sil:'circle',f:'#bfe3fa',det:eyes()+cheeks()+grin(),fil:'PLA azul bebê + rosto em PLA preto (troca de cor na última camada)'},
+ piscadinha:{n:'Piscadinha',cat:'fofos',mm:12,th:5,sil:'circle',f:'#ffe57a',det:`<path d="M-19 -6h12" ${SW} stroke-width="5.5"/><ellipse cx="13" cy="-6" rx="4.5" ry="6.5" fill="${NV}"/>`+cheeks()+grin(),fil:'PLA amarelo + rosto em PLA preto'},
+ apaixonado:{n:'Apaixonado',cat:'fofos',mm:12,th:5,sil:'circle',f:'#ffd6e8',det:`<path d="M-13 -1c-9-6-10-12-6-15 3-2 6 0 6 2 0-2 3-4 6-2 4 3 3 9-6 15z" fill="#ff5d8f"/><path d="M13 -1c-9-6-10-12-6-15 3-2 6 0 6 2 0-2 3-4 6-2 4 3 3 9-6 15z" fill="#ff5d8f"/>`+grin(8,18),fil:'PLA rosa + detalhes em PLA vermelho e preto'},
+ coracao:{n:'Coração',cat:'fofos',mm:12,th:5,sil:'heart',f:'#ff6fae',det:`<ellipse cx="-17" cy="-14" rx="7" ry="4.5" fill="#fff" transform="rotate(-30 -17 -14)"/>`,fil:'PLA rosa'},
+ estrela:{n:'Estrela',cat:'ceu',mm:12,th:5,sil:'star',f:'#ffcf3f',det:'',fil:'PLA amarelo ou Silk dourado'},
+ nuvem:{n:'Nuvem',cat:'ceu',mm:14,th:5,sil:'cloud',f:'#ffffff',det:`<path d="M-17 2q5 5 10 0M7 2q5 5 10 0" fill="none" ${SW} stroke-width="4"/>`+cheeks(9,24),fil:'PLA branco'},
+ arcoiris:{n:'Arco-íris',cat:'ceu',mm:14,th:4.5,sil:'rainbow',f:'#ff5d73',det:`<path d="M-37 20a37 37 0 0 1 74 0" fill="none" stroke="#ffd45c" stroke-width="9"/><path d="M-28 20a28 28 0 0 1 56 0" fill="none" stroke="#7ee0a8" stroke-width="9"/>`,fil:'PLA multicolor (rainbow) ou troca de cor por camada'},
+ lua:{n:'Lua',cat:'ceu',mm:12,th:5,sil:'moon',f:'#ffe57a',det:`<path d="M-30 -2q3 4 7 0" fill="none" ${SW} stroke-width="3.5"/><ellipse cx="-30" cy="9" rx="5" ry="3" fill="#ff8fb8"/>`,fil:'PLA amarelo claro ou brilha no escuro'},
+ sol:{n:'Sol',cat:'ceu',mm:13,th:5,sil:'sun',f:'#ffd45c',det:eyes(-5,11)+cheeks(8,22)+grin(4,15),fil:'PLA amarelo + rosto em PLA preto'},
+ planeta:{n:'Planeta',cat:'ceu',mm:12,th:5,sil:'circle',f:'#b9a2ff',det:`<ellipse cx="0" cy="0" rx="46" ry="11" fill="none" stroke="#ffe57a" stroke-width="7" transform="rotate(-18)"/><circle cx="-14" cy="-18" r="6" fill="#dcd0ff"/>`,fil:'PLA lilás + anel em Silk dourado'},
+ raio:{n:'Raio',cat:'ceu',mm:12,th:4.5,sil:'bolt',f:'#ffd45c',det:'',fil:'PLA amarelo'},
+ gatinho:{n:'Gatinho',cat:'bichinhos',mm:13,th:5,sil:'cat',f:'#ffffff',det:eyes(2,14)+cheeks(14,26)+`<path d="M-7 12q7 6 14 0" fill="none" ${SW} stroke-width="4"/><path d="M-3 7h6l-3 3z" fill="#ff8fb8"/>`,fil:'PLA branco + rosto em PLA preto'},
+ patinha:{n:'Patinha',cat:'bichinhos',mm:12,th:5,sil:'circle',f:'#ffd6e8',det:`<ellipse cx="0" cy="12" rx="17" ry="14" fill="${NV}"/><circle cx="-21" cy="-10" r="7.5" fill="${NV}"/><circle cx="-7" cy="-22" r="7.5" fill="${NV}"/><circle cx="8" cy="-22" r="7.5" fill="${NV}"/><circle cx="21" cy="-10" r="7.5" fill="${NV}"/>`,fil:'PLA rosa + almofadinhas em PLA preto'},
+ borboleta:{n:'Borboleta',cat:'bichinhos',mm:14,th:4,sil:'butterfly',f:'#dcd0ff',det:`<ellipse cx="0" cy="0" rx="5" ry="26" fill="${NV}"/><circle cx="-24" cy="-20" r="7" fill="#ff8fb8"/><circle cx="24" cy="-20" r="7" fill="#ff8fb8"/>`,fil:'PLA lilás ou Silk bicolor'},
+ flor:{n:'Flor',cat:'natureza',mm:13,th:5,sil:'flower',f:'#ffffff',det:`<circle r="15" fill="#ffd84d" ${SW} stroke-width="4"/>`,fil:'PLA branco + miolo em PLA amarelo'},
+ trevo:{n:'Trevo',cat:'sorte',mm:12,th:4.5,sil:'clover',f:'#7ee0a8',det:`<path d="M0 0v40" ${SW} stroke-width="5"/>`,fil:'PLA verde'},
+ cogumelo:{n:'Cogumelo',cat:'natureza',mm:12,th:5,sil:'mush',f:'#ff6b6b',det:`<rect x="-19" y="6" width="38" height="40" rx="8" fill="#fff4e6" ${SW} stroke-width="4"/><circle cx="-18" cy="-18" r="7" fill="#fff"/><circle cx="12" cy="-28" r="6" fill="#fff"/><circle cx="26" cy="-8" r="5" fill="#fff"/>`+eyes(22,8),fil:'PLA vermelho + caule em PLA creme'},
+ concha:{n:'Concha',cat:'praia',mm:12,th:4.5,sil:'shell',f:'#ffd6c9',det:`<path d="M0 34L-30 -20M0 34L-12 -36M0 34L12 -36M0 34L30 -20" ${SW} stroke-width="3" fill="none"/>`,fil:'PLA pêssego ou Perolado'},
+ estreladomar:{n:'Estrela-do-mar',cat:'praia',mm:13,th:4.5,sil:'star',f:'#ff9f6b',det:`<circle cx="0" cy="0" r="4" fill="#fff"/><circle cx="0" cy="-22" r="3" fill="#fff"/><circle cx="-20" cy="-4" r="3" fill="#fff"/><circle cx="20" cy="-4" r="3" fill="#fff"/>`,fil:'PLA coral'},
+ onda:{n:'Onda',cat:'praia',mm:12,th:5,sil:'circle',f:'#8fd8ff',det:`<path d="M-46 8q11.5-14 23 0t23 0t23 0t23 0A47 47 0 0 1 -46 8z" fill="#1f6fc4"/><circle r="48" fill="none" ${SW} stroke-width="4"/><circle cx="-20" cy="-22" r="6" fill="#fff"/>`,fil:'PLA azul claro + PLA azul (troca de cor)'},
+ cereja:{n:'Cereja',cat:'frutas',mm:12,th:5,sil:'circle',f:'#ffffff',det:`<path d="M-12 14Q-4 -16 8 -30M14 12Q10 -10 8 -30" fill="none" stroke="#3a9d5d" stroke-width="4"/><circle cx="-14" cy="20" r="13" fill="#ff3b5c" ${SW} stroke-width="4"/><circle cx="15" cy="18" r="13" fill="#ff3b5c" ${SW} stroke-width="4"/>`,fil:'PLA branco + frutinhas em PLA vermelho'},
+ morango:{n:'Morango',cat:'frutas',mm:12,th:5,sil:'egg',f:'#ff5d73',det:`<path d="M-26 -30q13 10 26 0q13 10 26 0q-8-14-26-12q-18-2-26 12z" fill="#3a9d5d"/><circle cx="-14" cy="-4" r="2.5" fill="#ffe57a"/><circle cx="12" cy="-2" r="2.5" fill="#ffe57a"/><circle cx="0" cy="12" r="2.5" fill="#ffe57a"/><circle cx="-18" cy="16" r="2.5" fill="#ffe57a"/><circle cx="18" cy="16" r="2.5" fill="#ffe57a"/>`,fil:'PLA vermelho + folhas em PLA verde'},
+ limao:{n:'Limão',cat:'frutas',mm:12,th:4.5,sil:'circle',f:'#fff27a',det:`<circle r="36" fill="#fffbd1"/>`+[0,60,120].map(a=>`<path d="M0 0L${(36*Math.cos(a*Math.PI/180)).toFixed(1)} ${(36*Math.sin(a*Math.PI/180)).toFixed(1)}M0 0L${(-36*Math.cos(a*Math.PI/180)).toFixed(1)} ${(-36*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#ffe14d" stroke-width="5"/>`).join(''),fil:'PLA amarelo'},
+ melancia:{n:'Melancia',cat:'frutas',mm:13,th:4.5,sil:'slice',f:'#3a9d5d',det:`<path d="M-40 -17a40 40 0 0 0 80 0z" fill="#ff5d73"/><ellipse cx="-14" cy="-2" rx="2.5" ry="4" fill="${NV}"/><ellipse cx="0" cy="6" rx="2.5" ry="4" fill="${NV}"/><ellipse cx="14" cy="-2" rx="2.5" ry="4" fill="${NV}"/>`,fil:'PLA verde + PLA vermelho (troca de cor)'},
+ olhogrego:{n:'Olho grego',cat:'sorte',mm:12,th:4.5,sil:'circle',f:'#1f6fc4',det:`<circle r="30" fill="#fff"/><circle r="19" fill="#8fd8ff"/><circle r="9" fill="${NV}"/>`,fil:'PLA azul + troca de cor (branco, azul claro, preto)'},
+ dado:{n:'Dado',cat:'sorte',mm:10,th:8,sil:'rounded',f:'#ffffff',det:[[-22,-22],[22,-22],[0,0],[-22,22],[22,22]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="${NV}"/>`).join(''),fil:'PLA branco + pontos pintados ou em PLA preto'},
+ bola:{n:'Bola',cat:'brasil',mm:12,th:5,sil:'circle',f:'#ffffff',det:`<path d="M0 -13l12.4 9-4.7 14.6H-7.7L-12.4-4z" fill="${NV}"/>`+[0,72,144,216,288].map(a=>`<g transform="rotate(${a})"><path d="M0 -13V-26" ${SW} stroke-width="3"/><path d="M-9 -46h18l-3 7h-12z" fill="${NV}"/></g>`).join(''),fil:'PLA branco + PLA preto (troca de cor)'},
+ coracaobr:{n:'Coração verde e amarelo',cat:'brasil',mm:12,th:5,sil:'heart',f:'#009c3b',det:`<path d="M0 22c-20-14-24-26-17-32 5-4 13-2 17 4 4-6 12-8 17-4 7 6 3 18-17 32z" fill="#ffdf00"/>`,fil:'PLA verde + PLA amarelo (troca de cor)'},
+ ...Object.fromEntries(SIGNOS.map(([k,n,g])=>[k,{n,cat:'signos',mm:12,th:4.5,sil:'circle',f:'#1d2b4f',det:glyph(g),fil:'PLA azul-marinho + símbolo em Silk dourado'}]))
+};
+const CHARM_TABS=[['todos','Todos'],['fofos','Fofos'],['bichinhos','Bichinhos'],['ceu','Céu'],['natureza','Natureza'],['frutas','Frutas'],['praia','Praia'],['sorte','Sorte'],['brasil','Brasil'],['signos','Signos']];
+function charmArt(k){const c=CHARMS[k];return`<path d="${silPath(c.sil)}" fill="${c.f}" ${SW} stroke-width="4"/>${c.det}`}
+function svgCharm(k,x,y,r){if(!CHARMS[k])return'';return`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/50).toFixed(3)})">${charmArt(k)}</g>`}
+// formatos das contas: w = largura no fio em relação ao tamanho escolhido
+const SHAPES=[['redonda','Redonda',1],['facetada','Facetada',1],['cubo','Cubo',1],['tubo','Tubo',1.5],['disco','Disco',.45],['gota','Gota',1.25],['hexagono','Hexágono',1],['coracao','Coração',1],['estrela','Estrela',1]];
+const shapeW=s=>(SHAPES.find(x=>x[0]===s)||SHAPES[0])[2];
+// acabamentos possíveis em impressão 3D
+const FINS={
+ 'Fosco':{m:1,fx:'fosco',fil:'PLA fosco (matte)'},
+ 'Brilhante':{m:1.05,fx:'brilho',fil:'PLA comum'},
+ 'Seda':{m:1.15,fx:'seda',fil:'Silk PLA'},
+ 'Perolado':{m:1.2,fx:'perola',fil:'PLA perolado'},
+ 'Glitter':{m:1.2,fx:'glitter',fil:'PLA glitter (sparkle)'},
+ 'Marmorizado':{m:1.15,fx:'marmore',fil:'PLA mármore'},
+ 'Bicolor':{m:1.25,fx:'bicolor',fil:'Silk PLA bicolor (dual color)'},
+ 'Translúcido':{m:1.15,fx:'translucido',fil:'PETG ou PLA translúcido'},
+ 'Brilha no escuro':{m:1.3,fx:'glow',fil:'PLA que brilha no escuro'}};
+const LSTYLES=[['branca','Brancas','#ffffff'],['colorida','Coloridas',null],['preta','Pretas','#1d2b4f'],['dourada','Douradas','#ffd45c']];
+function letterCols(lstyle,col){const s=LSTYLES.find(x=>x[0]===lstyle)||LSTYLES[0];const bg=s[2]||col;return[bg,bg==='#ffffff'?'#1d2b4f':inkOn(bg)]}
+
 // ===== Preços de exemplo =====
 const PRICE={montagem:6,conta:.45,letra:.70,especial:2.5};
 const SIZES=[[6,.85],[8,1],[10,1.25],[12,1.5]];
-const FINS={'Fosco':{m:1,r:.7,me:0,cc:0},'Brilhante':{m:1.1,r:.32,me:0,cc:1},'Perolado':{m:1.25,r:.3,me:.35,cc:.8}};
-const SHAPES=[['redonda','Redonda'],['cubo','Cubo'],['coracao','Coração'],['estrela','Estrela']];
-const PALS={baby:['Azul bebê',['#bfe3fa','#ffffff','#8fcaf5','#ffd6e8']],candy:['Candy',['#ff8fc7','#ffd45c','#8fd8ff','#b9a2ff','#7ee0a8']],sunset:['Pôr do sol',['#ff6b4a','#ff9f43','#ffd166','#ff5d8f']],ocean:['Mar',['#1fb5c9','#7fd8e8','#3557ff','#e8f7ff']],neon:['Neon',['#39ff88','#ff3df2','#fff23d','#3dd9ff']],mono:['Clássica',['#ffffff','#e9e3da','#1d2b4f']]};
+const PALS={baby:['Azul bebê',['#bfe3fa','#ffffff','#8fcaf5','#ffd6e8']],candy:['Candy',['#ff8fc7','#ffd45c','#8fd8ff','#b9a2ff','#7ee0a8']],sunset:['Pôr do sol',['#ff6b4a','#ff9f43','#ffd166','#ff5d8f']],ocean:['Mar',['#1fb5c9','#7fd8e8','#3557ff','#e8f7ff']],neon:['Neon',['#39ff88','#ff3df2','#fff23d','#3dd9ff']],mono:['Clássica',['#ffffff','#e9e3da','#1d2b4f']],
+ lilas:['Lilás',['#dcd0ff','#b9a2ff','#ffffff','#ffd6e8']],arco:['Arco-íris',['#ff5d73','#ff9f43','#ffd45c','#7ee0a8','#5bc0ff','#b9a2ff']],
+ praia:['Praia',['#ffd9a0','#7fd8e8','#ffffff','#ff9f6b']],frutas:['Frutas',['#ff5d73','#7ee0a8','#ffd45c','#ff9f43']],
+ noite:['Noite',['#1d2b4f','#3557ff','#ffd45c','#ffffff']],brasil:['Brasil',['#009c3b','#ffdf00','#002776','#ffffff']],
+ alvinegro:['Alvinegro',['#111111','#ffffff']],rubronegro:['Rubro-negro',['#d0021b','#111111']],alviverde:['Alviverde',['#006437','#ffffff']],tricolor:['Tricolor',['#d0021b','#ffffff','#111111']]};
 const CATS=[
- {n:'Smiles',bg:'#bfe3fa',k:'smile',set:{charms:['smile','smile'],pal:'candy',word:'HAPPY'}},
+ {n:'Smiles',bg:'#bfe3fa',k:'smile',set:{charms:['piscadinha','smile','apaixonado'],pal:'candy',word:'HAPPY'}},
  {n:'Corações',bg:'#ffd6e8',k:'coracao',set:{charms:['coracao','coracao'],pal:'baby',word:'LOVE'}},
- {n:'Estrelas',bg:'#1d2b4f',k:'estrela',set:{charms:['estrela','nuvem'],pal:'ocean',word:'STAR'}},
- {n:'Flores',bg:'#dcd0ff',k:'flor',set:{charms:['flor','flor'],pal:'candy',word:'FLOR'}},
- {n:'Nuvens',bg:'#ffe57a',k:'nuvem',set:{charms:['nuvem'],pal:'baby',word:'SONHO'}},
+ {n:'Céu',bg:'#1d2b4f',k:'lua',set:{charms:['lua','estrela','planeta'],pal:'noite',word:'SONHO'}},
+ {n:'Bichinhos',bg:'#ffe57a',k:'gatinho',set:{charms:['gatinho','patinha'],pal:'lilas',word:'MIAU'}},
+ {n:'Frutas',bg:'#ffd6e8',k:'morango',set:{charms:['morango','cereja','melancia'],pal:'frutas',word:'TUTTI'}},
+ {n:'Praia',bg:'#bfe3fa',k:'concha',set:{charms:['concha','estreladomar','onda'],pal:'praia',word:'VERAO'}},
+ {n:'Sorte',bg:'#dcd0ff',k:'olhogrego',set:{charms:['olhogrego','trevo'],pal:'ocean',word:'SORTE'}},
+ {n:'Brasil',bg:'#ffe57a',k:'coracaobr',set:{charms:['coracaobr','bola'],pal:'brasil',word:'BRASIL'}},
+ {n:'Signos',bg:'#1d2b4f',k:'leao',set:{charms:['leao','estrela'],pal:'noite',word:'LEAO'}},
+ {n:'Flores',bg:'#dcd0ff',k:'flor',set:{charms:['flor','borboleta','flor'],pal:'candy',word:'FLOR'}},
  {n:'Seu nome',bg:'#ffffff',k:'letra',set:{charms:[],pal:'mono',word:'BEADZ'}}];
 const PRODS=[
  {n:'Happy',w:'HAPPY',ch:['smile'],pal:'candy',p:34.9},{n:'Mama',w:'MAMA',ch:['coracao','coracao'],pal:'baby',p:36.9},
- {n:'Céu',w:'',ch:['estrela','nuvem','estrela'],pal:'ocean',p:32.9},{n:'Jardim',w:'',ch:['flor','flor'],pal:'candy',p:29.9},
+ {n:'Noite',w:'',ch:['lua','estrela','planeta'],pal:'noite',p:34.9},{n:'Jardim',w:'',ch:['flor','borboleta','flor'],pal:'candy',p:32.9},
+ {n:'Tutti frutti',w:'',ch:['morango','cereja','melancia'],pal:'frutas',p:34.9},{n:'Miau',w:'MIAU',ch:['gatinho','patinha'],pal:'lilas',p:36.9},
+ {n:'Proteção',w:'',ch:['olhogrego'],pal:'ocean',p:27.9},{n:'Brasil',w:'BR',ch:['coracaobr','bola'],pal:'brasil',p:34.9},
  {n:'BFF',w:'BFF',ch:['coracao','smile'],pal:'sunset',p:34.9},{n:'Clássica',w:'',ch:[],pal:'mono',p:19.9}];
 const $=i=>document.getElementById(i);
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -434,23 +555,23 @@ let S={word:'BEADZ',charms:['smile','coracao'],wrist:16,fit:'conf',shape:'redond
 
 // Conta: o fio passa pelo centro das peças, então o comprimento do fio é
 // (pulso + folga) + π × espessura da conta. Letras e especiais ocupam a largura de cada uma; o resto vira contas lisas.
-function calcFor(word,charms,wrist,fitK,d,clK){
- const wl=LETTER_MM,cl=CLASP[clK].mm,cw=charms.reduce((a,k)=>a+CHARMS[k].mm,0);
+function calcFor(word,charms,wrist,fitK,d,clK,shape){
+ const dw=d*shapeW(shape||'redonda'),wl=LETTER_MM,cl=CLASP[clK].mm,cw=charms.reduce((a,k)=>a+CHARMS[k].mm,0);
  const w=Math.min(WRIST_MAX,Math.max(WRIST_MIN,+wrist||16));
  const target=(w+FIT[fitK].cm)*10,thread=target+Math.PI*d;
- const maxL=Math.max(0,Math.floor((thread-cl-cw-MIN_BEADS*d)/wl));
- const L=word.length,n=Math.round((thread-cl-cw-L*wl)/d);
+ const maxL=Math.max(0,Math.floor((thread-cl-cw-MIN_BEADS*dw)/wl));
+ const L=word.length,n=Math.round((thread-cl-cw-L*wl)/dw);
  const ok=n>=MIN_BEADS;
- const inner=n*d+L*wl+cw+cl-Math.PI*d;
- return{d,wl,cl,cw,w,target,thread,maxL,L,n,ok,inner,diff:inner-target};
+ const inner=n*dw+L*wl+cw+cl-Math.PI*d;
+ return{d,dw,wl,cl,cw,w,target,thread,maxL,L,n,ok,inner,diff:inner-target};
 }
 function calc(){
- const c=calcFor(S.word,S.charms,S.wrist,S.fit,S.size,S.clasp);
+ const c=calcFor(S.word,S.charms,S.wrist,S.fit,S.size,S.clasp,S.shape);
  const sm=SIZES.find(s=>s[0]===S.size)[1],fm=FINS[S.fin].m;
  c.each=(PRICE.montagem+c.n*PRICE.conta*sm+c.L*PRICE.letra+S.charms.length*PRICE.especial)*fm;
  c.disc=S.qty>=5?.15:S.qty>=3?.1:0;c.total=c.each*S.qty*(1-c.disc);return c;
 }
-function canAddCharm(k){return calcFor(S.word,S.charms.concat(k),S.wrist,S.fit,S.size,S.clasp).ok}
+function canAddCharm(k){return S.charms.length<8&&calcFor(S.word,S.charms.concat(k),S.wrist,S.fit,S.size,S.clasp,S.shape).ok}
 // Ordem no fio: contas, especiais (lado esquerdo), letras, especiais (lado direito), contas, fecho
 function pieces(word,charms,n,d,wl,cl){
  const h=Math.floor(n/2),out=[],left=[],right=[];
@@ -480,30 +601,28 @@ function heartPath(x,y,r){const s=r/12;return`<path transform="translate(${x} ${
 const cm=v=>(+v).toFixed(1).replace('.',',');
 function starPts(x,y,r){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.5:r*1.08;p.push((x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1))}return p.join(' ')}
 const ST='stroke="#1d2b4f" stroke-width="2" stroke-linejoin="round"';
-function svgCharm(k,x,y,r){
- if(k==='smile')return`<circle cx="${x}" cy="${y}" r="${r}" fill="#cfeaff" stroke="#1f6fc4" stroke-width="${r*.12}"/><ellipse cx="${x-r*.5}" cy="${y+r*.18}" rx="${r*.16}" ry="${r*.09}" fill="#ff8fb8"/><ellipse cx="${x+r*.5}" cy="${y+r*.18}" rx="${r*.16}" ry="${r*.09}" fill="#ff8fb8"/><ellipse cx="${x-r*.33}" cy="${y-r*.2}" rx="${r*.1}" ry="${r*.16}" fill="#1d2b4f"/><ellipse cx="${x+r*.33}" cy="${y-r*.2}" rx="${r*.1}" ry="${r*.16}" fill="#1d2b4f"/><path d="M${x-r*.48} ${y+r*.12} Q${x} ${y+r*.72} ${x+r*.48} ${y+r*.12}" fill="none" stroke="#1d2b4f" stroke-width="${r*.12}" stroke-linecap="round"/>`;
- if(k==='coracao')return heartPath(x,y,r)+` fill="#ff6fae" ${ST}/>`;
- if(k==='estrela')return`<polygon points="${starPts(x,y,r)}" fill="#ffcf3f" ${ST} stroke-linejoin="round"/>`;
- if(k==='flor'){let s='';for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;s+=`<circle cx="${x+r*.55*Math.cos(a)}" cy="${y+r*.55*Math.sin(a)}" r="${r*.48}" fill="#fff" ${ST}/>`}return s+`<circle cx="${x}" cy="${y}" r="${r*.36}" fill="#ffd84d"/>`}
- if(k==='nuvem')return`<g fill="#fff" ${ST}><circle cx="${x-r*.45}" cy="${y+r*.12}" r="${r*.48}"/><circle cx="${x+r*.1}" cy="${y-r*.18}" r="${r*.62}"/><circle cx="${x+r*.58}" cy="${y+r*.15}" r="${r*.44}"/></g><rect x="${x-r*.45}" y="${y+r*.1}" width="${r*1.03}" height="${r*.49}" fill="#fff"/>`;
- return'';
-}
-function svgBead(shape,col,x,y,r){
- if(shape==='redonda')return`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" ${ST}/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.22}" fill="#fff" opacity=".6"/>`;
+function svgBead(shape,col,x,y,r,rr){
+ rr=rr||r;const hl=`<ellipse cx="${x-rr*.32}" cy="${y-rr*.4}" rx="${rr*.22}" ry="${rr*.14}" fill="#fff" opacity=".75"/>`;
+ if(shape==='redonda')return`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" ${ST}/>`+hl;
+ if(shape==='facetada'){const pts=Array.from({length:8},(_,i)=>{const a=Math.PI/8+i*Math.PI/4;return(x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');return`<polygon points="${pts}" fill="${col}" ${ST}/><path d="M${x-r*.5} ${y}L${x} ${y-r*.5}L${x+r*.5} ${y}L${x} ${y+r*.5}Z" fill="#fff" opacity=".25"/>`}
  if(shape==='cubo')return`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.3}" fill="${col}" ${ST}/>`;
+ if(shape==='tubo')return`<rect x="${x-r}" y="${y-rr}" width="${2*r}" height="${2*rr}" rx="${rr*.5}" fill="${col}" ${ST}/>`+hl;
+ if(shape==='disco')return`<rect x="${x-r}" y="${y-rr}" width="${2*r}" height="${2*rr}" rx="${r*.6}" fill="${col}" ${ST}/>`;
+ if(shape==='gota')return`<path d="M${x-r} ${y}Q${x-r} ${y-rr} ${x+r*.1} ${y-rr*.9}Q${x+r} ${y-rr*.5} ${x+r} ${y}Q${x+r} ${y+rr*.5} ${x+r*.1} ${y+rr*.9}Q${x-r} ${y+rr} ${x-r} ${y}Z" fill="${col}" ${ST}/>`+hl;
+ if(shape==='hexagono'){const pts=Array.from({length:6},(_,i)=>{const a=i*Math.PI/3;return(x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');return`<polygon points="${pts}" fill="${col}" ${ST}/>`}
  if(shape==='coracao')return heartPath(x,y,r)+` fill="${col}" ${ST}/>`;
  return`<polygon points="${starPts(x,y,r)}" fill="${col}" ${ST}/>`;
 }
 function inkOn(h){const n=parseInt(h.slice(1),16),l=(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255;return l>.6?'#1d2b4f':'#ffffff'}
 function ringSVG(o){
- const {list,R}=pieces(o.word,o.charms,o.n,o.d,LETTER_MM,o.cl||0),k=o.rx/R,cols=PALS[o.pal][1];
+ const sh=o.shape||'redonda',{list,R}=pieces(o.word,o.charms,o.n,o.d*shapeW(sh),LETTER_MM,o.cl||0),k=o.rx/R,cols=PALS[o.pal][1],rr=o.d/2*k*.95;
  let out=`<ellipse cx="${o.cx}" cy="${o.cy}" rx="${o.rx}" ry="${o.ry}" fill="none" stroke="#ff8fb8" stroke-width="3"/>`;
  list.slice().sort((a,b)=>Math.sin(a.a)-Math.sin(b.a)).forEach(p=>{
   const x=o.cx+o.rx*Math.cos(p.a),y=o.cy+o.ry*Math.sin(p.a),r=p.w/2*k*.95;
-  if(p.t==='b')out+=svgBead(o.shape||'redonda',cols[p.i%cols.length],x,y,r);
+  if(p.t==='b')out+=svgBead(sh,cols[p.i%cols.length],x,y,r,rr);
   else if(p.t==='x')out+=svgCharm(p.k,x,y,r*1.05);
-  else if(p.t==='l'){const white=(o.lstyle||'branca')==='branca',col=cols[p.i%cols.length];
-   out+=`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.25}" fill="${white?'#fff':col}" ${ST}/><text x="${x}" y="${y+r*.42}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${r*1.3}" fill="${white?'#1d2b4f':inkOn(col)}">${esc(p.ch)}</text>`}
+  else if(p.t==='l'){const [bgc,fg]=letterCols(o.lstyle||'branca',cols[p.i%cols.length]);
+   out+=`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.25}" fill="${bgc}" ${ST}/><text x="${x}" y="${y+r*.42}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${r*1.3}" fill="${fg}">${esc(p.ch)}</text>`}
   else out+=`<rect x="${x-r}" y="${y-3}" width="${2*r}" height="6" rx="3" fill="#ffd45c" stroke="#1d2b4f" stroke-width="1.5"/>`;
  });
  return out;
@@ -517,11 +636,31 @@ function polarShape(f,R,sy){const s=new THREE.Shape(),N=120;for(let i=0;i<=N;i++
 function extrude(s,r,depth){const g=new THREE.ExtrudeGeometry(s,{depth:r*(depth||.6),bevelEnabled:true,bevelThickness:r*.22,bevelSize:r*.14,bevelSegments:4,curveSegments:24});g.center();return g}
 function heartShape(k){const s=new THREE.Shape();s.moveTo(0,-1*k);s.bezierCurveTo(-1.7*k,-.1*k,-1.1*k,1.25*k,0,.45*k);s.bezierCurveTo(1.1*k,1.25*k,1.7*k,-.1*k,0,-1*k);return s}
 function starShape(k){const s=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,rr=i%2?k*.5:k*1.1;i?s.lineTo(rr*Math.cos(a),rr*Math.sin(a)):s.moveTo(rr*Math.cos(a),rr*Math.sin(a))}s.closePath();return s}
-function beadGeo(shape,r){
- if(shape==='redonda')return new THREE.SphereGeometry(r,32,22);
- if(shape==='cubo'){const g=new THREE.BoxGeometry(r*1.7,r*1.7,r*1.7,2,2,2);return g}
- return extrude(shape==='coracao'?heartShape(r):starShape(r),r,.7);
+function beadGeo(shape,r,len){
+ // o fio passa pelo eixo x local
+ len=len||2*r;let g;
+ if(shape==='redonda')g=new THREE.SphereGeometry(r,28,20);
+ else if(shape==='facetada')g=new THREE.IcosahedronGeometry(r*1.05,1);
+ else if(shape==='cubo')g=new THREE.BoxGeometry(r*1.7,r*1.7,r*1.7);
+ else if(shape==='tubo'){g=new THREE.CylinderGeometry(r*.85,r*.85,len,24);g.rotateZ(Math.PI/2)}
+ else if(shape==='disco'){g=new THREE.CylinderGeometry(r,r,len,28);g.rotateZ(Math.PI/2)}
+ else if(shape==='hexagono'){g=new THREE.CylinderGeometry(r,r,len*.95,6);g.rotateZ(Math.PI/2);g.rotateX(Math.PI/6)}
+ else if(shape==='gota'){const pts=[];for(let i=0;i<=20;i++){const t=i/20,yy=-len/2+t*len,rad=r*.95*Math.sin(Math.PI*t)*(1-.35*t);pts.push(new THREE.Vector2(Math.max(rad,.001),yy))}g=new THREE.LatheGeometry(pts,28);g.rotateZ(Math.PI/2)}
+ else g=extrude(shape==='coracao'?heartShape(r):starShape(r),r,.7);
+ return g;
 }
+function silShape(k,r){const s=new THREE.Shape();SIL[k].forEach((p,i)=>{const x=p[0]*r,y=-p[1]*r;i?s.lineTo(x,y):s.moveTo(x,y)});s.closePath();return s}
+const ARTTEX={};
+function artTex(k){if(ARTTEX[k])return ARTTEX[k];const c=document.createElement('canvas');c.width=c.height=256;const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;
+ const img=new Image();img.onload=()=>{c.getContext('2d').drawImage(img,0,0,256,256);t.needsUpdate=true};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" width="256" height="256">${charmArt(k)}</svg>`);
+ return ARTTEX[k]=t}
+function fxTex(kind,a,b){const key=kind+a+b;if(ARTTEX[key])return ARTTEX[key];
+ const t=canvasTex(x=>{
+  if(kind==='glitter'){x.fillStyle='#000';x.fillRect(0,0,256,256);for(let i=0;i<420;i++){x.fillStyle=`rgba(255,255,255,${.4+Math.random()*.6})`;const s=1+Math.random()*2.4;x.fillRect(Math.random()*256,Math.random()*256,s,s)}}
+  else if(kind==='marmore'){x.fillStyle='#fff';x.fillRect(0,0,256,256);x.strokeStyle='rgba(29,43,79,.35)';x.lineWidth=2;for(let j=0;j<7;j++){x.beginPath();let px=Math.random()*256,py=0;x.moveTo(px,py);for(let i=0;i<14;i++){px+=Math.random()*40-20;py+=20;x.lineTo(px,py)}x.stroke()}}
+  else{const g=x.createLinearGradient(0,0,256,256);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,256,256)}});
+ return ARTTEX[key]=t}
 function canvasTex(draw){const c=document.createElement('canvas');c.width=c.height=256;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
 function smileTex(){return canvasTex(x=>{const gr=x.createRadialGradient(95,85,10,128,128,150);gr.addColorStop(0,'#ffffff');gr.addColorStop(.6,'#bfe3fa');gr.addColorStop(1,'#9cbacd');x.fillStyle=gr;x.fillRect(0,0,256,256);x.fillStyle='#ff8fb8';x.beginPath();x.ellipse(70,150,20,11,0,0,Math.PI*2);x.ellipse(186,150,20,11,0,0,Math.PI*2);x.fill();x.fillStyle='#1d2b4f';x.beginPath();x.ellipse(92,104,13,20,0,0,Math.PI*2);x.ellipse(164,104,13,20,0,0,Math.PI*2);x.fill();x.strokeStyle='#1d2b4f';x.lineWidth=15;x.lineCap='round';x.beginPath();x.arc(128,128,62,.18*Math.PI,.82*Math.PI);x.stroke()})}
 function letterTex(ch,bg,fg){return canvasTex(x=>{x.fillStyle=bg;x.fillRect(0,0,256,256);x.fillStyle=fg;x.font='700 190px Fredoka, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,128,142)})}
@@ -581,42 +720,49 @@ function init3d(){
 function clearGroup(g){
  const mats=new Set(),geos=new Set();
  g.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m!==G.outline)mats.add(m)})});
- mats.forEach(m=>{if(m.map&&m.map!==G.glintMap)m.map.dispose();m.dispose()});geos.forEach(x=>x.dispose());
+ mats.forEach(m=>{if(m.map&&m.map!==G.glintMap&&!Object.values(ARTTEX).includes(m.map))m.map.dispose();m.dispose()});geos.forEach(x=>x.dispose());
  while(g.children.length)g.remove(g.children[0]);
 }
 function build3d(c){
  const g=G.group;clearGroup(g);clearGroup(G.glints);
  const n=c.ok?c.n:MIN_BEADS,word=c.ok?S.word:'',charms=c.ok?S.charms:[];
- const {list,R}=pieces(word,charms,n,c.d,c.wl,c.cl),k=2.6/R,cols=PALS[S.pal][1];
- const glossy=S.fin!=='Fosco',pearl=S.fin==='Perolado';
+ const {list,R}=pieces(word,charms,n,c.dw,c.wl,c.cl),k=2.6/R,cols=PALS[S.pal][1];
+ const fx=(FINS[S.fin]||FINS.Brilhante).fx,glossy=!['fosco','marmore','glow'].includes(fx);
  const cache={};
- const mat=(hex,map)=>{const key=hex+(map?map.uuid:'');if(!cache[key])cache[key]=new THREE.MeshToonMaterial({color:lin(hex),gradientMap:G.ramp,map:map||null,emissive:pearl?lin('#dcd0ff'):0,emissiveIntensity:pearl?.18:0});return cache[key]};
+ const mat=(hex,map,i)=>{const key=hex+(map?map.uuid:'')+(fx==='bicolor'?i:'');if(cache[key])return cache[key];
+  const o={color:lin(hex),gradientMap:G.ramp,map:map||null};
+  if(!map){
+   if(fx==='perola'){o.emissive=lin('#dcd0ff');o.emissiveIntensity=.2}
+   if(fx==='seda'){o.emissive=lin('#ffffff');o.emissiveIntensity=.12}
+   if(fx==='glow'){o.emissive=lin('#c9ffb8');o.emissiveIntensity=.35}
+   if(fx==='glitter'){o.emissive=lin('#ffffff');o.emissiveMap=fxTex('glitter');o.emissiveIntensity=.85}
+   if(fx==='marmore')o.map=fxTex('marmore');
+   if(fx==='bicolor'&&i!==undefined){o.color=lin('#ffffff');o.map=fxTex('bicolor',hex,cols[(i+1)%cols.length])}
+   if(fx==='translucido'){o.transparent=true;o.opacity=.72}
+  }
+  return cache[key]=new THREE.MeshToonMaterial(o)};
  const outlined=(geo,m,thick)=>{const mesh=new THREE.Mesh(geo,m);const o=new THREE.Mesh(geo,G.outline);o.scale.setScalar(thick||1.09);mesh.add(o);return mesh};
- const glint=(src,r)=>{if(!glossy)return;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:G.glintMap,transparent:true,depthWrite:false,opacity:pearl?.8:.95}));sp.scale.setScalar(r*(pearl?.75:.6));sp.userData={src,r};G.glints.add(sp)};
+ const glint=(src,r)=>{if(!glossy)return;const big=fx==='seda'||fx==='perola';const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:G.glintMap,transparent:true,depthWrite:false,opacity:.95}));sp.scale.setScalar(r*(big?.78:.6));sp.userData={src,r};G.glints.add(sp)};
  // fio rosa, como o do logo
  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,.045,10,220),mat('#ff8fb8'));ring.rotation.x=Math.PI/2;g.add(ring);
- const br=c.d/2*k*.9,bg=beadGeo(S.shape,br),lw=c.wl*k*.88,lg=new THREE.BoxGeometry(lw,lw,lw*.62,1,1,1);
+ const br=c.d/2*k*.9,bg=beadGeo(S.shape,br,c.dw*k*.9),lw=c.wl*k*.88,lg=new THREE.BoxGeometry(lw,lw,lw*.62,1,1,1);
+ if(S.shape==='facetada')bg.computeVertexNormals();
+ const roundish=['redonda','facetada','cubo','tubo','gota'].includes(S.shape);
  const cg={};
  list.forEach(p=>{
   let m;
-  if(p.t==='b'){m=outlined(bg,mat(cols[p.i%cols.length]),S.shape==='redonda'?1.1:1.08);if(S.shape==='redonda'||S.shape==='cubo')glint(m,br)}
-  else if(p.t==='l'){const white=S.lstyle==='branca',col=cols[p.i%cols.length],side=mat(white?'#ffffff':col);
-   const face=new THREE.MeshToonMaterial({map:letterTex(p.ch,white?'#ffffff':col,white?'#1d2b4f':inkOn(col)),gradientMap:G.ramp});
+  if(p.t==='b'){const mm=mat(cols[p.i%cols.length],null,p.i%cols.length);if(S.shape==='facetada'){mm.flatShading=true;mm.needsUpdate=true}
+   m=outlined(bg,mm,S.shape==='redonda'?1.1:1.08);if(roundish)glint(m,br)}
+  else if(p.t==='l'){const [bgc,fg]=letterCols(S.lstyle,cols[p.i%cols.length]),side=mat(bgc);
+   const face=new THREE.MeshToonMaterial({map:letterTex(p.ch,bgc,fg),gradientMap:G.ramp,emissive:S.lstyle==='dourada'?lin('#fff2b0'):0,emissiveIntensity:S.lstyle==='dourada'?.2:0});
    m=outlined(lg,[side,side,side,side,face,side],1.07)}
   else if(p.t==='x'){
-   const r=p.w/2*k*.88,ch=CHARMS[p.k];
-   if(p.k==='smile'){
-    if(!cg.smile){const geo=extrude(polarShape(()=>1,r),r,.5);const t=smileTex(),rr=r*1.14;t.repeat.set(1/(2*rr),1/(2*rr));t.offset.set(.5,.5);cg.smile=[geo,[new THREE.MeshToonMaterial({map:t,gradientMap:G.ramp}),mat('#1f6fc4')]]}
-    m=outlined(cg.smile[0],cg.smile[1],1.07);glint(m,r*.8);
-   }else{
-    if(!cg[p.k]){let s;
-     if(p.k==='coracao')s=heartShape(r*.95);else if(p.k==='estrela')s=starShape(r*.95);
-     else if(p.k==='flor')s=polarShape(a=>.58+.42*Math.abs(Math.cos(2.5*a)),r);
-     else s=polarShape(a=>.8+.2*Math.abs(Math.sin(3*a+.5)),r,.78);
-     cg[p.k]=extrude(s,r,.55)}
-    m=outlined(cg[p.k],mat(ch.c),1.07);
-    if(p.k==='flor'){const ctr=outlined(new THREE.SphereGeometry(r*.3,20,14),mat('#ffd84d'),1.12);ctr.position.z=r*.42;m.add(ctr)}
-   }
+   const ch=CHARMS[p.k],r=p.w/2*k*.88;
+   if(!cg[p.k]){const geo=extrude(silShape(ch.sil,r),r,Math.max(.3,ch.th/ch.mm*.85));const rr=r*50/48;
+    const base=artTex(p.k);const face=new THREE.MeshToonMaterial({map:base,gradientMap:G.ramp});base.repeat.set(1/(2*rr),1/(2*rr));base.offset.set(.5,.5);
+    cg[p.k]=[geo,[face,mat(ch.f)]]}
+   m=outlined(cg[p.k][0],cg[p.k][1],ch.sil==='bolt'||ch.sil==='moon'?1.1:1.07);
+   if(ch.sil==='circle'||ch.sil==='egg')glint(m,r*.75);
   }
   else{m=outlined(new THREE.CylinderGeometry(c.d*k*.22,c.d*k*.22,p.w*k,20),mat('#ffd45c'),1.12)}
   const x=2.6*Math.cos(p.a),z=2.6*Math.sin(p.a);m.position.set(x,0,z);
@@ -636,24 +782,28 @@ function chipRow(el,items,isOn,pick,label){
  el.onclick=e=>{const b=e.target.closest('button');if(b){pick(items[+b.dataset.i]);render()}};
 }
 const icon=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${svgCharm(k,20,20,15)}</svg>`;
-let has3d=false;
+let has3d=false,ctab='todos';
 function render(){
  chipRow($('fits'),Object.keys(FIT),k=>k===S.fit,k=>S.fit=k,k=>FIT[k].n);
  chipRow($('shapes'),SHAPES,s=>s[0]===S.shape,s=>S.shape=s[0],s=>s[1]);
  chipRow($('sizes'),SIZES,s=>s[0]===S.size,s=>S.size=s[0],s=>s[0]+' mm');
- chipRow($('lstyles'),['branca','colorida'],s=>s===S.lstyle,s=>S.lstyle=s,s=>s==='branca'?'Brancas':'Coloridas');
+ chipRow($('lstyles'),LSTYLES,s=>s[0]===S.lstyle,s=>S.lstyle=s[0],s=>s[1]);
+ $('finHint').textContent='Filamento: '+(FINS[S.fin]||FINS.Brilhante).fil+'.';
  chipRow($('fins'),Object.keys(FINS),s=>s===S.fin,s=>S.fin=s,s=>s);
  chipRow($('clasps'),Object.keys(CLASP),s=>s===S.clasp,s=>S.clasp=s,s=>CLASP[s].n);
  chipRow($('pals'),Object.keys(PALS),s=>s===S.pal,s=>S.pal=s,s=>`${PALS[s][0]}<span class="pal">${PALS[s][1].map(c=>`<b style="background:${c}"></b>`).join('')}</span>`);
  const ks=Object.keys(CHARMS);
- $('charmAdd').innerHTML=ks.map((k,i)=>`<button class="chip" data-i="${i}" ${canAddCharm(k)?'':'disabled'} aria-label="Adicionar ${CHARMS[k].n}">${icon(k)}+ ${CHARMS[k].n}</button>`).join('');
- $('charmAdd').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=ks[+b.dataset.i];if(canAddCharm(k)){S.charms.push(k);render()}};
+ $('charmTabs').innerHTML=CHARM_TABS.map(([t,n])=>`<button data-t="${t}" aria-pressed="${t===ctab}">${n}</button>`).join('');
+ $('charmTabs').onclick=e=>{const b=e.target.closest('button');if(b){ctab=b.dataset.t;render()}};
+ const shown=ks.filter(k=>ctab==='todos'||CHARMS[k].cat===ctab);
+ $('charmAdd').innerHTML=shown.map(k=>`<button class="cb" data-k="${k}" ${canAddCharm(k)?'':'disabled'} aria-label="Adicionar ${CHARMS[k].n}"><svg viewBox="-52 -52 104 104" aria-hidden="true">${charmArt(k)}</svg>${CHARMS[k].n}<small>${CHARMS[k].mm} mm</small></button>`).join('');
+ $('charmAdd').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k;if(canAddCharm(k)){S.charms.push(k);render()}};
  $('charmMine').innerHTML=S.charms.map((k,i)=>`<button data-i="${i}" aria-label="Tirar ${CHARMS[k].n}">${icon(k)}${CHARMS[k].n} ✕</button>`).join('');
  $('charmMine').onclick=e=>{const b=e.target.closest('button');if(b){S.charms.splice(+b.dataset.i,1);render()}};
  if(document.activeElement!==$('word'))$('word').value=S.word;
  if(document.activeElement!==$('wrist'))$('wrist').value=S.wrist;
  const c=calc();
- $('charmHint').textContent=`Cada uma ocupa entre ${Math.min(...ks.map(k=>CHARMS[k].mm))} e ${Math.max(...ks.map(k=>CHARMS[k].mm))} mm no fio e entra na conta do pulso.`;
+ $('charmHint').textContent=S.charms.length>=8?'Máximo de 8 contas especiais por pulseira.':`Cada uma ocupa de ${Math.min(...ks.map(k=>CHARMS[k].mm))} a ${Math.max(...ks.map(k=>CHARMS[k].mm))} mm no fio e entra na conta do pulso.`;
  $('wordHint').textContent=`Cabem até ${c.maxL} letras com essas escolhas.`;
  const fitTxt=Math.abs(c.diff)<1?'Fica no tamanho certinho.':`Fica ${Math.abs(c.diff).toFixed(0)} mm mais ${c.diff>0?'folgada':'justa'} que a medida ideal, porque as contas são inteiras.`;
  const parts=[`${c.n} contas`];if(c.L)parts.push(`${c.L} letras`);if(S.charms.length)parts.push(`${S.charms.length} especia${S.charms.length>1?'is':'l'}`);if(c.cl)parts.push('fecho');
@@ -697,6 +847,9 @@ $('cartBtn').onclick=()=>$('cart').showModal();
 $('mAdd').onclick=()=>$('add').click();
 new IntersectionObserver(es=>$('mbar').classList.toggle('on',es[0].isIntersecting),{threshold:.05}).observe($('monte'));
 $('closeCart').onclick=()=>$('cart').close();
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+ document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+ document.querySelectorAll('.panel .tab').forEach(x=>x.hidden=x.dataset.t!==t)};
 $('cart').addEventListener('close',()=>$('cartBox').classList.remove('s2'));
 $('toStep2').onclick=()=>{if(S.cart.length)$('cartBox').classList.add('s2')};
 $('backStep1').onclick=()=>$('cartBox').classList.remove('s2');
@@ -715,11 +868,11 @@ $('shareBtn').onclick=async()=>{const o={};SHARE_KEYS.forEach(k=>o[k]=S[k]);
 function readShared(){const m=location.hash.match(/^#p=(.+)$/);if(!m)return null;
  try{const o=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));const d={};
   if(typeof o.word==='string')d.word=clean(o.word).slice(0,14);
-  if(Array.isArray(o.charms))d.charms=o.charms.filter(k=>CHARMS[k]).slice(0,6);
+  if(Array.isArray(o.charms))d.charms=o.charms.filter(k=>CHARMS[k]).slice(0,8);
   if(+o.wrist>=WRIST_MIN&&+o.wrist<=WRIST_MAX)d.wrist=+o.wrist;
   if(FIT[o.fit])d.fit=o.fit;if(PALS[o.pal])d.pal=o.pal;if(FINS[o.fin])d.fin=o.fin;if(CLASP[o.clasp])d.clasp=o.clasp;
   if(SHAPES.some(x=>x[0]===o.shape))d.shape=o.shape;if(SIZES.some(x=>x[0]===+o.size))d.size=+o.size;
-  if(o.lstyle==='branca'||o.lstyle==='colorida')d.lstyle=o.lstyle;
+  if(LSTYLES.some(x=>x[0]===o.lstyle))d.lstyle=o.lstyle;
   return d}catch(_){return null}}
 $('items').onclick=e=>{const b=e.target.closest('button');if(b){S.cart.splice(+b.dataset.i,1);render()}};
 $('menuBtn').onclick=()=>$('menu').showModal();
