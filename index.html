@@ -196,6 +196,22 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 .cb small{color:var(--soft);font-weight:600;font-size:11px}
 .cb:active{transform:scale(.94)}.cb:disabled{opacity:.4;cursor:not-allowed}
 .mine:empty::after{content:"Nenhuma ainda. Escolha abaixo.";color:var(--soft);font-size:14px}
+.seqhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.undo{display:flex;gap:6px}.undo button{width:44px;height:40px;border-radius:12px;border:2px solid #1d2b4f;background:#fff;color:#1d2b4f;font-size:20px;font-weight:800;cursor:pointer}.undo button:disabled{opacity:.35;cursor:not-allowed}
+.seq{display:flex;gap:4px;align-items:center;overflow-x:auto;padding:10px 4px 12px;margin:6px 0;background:linear-gradient(#ff8fb8,#ff8fb8) left 50%/100% 3px no-repeat,var(--plate);border-radius:16px;scroll-snap-type:x proximity}
+.sq{flex:none;display:grid;place-items:center;min-width:34px;height:44px;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;scroll-snap-align:center;touch-action:pan-x;transition:transform .15s}
+.sq i{display:block;width:24px;height:24px;border-radius:50%;border:2px solid #1d2b4f}
+.sq svg{width:38px;height:38px}
+.sq.n{padding:0 10px;background:#fff;border:2px solid #1d2b4f;font-family:Fredoka;font-weight:700;letter-spacing:2px;height:38px;border-radius:10px;color:#1d2b4f}
+.sq.on{outline:3px dashed #ff5d8f;outline-offset:2px;transform:translateY(-4px);touch-action:none}
+.sq.drop{box-shadow:-4px 0 0 #1f6fc4}
+.seqbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:52px;margin-bottom:10px}
+.seqbar .mv{width:56px;height:48px;border-radius:14px;border:2px solid #1d2b4f;background:#1d2b4f;color:#fff;font-size:20px;font-weight:800;cursor:pointer}
+.seqbar .act{min-height:44px;padding:0 14px;border-radius:999px;border:2px solid #1d2b4f;background:#fff;color:#1d2b4f;font-weight:800;cursor:pointer}
+.seqbar .sw{width:34px;height:34px;border-radius:50%;border:2px solid #1d2b4f;cursor:pointer;padding:0}
+.seqbar .sw[aria-pressed=true]{outline:3px solid #ff5d8f;outline-offset:2px}
+.seqbar p{margin:0;color:var(--soft);font-size:14px}
+.pending{background:var(--butter);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;margin-bottom:8px}
 /* ===== direção de arte: detalhes no estilo do logo ===== */
 .stage{background:radial-gradient(60% 55% at 50% 62%,#e6f5ff 0,rgba(230,245,255,0) 70%)}
 .over h1{color:#1f6fc4;text-shadow:0 .06em 0 #1d2b4f;letter-spacing:-.5px}
@@ -267,6 +283,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
       <div class="tabs" role="tablist" id="tabs">
         <button role="tab" data-t="nome" aria-selected="true">Nome</button>
         <button role="tab" data-t="especiais" aria-selected="false">Especiais</button>
+        <button role="tab" data-t="ordem" aria-selected="false">Ordem</button>
         <button role="tab" data-t="contas" aria-selected="false">Contas</button>
         <button role="tab" data-t="acab" aria-selected="false">Acabamento</button>
       </div>
@@ -280,9 +297,18 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
       </div>
       <div class="tab" data-t="especiais" hidden>
         <div class="group"><span class="lbl">Na sua pulseira</span><div class="mine" id="charmMine"></div></div>
+        <div class="pending" id="pendingMsg" hidden></div>
         <div class="ctabs" id="charmTabs"></div>
         <div class="cgrid" id="charmAdd"></div>
         <p class="hint" id="charmHint"></p>
+      </div>
+      <div class="tab" data-t="ordem" hidden>
+        <div class="seqhead"><span class="lbl">Sua pulseira, peça por peça</span><span class="undo"><button id="undoBtn" aria-label="Desfazer">↶</button><button id="redoBtn" aria-label="Refazer">↷</button></span></div>
+        <div class="seq" id="seq" role="listbox" aria-label="Ordem das peças"></div>
+        <div class="seqbar" id="seqBar" aria-live="polite"></div>
+        <div class="group"><span class="lbl">Atalhos</span><div class="chips" id="seqTools">
+          <button class="chip" data-a="centro">Centralizar nome</button><button class="chip" data-a="espalhar">Espalhar especiais</button>
+          <button class="chip" data-a="simetrico">Simétrico</button><button class="chip" data-a="auto">Automático</button></div></div>
       </div>
       <div class="tab" data-t="contas" hidden>
         <div class="group"><span class="lbl">Cores</span><div class="chips" id="pals"></div></div>
@@ -551,7 +577,7 @@ const $=i=>document.getElementById(i);
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clean=s=>s.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
-let S={word:'BEADZ',charms:['smile','coracao'],wrist:16,fit:'conf',shape:'redonda',pal:'baby',size:8,lstyle:'branca',fin:'Brilhante',clasp:'elastico',qty:1,cart:[]};
+let S={order:null,word:'BEADZ',charms:['smile','coracao'],wrist:16,fit:'conf',shape:'redonda',pal:'baby',size:8,lstyle:'branca',fin:'Brilhante',clasp:'elastico',qty:1,cart:[]};
 
 // Conta: o fio passa pelo centro das peças, então o comprimento do fio é
 // (pulso + folga) + π × espessura da conta. Letras e especiais ocupam a largura de cada uma; o resto vira contas lisas.
@@ -573,27 +599,48 @@ function calc(){
 }
 function canAddCharm(k){return S.charms.length<8&&calcFor(S.word,S.charms.concat(k),S.wrist,S.fit,S.size,S.clasp,S.shape).ok}
 // Ordem no fio: contas, especiais (lado esquerdo), letras, especiais (lado direito), contas, fecho
-function pieces(word,charms,n,d,wl,cl){
- const h=Math.floor(n/2),out=[],left=[],right=[];
- charms.forEach((k,i)=>(i%2?left:right).push({t:'x',k,w:CHARMS[k].mm}));
- left.reverse();
- for(let i=0;i<h;i++)out.push({t:'b',w:d,i});
- out.push(...left);
- word.split('').forEach((ch,i)=>out.push({t:'l',w:wl,ch,i}));
- out.push(...right);
- for(let i=h;i<n;i++)out.push({t:'b',w:d,i});
- if(cl)out.push({t:'c',w:cl});
+// ordem automática: metade das contas, especiais dos dois lados do nome, resto das contas
+function autoOrder(word,charms,n){
+ const h=Math.floor(n/2),left=[],right=[],o=[];
+ charms.forEach((k,i)=>(i%2?left:right).push('x:'+k));left.reverse();
+ for(let i=0;i<h;i++)o.push('b');o.push(...left);if(word)o.push('N');o.push(...right);for(let i=h;i<n;i++)o.push('b');
+ return o;
+}
+// ajusta uma ordem escolhida pelo cliente ao número de contas e às peças atuais
+function syncOrder(order,word,charms,n){
+ let o=order.filter(t=>t!=='N'||word);
+ if(word&&!o.includes('N'))o.splice(Math.floor(o.length/2),0,'N');
+ const want={};charms.forEach(k=>want[k]=(want[k]||0)+1);
+ const have={};o=o.filter(t=>{if(!t.startsWith('x:'))return true;const k=t.slice(2);have[k]=(have[k]||0)+1;return have[k]<=(want[k]||0)});
+ charms.forEach(k=>{const c=o.filter(t=>t==='x:'+k).length,need=charms.filter(x=>x===k).length;if(c<need){const at=o.indexOf('N');o.splice(at<0?Math.floor(o.length/2):at+1,0,'x:'+k)}});
+ const isB=t=>t[0]==='b';let nb=o.filter(isB).length,flip=0;
+ const center=()=>{const i=o.indexOf('N');return i<0?o.length/2:i};
+ while(nb>n){const c=center();let idx=-1;const tryEnd=flip++%2?[0,o.length-1]:[o.length-1,0];
+  // tira a conta mais longe do nome
+  let best=-1,bd=-1;o.forEach((t,i)=>{if(isB(t)){const d=Math.abs(i-c);if(d>bd||(d===bd&&i===tryEnd[0])){bd=d;best=i}}});idx=best;if(idx<0)break;o.splice(idx,1);nb--}
+ while(nb<n){if(flip++%2)o.unshift('b');else o.push('b');nb++}
+ return o;
+}
+function pieces(word,charms,n,d,wl,cl,order){
+ const tokens=order?syncOrder(order,word,charms,n):autoOrder(word,charms,n);
+ const out=[];let bi=0;
+ tokens.forEach((t,oi)=>{
+  if(t[0]==='b'){const c=t.includes(':')?+t.split(':')[1]:bi;out.push({t:'b',w:d,i:c,oi});bi++}
+  else if(t==='N')word.split('').forEach((ch,i)=>out.push({t:'l',w:wl,ch,i,oi}));
+  else out.push({t:'x',k:t.slice(2),w:CHARMS[t.slice(2)]?CHARMS[t.slice(2)].mm:12,oi});
+ });
+ if(cl)out.push({t:'c',w:cl,oi:-1});
  // cada peça ocupa a corda do seu tamanho real no fio, sem uma entrar na outra
  const C=out.reduce((a,p)=>a+p.w,0),span=(r)=>out.reduce((a,p)=>a+2*Math.asin(Math.min(1,p.w/(2*r))),0);
  let lo=Math.max(...out.map(p=>p.w))/2,hi=C/(2*Math.PI)*1.2;for(let i=0;i<40;i++){const m=(lo+hi)/2;span(m)>2*Math.PI?lo=m:hi=m}
  const R=(lo+hi)/2;out.forEach(p=>p.da=2*Math.asin(Math.min(1,p.w/(2*R))));
- // centro do nome (ou das contas especiais) na frente
+ // o nome (ou o grupo de especiais, ou o começo) fica na frente
  const st=[];let cum=0;out.forEach(p=>{st.push(cum);cum+=p.da});
- const nc=left.length+right.length;let i0,i1;
- if(word.length){i0=h+left.length;i1=i0+word.length-1}else if(nc){i0=h;i1=h+nc-1}
- const mid=i0===undefined?(st[h]||0):(st[i0]+st[i1]+out[i1].da)/2;
+ const ni=out.map((p,i)=>p.t==='l'?i:-1).filter(i=>i>=0),xi=out.map((p,i)=>p.t==='x'?i:-1).filter(i=>i>=0);
+ const grp=ni.length?ni:xi;
+ const mid=grp.length?(st[grp[0]]+st[grp[grp.length-1]]+out[grp[grp.length-1]].da)/2:(st[Math.floor(out.length/2)]||0);
  cum=0;out.forEach(p=>{p.a=Math.PI/2+(mid-(cum+p.da/2));cum+=p.da});
- return{list:out,R};
+ return{list:out,R,tokens};
 }
 
 // ---------- desenhos 2D (SVG) ----------
@@ -615,16 +662,19 @@ function svgBead(shape,col,x,y,r,rr){
 }
 function inkOn(h){const n=parseInt(h.slice(1),16),l=(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255;return l>.6?'#1d2b4f':'#ffffff'}
 function ringSVG(o){
- const sh=o.shape||'redonda',{list,R}=pieces(o.word,o.charms,o.n,o.d*shapeW(sh),LETTER_MM,o.cl||0),k=o.rx/R,cols=PALS[o.pal][1],rr=o.d/2*k*.95;
+ const sh=o.shape||'redonda',{list,R}=pieces(o.word,o.charms,o.n,o.d*shapeW(sh),LETTER_MM,o.cl||0,o.order),k=o.rx/R,cols=PALS[o.pal][1],rr=o.d/2*k*.95;
  let out=`<ellipse cx="${o.cx}" cy="${o.cy}" rx="${o.rx}" ry="${o.ry}" fill="none" stroke="#ff8fb8" stroke-width="3"/>`;
+ let hl='';
  list.slice().sort((a,b)=>Math.sin(a.a)-Math.sin(b.a)).forEach(p=>{
   const x=o.cx+o.rx*Math.cos(p.a),y=o.cy+o.ry*Math.sin(p.a),r=p.w/2*k*.95;
+  if(o.sel!==undefined&&o.sel!==null&&p.oi===o.sel)hl+=`<circle cx="${x}" cy="${y}" r="${r*1.45}" fill="none" stroke="#ff8fb8" stroke-width="4" stroke-dasharray="6 5"/>`;
   if(p.t==='b')out+=svgBead(sh,cols[p.i%cols.length],x,y,r,rr);
   else if(p.t==='x')out+=svgCharm(p.k,x,y,r*1.05);
   else if(p.t==='l'){const [bgc,fg]=letterCols(o.lstyle||'branca',cols[p.i%cols.length]);
    out+=`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.25}" fill="${bgc}" ${ST}/><text x="${x}" y="${y+r*.42}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${r*1.3}" fill="${fg}">${esc(p.ch)}</text>`}
   else out+=`<rect x="${x-r}" y="${y-3}" width="${2*r}" height="6" rx="3" fill="#ffd45c" stroke="#1d2b4f" stroke-width="1.5"/>`;
  });
+ out+=hl;
  return out;
 }
 function stdN(word,charms){return calcFor(word,charms,16,'conf',8,'elastico').n}
@@ -683,7 +733,7 @@ function init3d(){
   shadow.rotation.x=-Math.PI/2;shadow.position.y=-.9;scene.add(shadow);
   const group=new THREE.Group();scene.add(group);
   const glints=new THREE.Group();scene.add(glints);
-  G={renderer,scene,cam,group,glints,rot:0,vel:0,drag:null,vis:true,shadow,ramp:toonRamp(),glintMap:glintTex(),outline:new THREE.MeshBasicMaterial({color:lin(INK),side:THREE.BackSide}),t0:performance.now()};
+  G={focus:0,outlineSel:new THREE.MeshBasicMaterial({color:lin('#ff8fb8'),side:THREE.BackSide}),renderer,scene,cam,group,glints,rot:0,vel:0,drag:null,vis:true,shadow,ramp:toonRamp(),glintMap:glintTex(),outline:new THREE.MeshBasicMaterial({color:lin(INK),side:THREE.BackSide}),t0:performance.now()};
   const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
    // celular: o título ocupa o alto, então a pulseira desce e usa a parte de baixo da tela
    const narrow=w/h<1.05,frac=narrow?.62:.8,elev=.36,margin=1.1,Rb=2.6+.55;
@@ -704,7 +754,7 @@ function init3d(){
    const t=(performance.now()-G.t0)/1000;
    if(G.drag)idle=t;
    else if(t-idle<1.8){G.vel*=.94;G.rot+=G.vel}
-   else{const home=Math.round(G.rot/(2*Math.PI))*2*Math.PI+(still?0:Math.sin(t*.7)*.32);G.rot+=(home-G.rot)*.05}
+   else{const f=G.focus||0,home=Math.round((G.rot-f)/(2*Math.PI))*2*Math.PI+f+(still||sel!==null?0:Math.sin(t*.7)*.32);G.rot+=(home-G.rot)*.06}
    group.rotation.y=G.rot;group.rotation.x=0;group.position.y=still?0:Math.sin(t*1.6)*.06;
    shadow.scale.setScalar(1-(still?0:Math.sin(t*1.6)*.02));
    group.updateMatrixWorld(true);
@@ -720,13 +770,13 @@ function init3d(){
 function clearGroup(g){
  const mats=new Set(),geos=new Set();
  g.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m!==G.outline)mats.add(m)})});
- mats.forEach(m=>{if(m.map&&m.map!==G.glintMap&&!Object.values(ARTTEX).includes(m.map))m.map.dispose();m.dispose()});geos.forEach(x=>x.dispose());
+ mats.forEach(m=>{if(m===G.outlineSel)return;if(m.map&&m.map!==G.glintMap&&!Object.values(ARTTEX).includes(m.map))m.map.dispose();m.dispose()});geos.forEach(x=>x.dispose());
  while(g.children.length)g.remove(g.children[0]);
 }
 function build3d(c){
  const g=G.group;clearGroup(g);clearGroup(G.glints);
  const n=c.ok?c.n:MIN_BEADS,word=c.ok?S.word:'',charms=c.ok?S.charms:[];
- const {list,R}=pieces(word,charms,n,c.dw,c.wl,c.cl),k=2.6/R,cols=PALS[S.pal][1];
+ const {list,R}=pieces(word,charms,n,c.dw,c.wl,c.cl,c.ok?S.order:null),k=2.6/R,cols=PALS[S.pal][1];
  const fx=(FINS[S.fin]||FINS.Brilhante).fx,glossy=!['fosco','marmore','glow'].includes(fx);
  const cache={};
  const mat=(hex,map,i)=>{const key=hex+(map?map.uuid:'')+(fx==='bicolor'?i:'');if(cache[key])return cache[key];
@@ -748,7 +798,7 @@ function build3d(c){
  const br=c.d/2*k*.9,bg=beadGeo(S.shape,br,c.dw*k*.9),lw=c.wl*k*.88,lg=new THREE.BoxGeometry(lw,lw,lw*.62,1,1,1);
  if(S.shape==='facetada')bg.computeVertexNormals();
  const roundish=['redonda','facetada','cubo','tubo','gota'].includes(S.shape);
- const cg={};
+ const cg={},focusA=[];
  list.forEach(p=>{
   let m;
   if(p.t==='b'){const mm=mat(cols[p.i%cols.length],null,p.i%cols.length);if(S.shape==='facetada'){mm.flatShading=true;mm.needsUpdate=true}
@@ -765,15 +815,18 @@ function build3d(c){
    if(ch.sil==='circle'||ch.sil==='egg')glint(m,r*.75);
   }
   else{m=outlined(new THREE.CylinderGeometry(c.d*k*.22,c.d*k*.22,p.w*k,20),mat('#ffd45c'),1.12)}
-  const x=2.6*Math.cos(p.a),z=2.6*Math.sin(p.a);m.position.set(x,0,z);
+  const on=sel!==null&&p.oi===sel,rad=on?2.78:2.6;
+  if(on){m.children.forEach(ch=>{if(ch.material===G.outline){ch.material=G.outlineSel;ch.scale.multiplyScalar(1.1)}});focusA.push(p.a)}
+  const x=rad*Math.cos(p.a),z=rad*Math.sin(p.a);m.position.set(x,on?.12:0,z);
   if(p.t==='c')m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(-Math.sin(p.a),0,Math.cos(p.a)));
   else m.lookAt(2*x,0,2*z);
   g.add(m);
  });
+ G.focus=focusA.length?(focusA[0]+focusA[focusA.length-1])/2-Math.PI/2:0;
 }
 function draw2d(c){
  const n=c.ok?c.n:MIN_BEADS;
- $('c2').innerHTML=ringSVG({word:c.ok?S.word:'',charms:c.ok?S.charms:[],n,d:c.d,cl:c.cl,pal:S.pal,shape:S.shape,lstyle:S.lstyle,cx:300,cy:330,rx:240,ry:120});
+ $('c2').innerHTML=ringSVG({word:c.ok?S.word:'',charms:c.ok?S.charms:[],n,d:c.d,cl:c.cl,pal:S.pal,shape:S.shape,lstyle:S.lstyle,order:c.ok?S.order:null,sel:sel,cx:300,cy:330,rx:240,ry:120});
 }
 
 // ---------- painel ----------
@@ -782,7 +835,7 @@ function chipRow(el,items,isOn,pick,label){
  el.onclick=e=>{const b=e.target.closest('button');if(b){pick(items[+b.dataset.i]);render()}};
 }
 const icon=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${svgCharm(k,20,20,15)}</svg>`;
-let has3d=false,ctab='todos';
+let has3d=false,ctab='todos',sel=null,pending=null,hist=[],hi=-1,restoring=false;
 function render(){
  chipRow($('fits'),Object.keys(FIT),k=>k===S.fit,k=>S.fit=k,k=>FIT[k].n);
  chipRow($('shapes'),SHAPES,s=>s[0]===S.shape,s=>S.shape=s[0],s=>s[1]);
@@ -797,12 +850,20 @@ function render(){
  $('charmTabs').onclick=e=>{const b=e.target.closest('button');if(b){ctab=b.dataset.t;render()}};
  const shown=ks.filter(k=>ctab==='todos'||CHARMS[k].cat.split(' ').includes(ctab));
  $('charmAdd').innerHTML=shown.map(k=>`<button class="cb" data-k="${k}" ${canAddCharm(k)?'':'disabled'} aria-label="Adicionar ${CHARMS[k].n}"><svg viewBox="-52 -52 104 104" aria-hidden="true">${charmArt(k)}</svg>${CHARMS[k].n}<small>${CHARMS[k].mm} mm</small></button>`).join('');
- $('charmAdd').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k;if(canAddCharm(k)){S.charms.push(k);render();toast(CHARMS[k].n+' entrou na pulseira')}};
+ $('charmAdd').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=b.dataset.k;
+  if(pending){const o2=S.order.slice();if(pending.mode==='trocar')o2[pending.at]='x:'+k;else o2.splice(pending.at,0,'x:'+k);
+   const test=charmsFrom(o2);
+   if(!(test.length<=8&&calcFor(S.word,test,S.wrist,S.fit,S.size,S.clasp,S.shape).ok)){toast('Não cabe nesse pulso');return}
+   S.order=o2;sel=pending.at;S.charms=charmsFrom(S.order);pending=null;showTab('ordem');render();toast(CHARMS[k].n+' entrou na posição escolhida');return}
+  if(canAddCharm(k)){S.charms.push(k);render();toast(CHARMS[k].n+' entrou na pulseira')}};
+ $('pendingMsg').hidden=!pending;if(pending)$('pendingMsg').innerHTML=(pending.mode==='trocar'?'Escolha a peça que vai no lugar.':'Escolha a peça para a posição marcada.')+' <button class="back" id="cancelPend">Cancelar</button>';
+ if(pending)$('cancelPend').onclick=()=>{pending=null;showTab('ordem');render()};
  $('charmMine').innerHTML=S.charms.map((k,i)=>`<button data-i="${i}" aria-label="Tirar ${CHARMS[k].n}">${icon(k)}${CHARMS[k].n} ✕</button>`).join('');
  $('charmMine').onclick=e=>{const b=e.target.closest('button');if(b){S.charms.splice(+b.dataset.i,1);render()}};
  if(document.activeElement!==$('word'))$('word').value=S.word;
  if(document.activeElement!==$('wrist'))$('wrist').value=S.wrist;
  const c=calc();
+ if(S.order&&c.ok)S.order=syncOrder(S.order,S.word,S.charms,c.n);
  $('charmHint').textContent=S.charms.length>=8?'Máximo de 8 contas especiais por pulseira.':`Cada uma ocupa de ${Math.min(...ks.map(k=>CHARMS[k].mm))} a ${Math.max(...ks.map(k=>CHARMS[k].mm))} mm no fio e entra na conta do pulso.`;
  $('wordHint').textContent=`Cabem até ${c.maxL} letras com essas escolhas.`;
  const fitTxt=Math.abs(c.diff)<1?'Fica no tamanho certinho.':`Fica ${Math.abs(c.diff).toFixed(0)} mm mais ${c.diff>0?'folgada':'justa'} que a medida ideal, porque as contas são inteiras.`;
@@ -816,6 +877,8 @@ function render(){
  $('each').textContent=c.ok?`${brl(c.each)} cada${c.disc?` · ${Math.round(c.disc*100)}% de desconto`:''}`:'';
  $('add').disabled=!c.ok;$('mAdd').disabled=!c.ok;$('mTotal').textContent=brl(c.ok?c.total:0);
  if(has3d)build3d(c);else draw2d(c);
+ renderSeq(c);
+ remember();
  renderCart();
 }
 const FREE_SHIP=99; // exemplo: frete grátis acima deste valor
@@ -834,6 +897,65 @@ function renderCart(){
  $('items').innerHTML=S.cart.length?S.cart.map((it,i)=>`<div class="item"><div><b>${esc(it.title)}</b><br><small>${esc(it.desc)}</small><br>${brl(it.price)}</div><button data-i="${i}">Remover</button></div>`).join(''):'<p>Seu carrinho está vazio.</p>';
  $('cartTotal').textContent=brl(S.cart.reduce((a,b)=>a+b.price,0));
 }
+
+// ===== montagem peça a peça =====
+const charmsFrom=o=>o.filter(t=>t.startsWith('x:')).map(t=>t.slice(2));
+function curTokens(c){return S.order||autoOrder(c.ok?S.word:'',c.ok?S.charms:[],c.ok?c.n:MIN_BEADS)}
+function ensureOrder(){if(!S.order){const c=calc();S.order=autoOrder(S.word,S.charms,c.ok?c.n:MIN_BEADS)}}
+function beadColorIdx(o,i){const t=o[i];if(t.includes(':'))return+t.split(':')[1];return o.slice(0,i).filter(x=>x[0]==='b').length}
+function moveTok(i,d){ensureOrder();const o=S.order,L=o.length,j=(i+d+L)%L;const [t]=o.splice(i,1);o.splice(j,0,t);sel=j;render();
+ const el=document.querySelector(`#seq [data-i="${j}"]`);el&&el.scrollIntoView({block:'nearest',inline:'center'})}
+function renderSeq(c){
+ const o=curTokens(c),cols=PALS[S.pal][1];
+ if(sel!==null&&sel>=o.length)sel=null;
+ $('seq').innerHTML=o.map((t,i)=>{const on=i===sel?' on':'';
+  if(t[0]==='b')return`<button class="sq b${on}" data-i="${i}" role="option" aria-selected="${!!on}" aria-label="Conta ${i+1}"><i style="background:${cols[beadColorIdx(o,i)%cols.length]}"></i></button>`;
+  if(t==='N')return`<button class="sq n${on}" data-i="${i}" role="option" aria-selected="${!!on}" aria-label="Nome ${esc(S.word)}">${esc(S.word)}</button>`;
+  const k=t.slice(2);return`<button class="sq x${on}" data-i="${i}" role="option" aria-selected="${!!on}" aria-label="${esc(CHARMS[k]?CHARMS[k].n:k)}"><svg viewBox="-52 -52 104 104" aria-hidden="true">${CHARMS[k]?charmArt(k):''}</svg></button>`}).join('');
+ let bar='';
+ if(sel===null)bar='<p>Toque numa peça da fila para mudar de lugar, trocar ou tirar. Arraste a peça marcada para levar longe.</p><button class="act" data-a="add">+ Especial depois do nome</button>';
+ else{const t=o[sel];bar='<button class="mv" data-a="left" aria-label="Mover para a esquerda">◀</button><button class="mv" data-a="right" aria-label="Mover para a direita">▶</button>';
+  if(t[0]==='b'){const ci=beadColorIdx(o,sel)%cols.length;bar+=cols.map((col,j)=>`<button class="sw" data-c="${j}" style="background:${col}" aria-label="Cor ${j+1}" aria-pressed="${j===ci}"></button>`).join('')+'<button class="act" data-a="insert">+ Especial aqui</button>'}
+  else if(t==='N')bar+='<button class="act" data-a="name">Editar nome</button>';
+  else bar+='<button class="act" data-a="swap">Trocar</button><button class="act" data-a="del">Tirar</button>';
+  bar+='<button class="act" data-a="done">Pronto</button>'}
+ $('seqBar').innerHTML=bar;
+ $('undoBtn').disabled=hi<=0;$('redoBtn').disabled=hi>=hist.length-1;
+}
+$('seq').onclick=e=>{const b=e.target.closest('.sq');if(!b||dragged)return;const i=+b.dataset.i;sel=sel===i?null:i;render()};
+$('seqBar').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(b.dataset.c!==undefined){ensureOrder();S.order[sel]='b:'+b.dataset.c;render();return}
+ if(a==='left')return moveTok(sel,-1);if(a==='right')return moveTok(sel,1);
+ if(a==='done'){sel=null;render();return}
+ if(a==='name'){sel=null;render();showTab('nome');$('word').focus();return}
+ if(a==='del'){ensureOrder();S.order.splice(sel,1);S.charms=charmsFrom(S.order);sel=null;render();return}
+ if(a==='swap'){ensureOrder();pending={mode:'trocar',at:sel};showTab('especiais');render();return}
+ if(a==='insert'||a==='add'){ensureOrder();if(S.charms.length>=8){toast('Máximo de 8 contas especiais');return}
+  const at=a==='insert'?sel:(S.order.indexOf('N')+1||Math.floor(S.order.length/2));pending={mode:'inserir',at};showTab('especiais');render()}};
+$('seqTools').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(a==='auto'){S.order=null;sel=null;render();toast('Ordem automática');return}
+ ensureOrder();const o=S.order,hasN=o.includes('N'),ch=o.filter(t=>t.startsWith('x:')),nb=o.filter(t=>t[0]==='b').length;
+ if(a==='centro'){if(!hasN){toast('Escreva um nome primeiro');return}const r=o.filter(t=>t!=='N');r.splice(Math.floor(r.length/2),0,'N');S.order=r}
+ if(a==='espalhar'){const L=o.length,slots=new Array(L).fill(null),m=ch.length;slots[0]=hasN?'N':null;
+  ch.forEach((t,j)=>{let p=Math.round((j+1)*L/(m+1))%L;while(slots[p])p=(p+1)%L;slots[p]=t});
+  for(let i=0;i<L;i++)if(!slots[i])slots[i]='b';const h=Math.floor(L/2);S.order=slots.slice(L-h).concat(slots.slice(0,L-h))}
+ if(a==='simetrico'){let pool=nb;const L1=[],R1=[];ch.forEach((t,j)=>{const side=j%2?L1:R1;if(side.length&&pool>0){side.push('b');pool--}side.push(t)});
+  const restL=Math.floor(pool/2),restR=pool-restL;S.order=new Array(restL).fill('b').concat(L1.reverse(),hasN?['N']:[],R1,new Array(restR).fill('b'))}
+ sel=null;render();toast(b.textContent)};
+// arrastar a peça marcada
+let dragged=false,dragFrom=null;
+$('seq').addEventListener('pointerdown',e=>{const b=e.target.closest('.sq.on');if(!b)return;dragFrom=+b.dataset.i;dragged=false;b.setPointerCapture(e.pointerId)});
+$('seq').addEventListener('pointermove',e=>{if(dragFrom===null)return;const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest&&el.closest('.sq');
+ document.querySelectorAll('#seq .drop').forEach(x=>x.classList.remove('drop'));if(t&&+t.dataset.i!==dragFrom){dragged=true;t.classList.add('drop')}});
+$('seq').addEventListener('pointerup',e=>{if(dragFrom===null)return;const el=document.elementFromPoint(e.clientX,e.clientY),t=el&&el.closest&&el.closest('.sq');
+ const from=dragFrom;dragFrom=null;if(dragged&&t){ensureOrder();const to=+t.dataset.i;const [x]=S.order.splice(from,1);S.order.splice(to,0,x);sel=to;render()}setTimeout(()=>dragged=false,0)});
+$('seq').addEventListener('pointercancel',()=>{dragFrom=null;dragged=false});
+// desfazer e refazer
+const HKEYS=['order','word','charms','wrist','fit','shape','pal','size','lstyle','fin','clasp'];
+function remember(){if(restoring)return;const o={};HKEYS.forEach(k=>o[k]=S[k]);const j=JSON.stringify(o);if(hist[hi]===j)return;hist=hist.slice(0,hi+1);hist.push(j);if(hist.length>100)hist.shift();hi=hist.length-1;$('undoBtn').disabled=hi<=0;$('redoBtn').disabled=true}
+function restore(j){restoring=true;Object.assign(S,JSON.parse(j));sel=null;pending=null;render();restoring=false;$('undoBtn').disabled=hi<=0;$('redoBtn').disabled=hi>=hist.length-1}
+$('undoBtn').onclick=()=>{if(hi>0)restore(hist[--hi])};
+$('redoBtn').onclick=()=>{if(hi<hist.length-1)restore(hist[++hi])};
 $('word').oninput=e=>{let w=clean(e.target.value).slice(0,calc().maxL);S.word=w;e.target.value=w;render()};
 $('wrist').oninput=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(v>=WRIST_MIN&&v<=WRIST_MAX){S.wrist=v;render()}};
 $('wrist').onchange=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));S.wrist=Math.min(WRIST_MAX,Math.max(WRIST_MIN,v||16));e.target.value=S.wrist;render()};
@@ -841,15 +963,15 @@ $('minus').onclick=()=>{S.qty=Math.max(1,S.qty-1);render()};
 $('plus').onclick=()=>{S.qty=Math.min(50,S.qty+1);render()};
 $('add').onclick=()=>{const c=calc();if(!c.ok)return;
  const sp=S.charms.length?' + '+S.charms.map(k=>CHARMS[k].n.toLowerCase()).join(', '):'';
- S.cart.push({title:`${S.qty}× pulseira ${S.word||'sem nome'}`,desc:`Pulso ${cm(c.w)} cm, ${FIT[S.fit].n.toLowerCase()} · ${c.n} contas ${c.d} mm${sp} · ${PALS[S.pal][0]} · ${S.fin}`,price:+c.total.toFixed(2)});
+ S.cart.push({title:`${S.qty}× pulseira ${S.word||'sem nome'}`,desc:`${S.order?'Ordem escolhida peça a peça · ':''}Pulso ${cm(c.w)} cm, ${FIT[S.fit].n.toLowerCase()} · ${c.n} contas ${c.d} mm${sp} · ${PALS[S.pal][0]} · ${S.fin}`,price:+c.total.toFixed(2)});
  render();$('cart').showModal()};
 $('cartBtn').onclick=()=>$('cart').showModal();
 $('mAdd').onclick=()=>$('add').click();
 new IntersectionObserver(es=>$('mbar').classList.toggle('on',es[0].isIntersecting),{threshold:.05}).observe($('monte'));
 $('closeCart').onclick=()=>$('cart').close();
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
- document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
- document.querySelectorAll('.panel .tab').forEach(x=>x.hidden=x.dataset.t!==t)};
+function showTab(t){document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.t===t)));
+ document.querySelectorAll('.panel .tab').forEach(x=>x.hidden=x.dataset.t!==t)}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t!=='especiais')pending=null;if(b.dataset.t!=='ordem'&&sel!==null){sel=null;render()}showTab(b.dataset.t)};
 $('cart').addEventListener('close',()=>$('cartBox').classList.remove('s2'));
 $('toStep2').onclick=()=>{if(S.cart.length)$('cartBox').classList.add('s2')};
 $('backStep1').onclick=()=>$('cartBox').classList.remove('s2');
@@ -860,7 +982,7 @@ $('cep').oninput=async e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);e.t
   $('cepMsg').textContent=j.erro?'Não achei esse CEP. Confira os números.':`Entrega para ${j.localidade} (${j.uf}). O valor do frete entra quando a loja abrir.`}
  catch(_){$('cepMsg').textContent='Não consegui consultar o CEP agora.'}};
 // compartilhar a pulseira montada
-const SHARE_KEYS=['word','charms','wrist','fit','shape','pal','size','lstyle','fin','clasp'];
+const SHARE_KEYS=['word','charms','wrist','fit','shape','pal','size','lstyle','fin','clasp','order'];
 $('shareBtn').onclick=async()=>{const o={};SHARE_KEYS.forEach(k=>o[k]=S[k]);
  const url=location.origin+location.pathname+'#p='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(o)))));
  if(navigator.share){try{await navigator.share({title:'Minha pulseira Beadz',text:'Olha a pulseira que eu montei na Beadz',url});return}catch(_){}}
@@ -873,6 +995,7 @@ function readShared(){const m=location.hash.match(/^#p=(.+)$/);if(!m)return null
   if(FIT[o.fit])d.fit=o.fit;if(PALS[o.pal])d.pal=o.pal;if(FINS[o.fin])d.fin=o.fin;if(CLASP[o.clasp])d.clasp=o.clasp;
   if(SHAPES.some(x=>x[0]===o.shape))d.shape=o.shape;if(SIZES.some(x=>x[0]===+o.size))d.size=+o.size;
   if(LSTYLES.some(x=>x[0]===o.lstyle))d.lstyle=o.lstyle;
+  if(Array.isArray(o.order)&&o.order.length<=90&&o.order.every(t=>typeof t==='string'&&(/^b(:\d{1,2})?$/.test(t)||t==='N'||(t.startsWith('x:')&&CHARMS[t.slice(2)])))){d.order=o.order;d.charms=charmsFrom(o.order).slice(0,8)}
   return d}catch(_){return null}}
 $('items').onclick=e=>{const b=e.target.closest('button');if(b){S.cart.splice(+b.dataset.i,1);render()}};
 $('menuBtn').onclick=()=>$('menu').showModal();
