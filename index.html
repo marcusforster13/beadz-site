@@ -1060,7 +1060,7 @@ $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=CA
 // presentes
 $('giftArt').innerHTML=[['MAMA',['coracao'],'baby',72,'#ffd6e8'],['BFF',['smile','coracao'],'sunset',210,''],['',['estrela','nuvem','estrela'],'ocean',348,'']].map(([w,ch,p,cy])=>ringSVG({word:w,charms:ch,n:stdN(w,ch),d:8,pal:p,cx:260,cy,rx:200,ry:40})).join('');
 // mais amadas
-const prodCard=(p,i,t)=>`<div class="prod${t==='s'?' stk':''}"><img src="${p.img}" alt="Pulseira ${esc(p.n)}" loading="lazy" width="${t==='s'?640:480}" height="${t==='s'?303:480}"><b>${esc(p.n)}</b><span class="d">${esc(p.d)}</span><span class="p">${p.de?'<s>'+brl(p.de)+'</s> ':''}${brl(p.p)}</span><button data-t="${t}" data-i="${i}">${t==='s'?'Adicionar as 3':'Adicionar'}</button></div>`;
+const prodCard=(p,i,t)=>`<div class="prod${t==='s'?' stk':''}"><img src="${p.img}" alt="${t==='s'?esc(p.n)+': 3 pulseiras juntas':'Pulseira '+esc(p.n)}" loading="lazy" width="${t==='s'?640:480}" height="${t==='s'?320:480}"><b>${esc(p.n)}</b><span class="d">${esc(p.d)}</span><span class="p">${p.de?'<s>'+brl(p.de)+'</s> ':''}${brl(p.p)}</span><button data-t="${t}" data-i="${i}">${t==='s'?'Adicionar as 3':'Adicionar'}</button></div>`;
 $('prods').innerHTML=PRODS.map((p,i)=>prodCard(p,i,'p')).join('');
 $('stacks').innerHTML=STACKS.map((p,i)=>prodCard(p,i,'s')).join('');
 $('prods').onclick=$('stacks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const st=b.dataset.t==='s',p=(st?STACKS:PRODS)[+b.dataset.i];S.cart.push(st?{title:p.n+' (3 pulseiras)',desc:p.it.map(k=>PRODS.find(x=>x.k===k).n).join(', ')+' · tamanho padrão, pulso de 16 cm',price:p.p}:{title:'Pulseira '+p.n,desc:'Tamanho padrão, pulso de 16 cm',price:p.p});render();$('cart').showModal()};
