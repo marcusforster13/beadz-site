@@ -2,19 +2,21 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bfe3fa">
 <title>Beadz (rascunho)</title>
 <meta name="claude:search" content="Rascunho da loja Beadz de pulseiras de miçangas impressas em 3D, em estilo de loja de moda: títulos grandes em caixa alta, azul bebê, faixas de cor e vitrines que deslizam. O cliente escreve um nome, coloca contas especiais como smile, coração, estrela, flor e nuvem, informa a medida do pulso e vê a pulseira girando em 3D com o número exato de contas e o preço.">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#0b1a2a);--ink:light-dark(#1d2b4f,#eef6ff);--soft:light-dark(#55627f,#b9c8dc);
---baby:light-dark(#bfe3fa,#16324d);--plate:light-dark(#eef8ff,#102538);--butter:#ffe57a;--pinky:#ffd6e8;--lilac:#dcd0ff;
---hot:light-dark(#d4497f,#ff8fb8);--blue:light-dark(#1f6fc4,#9fd4f7);--line:light-dark(#d9ecf8,#2b4560);--card:light-dark(#ffffff,#12283c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#1d2b4f;--soft:#3e4a68;
+--baby:#bfe3fa;--plate:#eef8ff;--butter:#ffe57a;--pinky:#ffd6e8;--lilac:#dcd0ff;
+--pink:#ff8fb8;--blue:#1f6fc4;--line:#cfe3f3;--card:#ffffff}
+/* site sempre no tema claro, com as cores oficiais do logo */
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -35,9 +37,10 @@ nav{display:flex;align-items:center;gap:22px;padding:12px 0}
 .links{display:flex;gap:20px}
 .links a{text-decoration:none;font-weight:800;text-transform:uppercase;font-size:14px}
 .cartbtn{display:flex;align-items:center;gap:8px;background:none;border:0;font-weight:800;min-height:44px;cursor:pointer}
-.cartbtn b{background:var(--ink);color:var(--bg);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px}
-.menubtn{position:fixed;right:16px;bottom:16px;z-index:30;display:none;background:#1d2b4f;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:48px;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
-.marquee{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;font-family:Fredoka;font-weight:600;font-size:18px;padding:8px 0}
+.cartbtn b{background:#1d2b4f;color:#ffffff;border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.menubtn{display:none;background:#1d2b4f;color:#fff;border:0;border-radius:999px;width:48px;height:48px;font-size:22px;cursor:pointer}
+.mbar{display:none}
+.marquee{background:#1d2b4f;color:#ffffff;overflow:hidden;white-space:nowrap;font-family:Fredoka;font-weight:600;font-size:18px;padding:8px 0}
 .marquee div{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
 .hero{background:var(--baby);padding:0 0 32px}
@@ -50,13 +53,13 @@ nav{display:flex;align-items:center;gap:22px;padding:12px 0}
 .over h1{max-width:9ch}
 .tags{position:absolute;left:24px;bottom:20px;right:24px;display:flex;gap:8px;flex-wrap:wrap;font-size:14px;pointer-events:none}
 .tags span{background:var(--card);border-radius:999px;padding:6px 12px;font-weight:800}
-.drag{position:absolute;right:24px;bottom:20px;font-size:13px;font-weight:700;color:var(--soft)}
+.drag{position:absolute;right:24px;bottom:20px;font-size:13px;font-weight:800;color:var(--ink)}
 .panel{background:var(--card);border-radius:28px;padding:22px;margin:24px 20px 0 0;align-self:start}
 .group{margin-bottom:16px}
 .lbl{display:block;font-weight:800;margin-bottom:8px;text-transform:uppercase;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:2px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:6px}
-.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip{border:2px solid var(--line);background:#ffffff;color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{border-color:#1d2b4f;background:#1d2b4f;color:#ffffff}
 .chip svg{width:26px;height:26px;flex:none}
 .mine{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .mine button{border:0;background:var(--baby);border-radius:999px;padding:6px 10px;font-weight:700;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
@@ -70,14 +73,14 @@ input#word{font-family:Fredoka;font-weight:700;font-size:22px;letter-spacing:3px
 .fit{background:var(--plate);border-radius:20px;padding:14px 16px;margin:4px 0 16px}
 .fit b{font-family:Fredoka;font-size:22px;font-weight:700}
 .fit p{margin:2px 0}
-.warn{color:var(--hot)}
+.warn{color:var(--ink)}.fit.bad{background:var(--pinky)}
 .price{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:14px}
 .price b.big{font-family:Fredoka;font-size:40px;color:var(--blue);line-height:1}
 .price small{display:block;color:var(--soft)}
 .stepper{display:flex;align-items:center;gap:8px}
 .stepper button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-weight:800;cursor:pointer}
 .add{width:100%;margin-top:14px;background:#1f6fc4;color:#fff;border:0;border-radius:999px;min-height:54px;font-weight:800;font-size:17px;cursor:pointer}
-.add:disabled{opacity:.45;cursor:not-allowed}
+.add:disabled{opacity:.45;cursor:not-allowed}.chip:disabled{opacity:.45;cursor:not-allowed}
 .sample{font-size:13px;color:var(--soft);margin:10px 0 0}
 section{padding:64px 0}
 .scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
@@ -85,7 +88,7 @@ section{padding:64px 0}
 .cat{width:clamp(160px,22vw,240px);background:none;border:0;padding:0;text-align:left;cursor:pointer}
 .cat svg{width:100%;height:auto;display:block;border-radius:6px;transition:transform .3s}
 .cat:hover svg{transform:scale(1.03)}
-.cat span{display:block;margin-top:8px;color:var(--hot);font-weight:800;text-transform:uppercase}
+.cat span{display:inline-block;margin-top:8px;color:var(--ink);font-weight:800;text-transform:uppercase;border-bottom:3px solid var(--pink)}
 .banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(360px,48vw,560px)}
 .banner .art{display:grid;place-items:center;padding:24px}
 .banner .art svg{width:min(100%,520px);height:auto}
@@ -95,12 +98,11 @@ section{padding:64px 0}
 .strip .prod{width:clamp(170px,20vw,220px);display:flex;flex-direction:column;gap:4px}
 .strip .prod svg{width:100%;height:auto;background:var(--plate);border-radius:6px;display:block}
 .strip .prod b{font-family:Fredoka;font-weight:600}
-.strip .prod .p{color:var(--blue);font-weight:800}
+.strip .prod .p{color:var(--ink);font-weight:800}
 .strip .prod button{margin-top:6px;border:2px solid var(--ink);background:transparent;border-radius:999px;min-height:44px;font-weight:800;cursor:pointer}
-.how{background:#1d2b4f;color:#eef6ff}
+.how{background:#1d2b4f;color:#ffffff}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
 .steps .n{font-family:Fredoka;font-weight:700;font-size:64px;line-height:1;color:var(--baby)}
-:root[data-theme=dark] .how{background:#071322}
 .measure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
 .measure ol{padding-left:22px;margin:0;font-size:18px}.measure li{margin-bottom:10px}
 .faq details{border-top:2px solid var(--line);padding:16px 0}
@@ -109,7 +111,7 @@ section{padding:64px 0}
 .news form{display:flex;gap:10px;max-width:520px;margin:16px auto 0;flex-wrap:wrap}
 .news input{flex:1 1 240px}
 .news button{background:#1d2b4f;color:#fff;border:0;border-radius:999px;padding:0 22px;min-height:46px;font-weight:800;cursor:pointer}
-footer{background:#1d2b4f;color:#eef6ff;padding:40px 0 24px}
+footer{background:#1d2b4f;color:#ffffff;padding:40px 0 24px}
 footer .big{display:block;width:min(100%,900px);height:auto;background:#bfe3fa;border-radius:28px;padding:clamp(12px,3vw,32px)}
 footer .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;margin-bottom:24px;font-size:15px}
 dialog{border:0;border-radius:24px;padding:0;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
@@ -118,10 +120,16 @@ dialog::backdrop{background:rgba(29,43,79,.5)}
 .dl nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0}
 .dl nav a{font-family:Fredoka;font-weight:700;font-size:34px;text-transform:uppercase;text-decoration:none}
 .item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.item button{background:none;border:0;color:var(--hot);font-weight:800;cursor:pointer;min-height:44px}
+.item button{background:none;border:0;color:var(--ink);text-decoration:underline;font-weight:800;cursor:pointer;min-height:44px}
 .close{float:right;background:none;border:2px solid var(--line);border-radius:999px;min-height:44px;min-width:44px;cursor:pointer;font-weight:800}
 .checkout{width:100%;margin-top:14px;min-height:50px;border-radius:999px;border:0;background:var(--line);color:var(--soft);font-weight:800}
-@media(max-width:900px){.builder,.banner,.measure{grid-template-columns:minmax(0,1fr)}.panel{margin:0 16px}.steps{grid-template-columns:minmax(0,1fr)}.links{display:none}.menubtn{display:block}.banner .txt{order:2}}
+@media(max-width:900px){.builder,.banner,.measure{grid-template-columns:minmax(0,1fr)}.panel{margin:0 12px;padding:18px}.steps{grid-template-columns:minmax(0,1fr)}.links{display:none}.menubtn{display:grid;place-items:center}.banner .txt{order:2}
+ .logo img{height:44px}.stage{min-height:min(118vw,520px)}.over{left:16px;top:16px;right:16px}h1{font-size:clamp(36px,10vw,52px)}.tags{left:16px;bottom:14px}.drag{display:none}
+ .row{grid-template-columns:minmax(0,1fr)}.chip{padding:8px 12px}section{padding:48px 0}
+ .mbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#ffffff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(29,43,79,.08);transform:translateY(110%);transition:transform .25s}
+ .mbar.on{transform:none}.mbar small{display:block;color:var(--soft);font-size:13px}.mbar b{font-family:Fredoka;font-size:26px;color:var(--ink)}
+ .mbar button{background:#1f6fc4;color:#fff;border:0;border-radius:999px;min-height:52px;padding:0 26px;font-weight:800;font-size:17px;cursor:pointer}.mbar button:disabled{opacity:.45}
+ body{padding-bottom:84px}}
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none;padding-left:20px}.cat svg{transition:none}}
 </style>
 </head>
@@ -131,6 +139,7 @@ dialog::backdrop{background:rgba(29,43,79,.5)}
   <a class="logo" href="#top"><img src="logo.svg" alt="Beadz" width="125" height="52"></a>
   <div class="links"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a></div>
   <button class="cartbtn" id="cartBtn">Carrinho <b id="cartN">0</b></button>
+  <button class="menubtn" id="menuBtn" aria-label="Abrir menu">☰</button>
 </nav></div></header>
 <div class="marquee" aria-hidden="true"><div>Seu nome em miçanga ✦ Smile, coração, estrela, flor e nuvem ✦ Impresso em 3D sob encomenda ✦ No tamanho exato do seu pulso ✦ Seu nome em miçanga ✦ Smile, coração, estrela, flor e nuvem ✦</div></div>
 
@@ -223,12 +232,12 @@ dialog::backdrop{background:rgba(29,43,79,.5)}
 </div></section>
 </main>
 
+<div class="mbar" id="mbar"><div><small>Total estimado</small><b id="mTotal">R$ 0,00</b></div><button id="mAdd">Adicionar</button></div>
 <footer><div class="wrap">
   <div class="cols"><div>Miçangas e pulseiras impressas em 3D sob encomenda.</div><div>Mercado Livre, Shopee e Amazon em breve.</div></div>
   <img class="big" src="logo.svg" alt="Beadz">
 </div></footer>
 
-<button class="menubtn" id="menuBtn">MENU ☰</button>
 <dialog id="menu"><div class="dl"><button class="close" id="closeMenu" aria-label="Fechar menu">✕</button>
   <nav id="menuNav"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="#duvidas">Dúvidas</a></nav>
 </div></dialog>
@@ -367,7 +376,7 @@ function init3d(){
  try{
   const cv=$('c3');
   const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  renderer.setPixelRatio(Math.min(innerWidth<700?1.75:2,window.devicePixelRatio||1));
   renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
   const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);
   // ambiente de estúdio para reflexos
@@ -473,14 +482,14 @@ function render(){
  $('wordHint').textContent=`Cabem até ${c.maxL} letras com essas escolhas.`;
  const fitTxt=Math.abs(c.diff)<1?'Fica no tamanho certinho.':`Fica ${Math.abs(c.diff).toFixed(0)} mm mais ${c.diff>0?'folgada':'justa'} que a medida ideal, porque as contas são inteiras.`;
  const parts=[`${c.n} contas`];if(c.L)parts.push(`${c.L} letras`);if(S.charms.length)parts.push(`${S.charms.length} especia${S.charms.length>1?'is':'l'}`);if(c.cl)parts.push('fecho');
- $('fitBox').innerHTML=c.ok
+ $('fitBox').className='fit'+(c.ok?'':' bad');$('fitBox').innerHTML=c.ok
   ?`<b>${parts.join(' + ')}</b><p>Volta interna de ${(c.inner/10).toFixed(1)} cm para um pulso de ${c.w.toFixed(1)} cm (${FIT[S.fit].n.toLowerCase()}).</p><p>${fitTxt}</p>`
   :`<b class="warn">Não cabe tudo nesse pulso</b><p>Tire ${c.L-c.maxL>0?`${c.L-c.maxL} letra${c.L-c.maxL>1?'s':''}`:'uma conta especial'} ou escolha um caimento mais folgado.</p>`;
  $('tags').innerHTML=c.ok?`<span>${c.n+c.L+S.charms.length} peças</span><span>${(c.inner/10).toFixed(1)} cm por dentro</span>`:'';
  $('qty').textContent=S.qty;
  $('total').textContent=brl(c.ok?c.total:0);
  $('each').textContent=c.ok?`${brl(c.each)} cada${c.disc?` · ${Math.round(c.disc*100)}% de desconto`:''}`:'';
- $('add').disabled=!c.ok;
+ $('add').disabled=!c.ok;$('mAdd').disabled=!c.ok;$('mTotal').textContent=brl(c.ok?c.total:0);
  if(has3d)build3d(c);else draw2d(c);
  renderCart();
 }
@@ -499,6 +508,8 @@ $('add').onclick=()=>{const c=calc();if(!c.ok)return;
  S.cart.push({title:`${S.qty}× pulseira ${S.word||'sem nome'}`,desc:`Pulso ${c.w} cm, ${FIT[S.fit].n.toLowerCase()} · ${c.n} contas ${c.d} mm${sp} · ${PALS[S.pal][0]} · ${S.fin}`,price:+c.total.toFixed(2)});
  render();$('cart').showModal()};
 $('cartBtn').onclick=()=>$('cart').showModal();
+$('mAdd').onclick=()=>$('add').click();
+new IntersectionObserver(es=>$('mbar').classList.toggle('on',es[0].isIntersecting),{threshold:.05}).observe($('monte'));
 $('closeCart').onclick=()=>$('cart').close();
 $('items').onclick=e=>{const b=e.target.closest('button');if(b){S.cart.splice(+b.dataset.i,1);render()}};
 $('menuBtn').onclick=()=>$('menu').showModal();
