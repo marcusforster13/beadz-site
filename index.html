@@ -462,10 +462,16 @@ function pieces(word,charms,n,d,wl,cl){
  out.push(...right);
  for(let i=h;i<n;i++)out.push({t:'b',w:d,i});
  if(cl)out.push({t:'c',w:cl});
- const C=out.reduce((a,p)=>a+p.w,0),R=C/(2*Math.PI);
- const lw=left.reduce((a,p)=>a+p.w,0),rw=right.reduce((a,p)=>a+p.w,0),L=word.length*wl;
- const mid=h*d+(L?lw+L/2:(lw+rw)/2);
- let cum=0;out.forEach(p=>{p.a=Math.PI/2+(mid-(cum+p.w/2))/R;cum+=p.w});
+ // cada peça ocupa a corda do seu tamanho real no fio, sem uma entrar na outra
+ const C=out.reduce((a,p)=>a+p.w,0),span=(r)=>out.reduce((a,p)=>a+2*Math.asin(Math.min(1,p.w/(2*r))),0);
+ let lo=Math.max(...out.map(p=>p.w))/2,hi=C/(2*Math.PI)*1.2;for(let i=0;i<40;i++){const m=(lo+hi)/2;span(m)>2*Math.PI?lo=m:hi=m}
+ const R=(lo+hi)/2;out.forEach(p=>p.da=2*Math.asin(Math.min(1,p.w/(2*R))));
+ // centro do nome (ou das contas especiais) na frente
+ const st=[];let cum=0;out.forEach(p=>{st.push(cum);cum+=p.da});
+ const nc=left.length+right.length;let i0,i1;
+ if(word.length){i0=h+left.length;i1=i0+word.length-1}else if(nc){i0=h;i1=h+nc-1}
+ const mid=i0===undefined?(st[h]||0):(st[i0]+st[i1]+out[i1].da)/2;
+ cum=0;out.forEach(p=>{p.a=Math.PI/2+(mid-(cum+p.da/2));cum+=p.da});
  return{list:out,R};
 }
 
@@ -540,19 +546,27 @@ function init3d(){
   const glints=new THREE.Group();scene.add(glints);
   G={renderer,scene,cam,group,glints,rot:0,vel:0,drag:null,vis:true,shadow,ramp:toonRamp(),glintMap:glintTex(),outline:new THREE.MeshBasicMaterial({color:lin(INK),side:THREE.BackSide}),t0:performance.now()};
   const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
-   const narrow=w/h<1.05;cam.position.set(0,narrow?4.6:4.1,narrow?12.2:10.2);cam.lookAt(0,narrow?.75:.35,0);cam.updateProjectionMatrix()};
+   // celular: o título ocupa o alto, então a pulseira desce e usa a parte de baixo da tela
+   const narrow=w/h<1.05,frac=narrow?.62:.8,elev=.36,margin=1.1,Rb=2.6+.55;
+   const vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect);
+   const halfH=Rb*Math.sin(elev)+.75;
+   const dist=Math.max(Rb*margin/Math.tan(hf)+Rb*Math.cos(elev)*.5,halfH*margin/(Math.tan(vf)*frac));
+   cam.position.set(0,dist*Math.sin(elev),dist*Math.cos(elev));cam.lookAt(0,0,0);
+   cam.setViewOffset(w,h,0,-(1-frac)*h*.5,w,h);cam.updateProjectionMatrix()};
   const ro=new ResizeObserver(resize);ro.observe(cv);resize();
   const io=new IntersectionObserver(es=>{G.vis=es[0].isIntersecting});io.observe(cv);
   let lx=0;
   cv.addEventListener('pointerdown',e=>{G.drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId);$('dragHint').style.opacity=0});
   cv.addEventListener('pointermove',e=>{if(!G.drag)return;const dx=e.clientX-lx;lx=e.clientX;G.rot+=dx*.01;G.vel=dx*.01});
   const up=()=>{G.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=still?0:.0045;
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let idle=0;
   const v=new THREE.Vector3(),toCam=new THREE.Vector3(),upLeft=new THREE.Vector3();
   const tick=()=>{requestAnimationFrame(tick);if(!G.vis)return;
-   if(!G.drag){G.vel+=(auto-G.vel)*.04;G.rot+=G.vel}
    const t=(performance.now()-G.t0)/1000;
-   group.rotation.y=G.rot;group.rotation.x=.1;group.position.y=still?0:Math.sin(t*1.6)*.06;
+   if(G.drag)idle=t;
+   else if(t-idle<1.8){G.vel*=.94;G.rot+=G.vel}
+   else{const home=Math.round(G.rot/(2*Math.PI))*2*Math.PI+(still?0:Math.sin(t*.7)*.32);G.rot+=(home-G.rot)*.05}
+   group.rotation.y=G.rot;group.rotation.x=0;group.position.y=still?0:Math.sin(t*1.6)*.06;
    shadow.scale.setScalar(1-(still?0:Math.sin(t*1.6)*.02));
    group.updateMatrixWorld(true);
    // brilho branco de desenho, sempre virado para a câmera
@@ -581,7 +595,7 @@ function build3d(c){
  const glint=(src,r)=>{if(!glossy)return;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:G.glintMap,transparent:true,depthWrite:false,opacity:pearl?.8:.95}));sp.scale.setScalar(r*(pearl?.75:.6));sp.userData={src,r};G.glints.add(sp)};
  // fio rosa, como o do logo
  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,.045,10,220),mat('#ff8fb8'));ring.rotation.x=Math.PI/2;g.add(ring);
- const br=c.d/2*k*.96,bg=beadGeo(S.shape,br),lg=new THREE.BoxGeometry(c.wl*k*.95,c.wl*k*.95,c.wl*k*.78,1,1,1);
+ const br=c.d/2*k*.9,bg=beadGeo(S.shape,br),lw=c.wl*k*.88,lg=new THREE.BoxGeometry(lw,lw,lw*.62,1,1,1);
  const cg={};
  list.forEach(p=>{
   let m;
@@ -590,7 +604,7 @@ function build3d(c){
    const face=new THREE.MeshToonMaterial({map:letterTex(p.ch,white?'#ffffff':col,white?'#1d2b4f':inkOn(col)),gradientMap:G.ramp});
    m=outlined(lg,[side,side,side,side,face,side],1.07)}
   else if(p.t==='x'){
-   const r=p.w/2*k*.95,ch=CHARMS[p.k];
+   const r=p.w/2*k*.88,ch=CHARMS[p.k];
    if(p.k==='smile'){
     if(!cg.smile){const geo=extrude(polarShape(()=>1,r),r,.5);const t=smileTex(),rr=r*1.14;t.repeat.set(1/(2*rr),1/(2*rr));t.offset.set(.5,.5);cg.smile=[geo,[new THREE.MeshToonMaterial({map:t,gradientMap:G.ramp}),mat('#1f6fc4')]]}
     m=outlined(cg.smile[0],cg.smile[1],1.07);glint(m,r*.8);
