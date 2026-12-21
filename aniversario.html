@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bfe3fa">
+<title>Lembrancinhas de aniversário | Beadz</title>
+<meta name="description" content="Pulseirinhas de miçanga impressas em 3D para lembrancinha de aniversário, presas num cartão com o nome e a idade de quem faz a festa. Escolha o tema, a quantidade e veja o preço na hora.">
+<link rel="canonical" href="https://beadz.com.br/aniversario">
+<meta property="og:title" content="Lembrancinhas de aniversário Beadz">
+<meta property="og:description" content="Pulseirinha de miçanga presa num cartão de obrigado por vir, no tema da festa.">
+<meta property="og:image" content="https://beadz.com.br/og.png">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:ital,wght@0,400;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pagina.css">
+<style>
+header .in{max-width:1100px}
+.hero .in{max-width:1100px}
+.party{max-width:1100px;margin:0 auto;padding:16px 20px 56px;display:grid;gap:28px}
+@media(min-width:900px){.party{grid-template-columns:minmax(0,1fr) 380px;align-items:start}.prev{position:sticky;top:90px}}
+.step{background:var(--plate);border-radius:22px;padding:18px 18px 20px;margin:0 0 16px}
+.step h2{margin:0 0 10px;font-size:22px;display:flex;gap:10px;align-items:center}
+.step h2 i{font-style:normal;background:var(--ink);color:#fff;border-radius:999px;width:30px;height:30px;display:grid;place-items:center;font-size:16px;flex:none}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.th{border:2px solid transparent;border-radius:16px;padding:8px 6px 6px;cursor:pointer;font:inherit;font-weight:800;font-size:13px;color:var(--ink);display:grid;justify-items:center;gap:4px;min-height:96px}
+.th svg{width:40px;height:40px}
+.th[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 3px #fff inset}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:0 16px;min-height:44px;font:inherit;font-weight:800;color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.opt input{margin-top:5px;width:20px;height:20px;accent-color:#1f6fc4;flex:none}
+.opt b{display:block}.opt small{color:var(--soft)}
+.opt:has(input:checked){border-color:var(--blue)}
+label.f{display:block;font-weight:800;margin:12px 0 4px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 12px;min-height:46px}
+textarea{min-height:120px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:10px}
+.qty input{width:110px;text-align:center;font-weight:800}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+.warn{background:var(--pinky);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;margin-top:10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:0 8px 30px rgba(29,43,79,.08)}
+.card svg.cartao{display:block;width:100%;max-width:280px;margin:0 auto;border-radius:6px;box-shadow:0 10px 24px rgba(29,43,79,.18)}
+.guestnav{display:flex;justify-content:center;align-items:center;gap:10px;margin:10px 0 0;font-weight:800;font-size:14px}
+.guestnav button{background:#fff;border:2px solid var(--line);border-radius:999px;width:40px;height:40px;font-size:16px;cursor:pointer;color:var(--ink)}
+.sum{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sum .big{font-family:Fredoka,Nunito,sans-serif;font-size:34px;font-weight:700}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.tiers div{background:var(--plate);border-radius:12px;padding:6px 4px;text-align:center;font-size:13px;line-height:1.3}
+.tiers div.on{background:var(--ink);color:#fff}
+.tiers b{display:block;font-size:15px}
+.add{width:100%;min-height:52px;border:0;border-radius:999px;background:#1f6fc4;color:#fff;font:inherit;font-weight:800;font-size:17px;cursor:pointer;margin-top:6px}
+.add:disabled{opacity:.5;cursor:not-allowed}
+.sample{font-size:13px;color:var(--soft);margin:10px 0 0}
+.how3{display:grid;gap:12px;margin-top:8px}
+@media(min-width:700px){.how3{grid-template-columns:repeat(3,1fr)}}
+.how3 div{background:var(--plate);border-radius:18px;padding:14px 16px}
+.how3 b{font-family:Fredoka,Nunito,sans-serif;font-size:18px}
+.gal{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:10px 0 14px}
+.gal figure{margin:0;scroll-snap-align:start}
+.gal img{width:100%;height:auto;display:block;border-radius:18px;background:#f4f9fd}
+.gal figcaption{font-weight:800;font-size:14px;margin-top:6px;text-align:center}
+.hero .in{display:grid;gap:18px;align-items:center}
+.hero img{width:100%;max-width:420px;height:auto;border-radius:22px;justify-self:center}
+@media(min-width:900px){.hero .in{grid-template-columns:1fr 380px}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;border-radius:999px;padding:12px 20px;font-weight:800;transition:transform .25s;z-index:30}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="draft">Loja em construção: preços e prazos são de exemplo e nada está à venda ainda.</div>
+<header><div class="in"><a href="/"><img src="/logo.svg" alt="Beadz, voltar para a loja" width="110" height="46"></a><a class="go" href="/#carrinho">Carrinho (<span id="cartN">0</span>)</a></div></header>
+<div class="hero"><div class="in"><div><p class="kick">Lembrancinhas de aniversário</p><h1>Obrigado por vir!</h1><p style="font-size:18px;max-width:560px;margin:0">Uma pulseirinha de miçanga para cada convidado, presa num cartão com o nome e a idade de quem faz a festa. Escolha o tema, a quantidade e veja como fica.</p></div><img src="/img/aniversario/lembrancinha-dupla.jpg" alt="Dois cartões de lembrancinha Beadz com pulseirinhas presas: Lara, 7 anos, tema arco-íris, e Theo, 5 anos, tema fundo do mar" width="700" height="700"></div></div>
+
+<div class="party">
+<div>
+ <section class="step"><h2><i>1</i>Tema da festa</h2>
+  <div class="themes" id="themes" role="group" aria-label="Tema"></div>
+  <p class="hint">Personagens de desenho e marcas não entram: os temas são desenhos da Beadz.</p>
+ </section>
+
+ <section class="step"><h2><i>2</i>Quantas lembrancinhas</h2>
+  <div class="chips" id="qchips" role="group" aria-label="Quantidade"></div>
+  <div class="qty"><label for="qty" style="font-weight:800">Outra quantidade</label><input type="number" id="qty" min="10" max="200" step="1" inputmode="numeric"></div>
+  <p class="hint">Mínimo de 10. Quanto mais, menor o preço de cada uma.</p>
+  <label class="f" for="size">Tamanho da pulseira</label>
+  <select id="size"><option value="inf">Infantil, até uns 8 anos (14 cm)</option><option value="adu">Juvenil e adulto (16 cm)</option></select>
+ </section>
+
+ <section class="step"><h2><i>3</i>O que vai escrito na pulseira</h2>
+  <div class="opts" id="pers"></div>
+  <div id="guestsBox" hidden>
+   <label class="f" for="guests">Nomes dos convidados, um por linha</label><p class="hint" style="margin:0 0 6px">Na pulseira vai o primeiro nome. No cartão, o nome do jeito que você escrever.</p>
+   <textarea id="guests" placeholder="Ana&#10;Bento&#10;Cecília"></textarea>
+   <p class="hint" id="guestsHint"></p>
+   <label class="opt" style="margin-top:8px"><input type="checkbox" id="para" checked><span><b>Escrever "Para Ana" no cartão</b><small>Cada cartão sai com o nome do convidado no topo.</small></span></label>
+  </div>
+ </section>
+
+ <section class="step"><h2><i>4</i>O cartão</h2>
+  <div class="row2">
+   <div><label class="f" for="nome">Nome de quem faz aniversário</label><input type="text" id="nome" maxlength="14" autocomplete="off" placeholder="Lara"></div>
+   <div><label class="f" for="idade">Idade</label><input type="number" id="idade" min="0" max="120" inputmode="numeric" placeholder="7"></div>
+  </div>
+  <label class="f" for="titulo">Frase do cartão</label>
+  <select id="titulo"><option>Obrigado por vir!</option><option>Obrigada por vir!</option><option>Valeu por vir!</option><option>Que bom que você veio!</option></select>
+  <label class="f" for="data">Data da festa</label>
+  <input type="date" id="data">
+  <p class="hint" id="dataHint">A gente produz em até 5 dias úteis, mais o tempo do frete.</p>
+ </section>
+
+ <section><h2 style="font-size:24px;margin-top:8px">Como chega</h2>
+  <div class="gal"><figure><img src="/img/aniversario/lembrancinha-frente.jpg" alt="Cartão de lembrancinha com a pulseira LARA e a conta de arco-íris presa na frente" width="700" height="700" loading="lazy"><figcaption>De frente</figcaption></figure><figure><img src="/img/aniversario/lembrancinha-tres-quartos.jpg" alt="Cartão de lembrancinha visto de lado, com o resto da pulseira atrás" width="700" height="700" loading="lazy"><figcaption>De lado</figcaption></figure><figure><img src="/img/aniversario/lembrancinha-de-perto.jpg" alt="Pulseira com cubinhos de letra e conta de arco-íris impressos em 3D" width="700" height="700" loading="lazy"><figcaption>De perto</figcaption></figure><figure><img src="/img/aniversario/lembrancinha-saquinho.jpg" alt="Lembrancinha dentro do saquinho transparente com aba adesiva" width="700" height="700" loading="lazy"><figcaption>No saquinho</figcaption></figure></div>
+  <p class="hint" style="margin-top:0">Imagens em 3D do produto, tema Arco-íris.</p>
+  <div class="how3">
+   <div><b>Pulseira pronta</b><p style="margin:4px 0 0">Elástico de silicone e contas impressas em 3D nas cores da festa, com a conta especial do tema.</p></div>
+   <div><b>Presa no cartão</b><p style="margin:4px 0 0">Cartão de 6 × 9 cm com o nome e a idade, a pulseira passando por duas fendas.</p></div>
+   <div><b>No saquinho</b><p style="margin:4px 0 0">Cada lembrancinha vem num saquinho transparente, pronta para entregar na saída da festa.</p></div>
+  </div>
+ </section>
+</div>
+
+<aside class="prev"><div class="card">
+ <div id="preview" aria-live="polite"></div>
+ <div class="guestnav" id="guestNav" hidden><button id="gPrev" aria-label="Convidado anterior">◀</button><span id="gLabel"></span><button id="gNext" aria-label="Próximo convidado">▶</button></div>
+ <div class="sum">
+  <div class="tiers" id="tiers"></div>
+  <div class="tot"><span><b id="qtyLabel"></b><br><small id="each"></small></span><b class="big" id="total">R$ 0,00</b></div>
+  <button class="add" id="add">Adicionar ao carrinho</button>
+  <p class="sample">Preços de exemplo. O frete é calculado no carrinho.</p>
+ </div>
+</div></aside>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<footer><div class="in"><a href="/">Loja</a><a href="/aniversario">Aniversário</a><a href="/sobre">Sobre</a><a href="/frete">Frete e prazos</a><a href="/trocas">Trocas e devoluções</a><a href="/privacidade">Privacidade</a></div></footer>
+<script src="/cartao-aniversario.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const {THEMES,CHARMS,cardSVG}=window.BeadzCartao;
+// ===== Preços de exemplo: troque aqui =====
+const TIERS=[[10,8.90],[20,7.90],[30,6.90],[50,5.90]];        // a partir de N unidades, preço de cada
+const PERS={tema:['Cores e conta do tema','Contas lisas nas cores da festa e a conta especial do tema.',0],
+ inicial:['Inicial de cada convidado','Um cubinho com a letra do nome de cada convidado.',1.00],
+ aniversariante:['Nome de quem faz aniversário','O mesmo nome em todas, até 8 letras.',1.50],
+ convidado:['Nome de cada convidado','Cada pulseira com um nome, até 8 letras.',2.50]};
+const MIN=10,MAX=200,PROD_DAYS=5,SHIP_DAYS=7;
+const S={tema:'arco',qty:30,size:'inf',pers:'aniversariante',guests:[],para:true,nome:'',idade:'',titulo:'Obrigado por vir!',data:'',gi:0};
+const tierOf=q=>TIERS.reduce((a,t)=>q>=t[0]?t:a,TIERS[0]);
+const clean=s=>s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Z0-9]/g,'');
+function calc(){const t=tierOf(S.qty),add=PERS[S.pers][2],each=t[1]+add;return{each,total:Math.round(each*S.qty*100)/100,tier:t}}
+function guestAt(i){return S.guests[i]||''}
+function cardFor(i){
+ const g=guestAt(i),nome=S.nome.trim()||'Lara';
+ const letras=S.pers==='aniversariante'?clean(nome).slice(0,8):S.pers==='convidado'?clean((g||'Ana').split(/\s+/)[0]).slice(0,8):S.pers==='inicial'?clean(g||'Ana').slice(0,1):'';
+ return {tema:S.tema,titulo:S.titulo,nome,idade:S.idade===''?'':String(S.idade),letras,para:(S.pers==='inicial'||S.pers==='convidado')&&S.para&&g?g:'',comPulseira:true,logo:'/logo.svg'};
+}
+function addBusinessDays(d,n){const x=new Date(d);while(n>0){x.setDate(x.getDate()+1);const w=x.getDay();if(w&&w<6)n--}return x}
+function render(){
+ // temas
+ $('themes').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="th" style="background:${t.bg};color:${t.ink}" data-k="${k}" aria-pressed="${k===S.tema}"><svg viewBox="-55 -55 110 110" aria-hidden="true">${CHARMS[t.charm].art}</svg>${esc(t.n)}</button>`).join('');
+ $('qchips').innerHTML=[10,20,30,50].map(q=>`<button class="chip" data-q="${q}" aria-pressed="${q===S.qty}">${q}</button>`).join('');
+ if(document.activeElement!==$('qty'))$('qty').value=S.qty;
+ $('pers').innerHTML=Object.entries(PERS).map(([k,p])=>`<label class="opt"><input type="radio" name="pers" value="${k}" ${k===S.pers?'checked':''}><span><b>${p[0]}${p[2]?` · + ${brl(p[2])} cada`:''}</b><small>${p[1]}</small></span></label>`).join('');
+ const perGuest=S.pers==='inicial'||S.pers==='convidado';
+ $('guestsBox').hidden=!perGuest;
+ if(perGuest){const n=S.guests.length,long=S.pers==='convidado'?S.guests.filter(g=>clean(g.split(/\s+/)[0]).length>8):[];
+  $('guestsHint').textContent=(n===0?`Cole a lista de convidados. Sem nome, a pulseira vai com a conta do tema.`:n<S.qty?`${n} de ${S.qty} nomes. As outras ${S.qty-n} vão com a conta do tema.`:`${n} nomes para ${S.qty} lembrancinhas.`)+(long.length?` ${long.length} ${long.length>1?'nomes passam':'nome passa'} de 8 letras e ${long.length>1?'vão':'vai'} só com as 8 primeiras.`:'');}
+ // prévia
+ if(S.gi>=Math.max(1,S.guests.length))S.gi=0;
+ $('preview').innerHTML=`<svg class="cartao" viewBox="0 0 60 90" role="img" aria-label="Prévia do cartão com a pulseira">${cardSVG(cardFor(S.gi))}</svg>`;
+ $('guestNav').hidden=!(perGuest&&S.guests.length>1);
+ if(perGuest&&S.guests.length>1)$('gLabel').textContent=`${S.gi+1} de ${S.guests.length}: ${S.guests[S.gi]}`;
+ // preço
+ const c=calc();
+ $('tiers').innerHTML=TIERS.map((t,i)=>{const nx=TIERS[i+1];const p=t[1]+PERS[S.pers][2];return`<div class="${t===c.tier?'on':''}"><b>${brl(p)}</b>${nx?`${t[0]} a ${nx[0]-1}`:`${t[0]} ou mais`}</div>`}).join('');
+ $('qtyLabel').textContent=`${S.qty} lembrancinhas`;
+ $('each').textContent=`${brl(c.each)} cada`;
+ $('total').textContent=brl(c.total);
+ // prazo
+ if(S.data){const party=new Date(S.data+'T12:00'),ready=addBusinessDays(new Date(),PROD_DAYS),arrive=addBusinessDays(ready,SHIP_DAYS),last=new Date(party);let n=PROD_DAYS+SHIP_DAYS;while(n>0){last.setDate(last.getDate()-1);const w=last.getDay();if(w&&w<6)n--}
+  const f=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+  $('dataHint').innerHTML=party<new Date()?'<span class="warn" style="display:block">Essa data já passou.</span>':arrive>party?`<span class="warn" style="display:block">Pode não dar tempo de chegar até ${f(party)}. Fale com a gente antes de pedir.</span>`:`Dá tempo. Para chegar com folga, faça o pedido até ${f(last)}.`;
+ } else $('dataHint').textContent=`A gente produz em até ${PROD_DAYS} dias úteis, mais o tempo do frete.`;
+ $('add').disabled=!S.nome.trim();
+ $('add').textContent=S.nome.trim()?'Adicionar ao carrinho':'Escreva o nome no cartão';
+ try{$('cartN').textContent=JSON.parse(localStorage.getItem('beadz-cart')||'[]').length}catch(_){}
+}
+$('themes').onclick=e=>{const b=e.target.closest('.th');if(!b)return;S.tema=b.dataset.k;render()};
+$('qchips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;S.qty=+b.dataset.q;render()};
+$('qty').oninput=e=>{const v=Math.round(+e.target.value);if(v>=MIN&&v<=MAX){S.qty=v;render()}};
+$('qty').onchange=e=>{S.qty=Math.min(MAX,Math.max(MIN,Math.round(+e.target.value)||MIN));e.target.value=S.qty;render()};
+$('size').onchange=e=>{S.size=e.target.value;render()};
+$('pers').onchange=e=>{if(e.target.name==='pers'){S.pers=e.target.value;render()}};
+$('guests').oninput=e=>{S.guests=e.target.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,MAX);if(S.guests.length>S.qty)S.qty=Math.min(MAX,S.guests.length);render()};
+$('para').onchange=e=>{S.para=e.target.checked;render()};
+$('nome').oninput=e=>{S.nome=e.target.value;render()};
+$('idade').oninput=e=>{S.idade=e.target.value;render()};
+$('titulo').onchange=e=>{S.titulo=e.target.value;render()};
+$('data').onchange=e=>{S.data=e.target.value;render()};
+$('gPrev').onclick=()=>{S.gi=(S.gi-1+S.guests.length)%S.guests.length;render()};
+$('gNext').onclick=()=>{S.gi=(S.gi+1)%S.guests.length;render()};
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+$('add').onclick=()=>{
+ if(!S.nome.trim())return;
+ const c=calc(),t=THEMES[S.tema],perGuest=S.pers==='inicial'||S.pers==='convidado';
+ const desc=[`Tema ${t.n}`,PERS[S.pers][0],`Cartão: ${S.nome.trim()}${S.idade!==''?`, ${S.idade} anos`:''}`,S.size==='inf'?'Infantil 14 cm':'Juvenil e adulto 16 cm',perGuest?`${S.guests.length} nomes na lista`:'',S.data?`Festa em ${new Date(S.data+'T12:00').toLocaleDateString('pt-BR')}`:''].filter(Boolean).join(' · ');
+ let cart=[];try{cart=JSON.parse(localStorage.getItem('beadz-cart')||'[]');if(!Array.isArray(cart))cart=[]}catch(_){}
+ cart.push({title:`${S.qty} lembrancinhas de aniversário`,desc,price:c.total,aniversario:{tema:S.tema,qtd:S.qty,tamanho:S.size,pers:S.pers,convidados:S.guests,para:S.para,nome:S.nome.trim(),idade:S.idade,frase:S.titulo,data:S.data}});
+ try{localStorage.setItem('beadz-cart',JSON.stringify(cart.slice(-30)))}catch(_){}
+ toast('Lembrancinhas no carrinho');setTimeout(()=>location.href='/#carrinho',700);
+};
+render();document.fonts?.ready?.then(render);
+}
+</script>
+</body>
+</html>

@@ -256,7 +256,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 <div class="draft">Loja em construção: preços, produtos e medidas são de exemplo e nada está à venda ainda.</div>
 <header><div class="wrap"><nav>
   <a class="logo" href="#top"><img src="logo.svg" alt="Beadz" width="125" height="52"></a>
-  <div class="links"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="#sobre">Sobre</a></div>
+  <div class="links"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="aniversario">Aniversário</a><a href="#sobre">Sobre</a></div>
   <button class="cartbtn" id="cartBtn" aria-label="Abrir carrinho">Carrinho <b id="cartN">0</b></button>
   <button class="menubtn" id="menuBtn" aria-label="Abrir menu">☰</button>
 </nav></div></header>
@@ -344,7 +344,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 
 <div class="banner gifts">
   <div class="art"><svg viewBox="0 0 520 420" role="img" aria-label="Pilha de pulseiras" id="giftArt"></svg></div>
-  <div class="txt"><p class="kick">Para quem você ama</p><h2>Presentes</h2><p style="font-size:18px;max-width:420px">Um nome, um coração e o tamanho certo do pulso de quem vai ganhar.</p><a class="shop" href="#amadas">&gt; Ver pulseiras</a></div>
+  <div class="txt"><p class="kick">Para quem você ama</p><h2>Presentes</h2><p style="font-size:18px;max-width:420px">Um nome, um coração e o tamanho certo do pulso de quem vai ganhar.</p><a class="shop" href="#amadas">&gt; Ver pulseiras</a><br><a class="shop" href="aniversario">&gt; Lembrancinhas de aniversário</a></div>
 </div>
 
 <section id="amadas"><div class="reveal wrap">
@@ -415,13 +415,13 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 <div class="beadline" aria-hidden="true" style="background-color:#fff"></div>
 <footer><div class="wrap">
   <div class="cols"><div>Miçangas e pulseiras impressas em 3D sob encomenda.</div><div>Mercado Livre, Shopee e Amazon em breve.</div></div>
-  <ul class="links2"><li><a href="sobre">Sobre a Beadz</a></li><li><a href="frete">Frete e prazos</a></li><li><a href="trocas">Trocas e devoluções</a></li><li><a href="privacidade">Privacidade</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+  <ul class="links2"><li><a href="aniversario">Lembrancinhas de aniversário</a></li><li><a href="sobre">Sobre a Beadz</a></li><li><a href="frete">Frete e prazos</a></li><li><a href="trocas">Trocas e devoluções</a></li><li><a href="privacidade">Privacidade</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
   <img class="big" src="logo.svg" alt="Beadz" loading="lazy">
   <p class="legal">Beadz · loja em construção · CNPJ e endereço entram aqui antes de abrir as vendas.</p>
 </div></footer>
 
 <dialog id="menu"><div class="dl"><button class="close" id="closeMenu" aria-label="Fechar menu">✕</button>
-  <nav id="menuNav"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="frete">Frete e prazos</a><a href="trocas">Trocas</a></nav>
+  <nav id="menuNav"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="aniversario">Lembrancinhas de aniversário</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="frete">Frete e prazos</a><a href="trocas">Trocas</a></nav>
 </div></dialog>
 <dialog id="cart"><div class="dl" id="cartBox">
   <button class="close" id="closeCart" aria-label="Fechar carrinho">✕</button>
@@ -1036,6 +1036,8 @@ const start=d=>{if(d&&d.word!==undefined){S=Object.assign(S,d);if(!Array.isArray
  const sh=readShared();if(sh){Object.assign(S,sh);setTimeout(()=>{$('monte').scrollIntoView();toast('Essa é a pulseira que montaram para você.')},300)}
  render();document.fonts?.ready?.then(()=>{if(has3d)render()})};
 hot?.ready?hot.ready(start):start(hot?.data??{});
+// /#carrinho abre o carrinho (vindo da página de aniversário)
+if(location.hash==='#carrinho'){history.replaceState(null,'',location.pathname);setTimeout(()=>$('cart').showModal(),0)}
 }
 </script>
 </body>
