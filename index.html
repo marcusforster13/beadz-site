@@ -182,6 +182,42 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
  .mbar.on{transform:none}.mbar small{display:block;color:var(--soft);font-size:13px}.mbar b{font-family:Fredoka;font-size:26px;color:var(--ink)}
  .mbar button{background:#1f6fc4;color:#fff;border:0;border-radius:999px;min-height:52px;padding:0 26px;font-weight:800;font-size:17px;cursor:pointer}.mbar button:disabled{opacity:.45}
  footer{padding-bottom:calc(32px + env(safe-area-inset-bottom))}}
+/* ===== direção de arte: detalhes no estilo do logo ===== */
+.stage{background:radial-gradient(60% 55% at 50% 62%,#e6f5ff 0,rgba(230,245,255,0) 70%)}
+.over h1{color:#1f6fc4;text-shadow:0 .06em 0 #1d2b4f;letter-spacing:-.5px}
+.over h1 .smile{display:inline-block;width:.78em;height:.78em;vertical-align:-.08em;margin-left:.08em}
+.deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.deco svg{position:absolute;animation:bob 5s ease-in-out infinite}
+.deco .d1{right:7%;top:14%;width:44px;animation-delay:-1s}
+.deco .d2{right:22%;top:6%;width:26px;animation-delay:-2.5s}
+.deco .d3{left:5%;top:52%;width:30px;animation-delay:-.5s}
+.deco .d4{right:4%;top:46%;width:22px;animation-delay:-3.2s}
+.deco .d5{left:42%;top:26%;width:16px;animation-delay:-1.7s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-10px) rotate(6deg)}}
+.beadline{height:28px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22132%22%20height%3D%2228%22%20viewBox%3D%220%200%20132%2028%22%3E%3Cpath%20d%3D%22M0%2014H132%22%20stroke%3D%22%23ff8fb8%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231d2b4f%22%20stroke-width%3D%222%22/%3E%3Cellipse%20cx%3D%2211%22%20cy%3D%2210.5%22%20rx%3D%223%22%20ry%3D%222%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22%238fcaf5%22%20stroke%3D%22%231d2b4f%22%20stroke-width%3D%222%22/%3E%3Cellipse%20cx%3D%2233%22%20cy%3D%2210.5%22%20rx%3D%223%22%20ry%3D%222%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22%23ffd6e8%22%20stroke%3D%22%231d2b4f%22%20stroke-width%3D%222%22/%3E%3Cellipse%20cx%3D%2255%22%20cy%3D%2210.5%22%20rx%3D%223%22%20ry%3D%222%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M80%206l2.4%205%205.4.6-4%203.7%201.1%205.3-4.9-2.7-4.9%202.7%201.1-5.3-4-3.7%205.4-.6z%22%20fill%3D%22%23ffd45c%22%20stroke%3D%22%231d2b4f%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22/%3E%3Ccircle%20cx%3D%22102%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%231d2b4f%22%20stroke-width%3D%222%22/%3E%3Cellipse%20cx%3D%2299%22%20cy%3D%2210.5%22%20rx%3D%223%22%20ry%3D%222%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22%23bfe3fa%22%20stroke%3D%22%231d2b4f%22%20stroke-width%3D%222%22/%3E%3Cellipse%20cx%3D%22119%22%20cy%3D%2210.5%22%20rx%3D%223%22%20ry%3D%222%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E") repeat-x left center/132px 28px}
+.beadline.move{animation:slide 14s linear infinite}
+@keyframes slide{to{background-position:132px center}}
+.kick::before{content:"";display:inline-block;width:.85em;height:.85em;margin-right:.35em;vertical-align:-.08em;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M12%202.5l2.8%205.9%206.4.7-4.8%204.4%201.3%206.3L12%2016.6l-5.7%203.2%201.3-6.3-4.8-4.4%206.4-.7z%22%20fill%3D%22%23ffd45c%22%20stroke%3D%22%231d2b4f%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") center/contain no-repeat}
+.how .kick::before,.over .kick::before{filter:none}
+.chip{transition:transform .15s,background .2s,border-color .2s}
+.chip:active{transform:scale(.94)}
+.chip[aria-pressed=true]{animation:pop .28s ease-out}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+.add,.mbar button,.checkout.go{transition:transform .15s,box-shadow .2s}
+.add:not(:disabled):hover,.mbar button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 6px 0 #1d2b4f}
+.add:not(:disabled):active,.mbar button:not(:disabled):active{transform:translateY(1px);box-shadow:none}
+.add{box-shadow:0 4px 0 #1d2b4f}
+#cartN.bump{animation:bump .5s ease-out}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.5)}100%{transform:scale(1)}}
+.cat:hover svg{transform:scale(1.03) rotate(-1.5deg)}
+.cat svg,.strip .prod svg,.about .card{border:2px solid #1d2b4f;box-shadow:0 5px 0 #1d2b4f}
+.cat svg{border-radius:22px}.strip .prod svg{border-radius:20px}
+.trust div{border:2px solid #1d2b4f;box-shadow:0 4px 0 #1d2b4f;background:#fff}
+.panel{border:2px solid #1d2b4f;box-shadow:0 6px 0 #1d2b4f}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.deco .d1{width:34px;top:22%}.deco .d2{display:none}.deco .d5{display:none}.panel{box-shadow:0 5px 0 #1d2b4f}}
+@media(prefers-reduced-motion:reduce){.deco svg,.beadline.move,.chip[aria-pressed=true],#cartN.bump{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none;padding-left:20px}.cat svg{transition:none}}
 </style>
 </head>
@@ -202,7 +238,14 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
     <div class="stage">
       <canvas id="c3" aria-label="Pulseira em 3D. Arraste para girar."></canvas>
       <svg id="c2" viewBox="0 0 600 520" role="img" aria-label="Prévia da pulseira"></svg>
-      <div class="over"><p class="kick">Nova coleção</p><h1>Pulseiras que sorriem</h1></div>
+      <div class="deco" aria-hidden="true">
+        <svg class="d1" viewBox="0 0 32 30"><path d="M16 28C6 21 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 11-14 18z" fill="#ff8fb8" stroke="#1d2b4f" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="9" cy="9" rx="2.6" ry="1.8" fill="#fff"/></svg>
+        <svg class="d2" viewBox="0 0 32 30"><path d="M16 2l4 8.3 9 1-6.6 6.2 1.8 9L16 22l-8.2 4.5 1.8-9L3 11.3l9-1z" fill="#ffd45c" stroke="#1d2b4f" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <svg class="d3" viewBox="0 0 32 30"><path d="M16 2l4 8.3 9 1-6.6 6.2 1.8 9L16 22l-8.2 4.5 1.8-9L3 11.3l9-1z" fill="#ffd45c" stroke="#1d2b4f" stroke-width="2.4" stroke-linejoin="round"/></svg>
+        <svg class="d4" viewBox="0 0 32 32"><path d="M16 2c1 8 6 13 14 14-8 1-13 6-14 14-1-8-6-13-14-14 8-1 13-6 14-14z" fill="#ffffff" stroke="#1d2b4f" stroke-width="2"/></svg>
+        <svg class="d5" viewBox="0 0 32 32"><path d="M16 2c1 8 6 13 14 14-8 1-13 6-14 14-1-8-6-13-14-14 8-1 13-6 14-14z" fill="#ffffff" stroke="#1d2b4f" stroke-width="2"/></svg>
+      </div>
+      <div class="over"><p class="kick">Nova coleção</p><h1>Pulseiras que sorriem<svg class="smile" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#bfe3fa" stroke="#1d2b4f" stroke-width="3.5"/><ellipse cx="14.5" cy="16" rx="2.2" ry="3.2" fill="#1d2b4f"/><ellipse cx="25.5" cy="16" rx="2.2" ry="3.2" fill="#1d2b4f"/><path d="M12 23q8 8 16 0" fill="none" stroke="#1d2b4f" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="10" cy="23" rx="3" ry="1.8" fill="#ff8fb8"/><ellipse cx="30" cy="23" rx="3" ry="1.8" fill="#ff8fb8"/></svg></h1></div>
       <div class="tags" id="tags"></div>
       <div class="drag" id="dragHint">Arraste para girar</div>
     </div>
@@ -233,6 +276,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
   </div>
 </div>
 
+<div class="beadline move" aria-hidden="true"></div>
 <div class="wrap trust" aria-label="Por que a Beadz">
   <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#bfe3fa"/><path d="M11 20h18M20 11v18" stroke="#1d2b4f" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="20" r="6" fill="#fff" stroke="#1d2b4f" stroke-width="3"/></svg><span>Tamanho certo<small>calculado para o seu pulso</small></span></div>
   <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd6e8"/><rect x="12" y="13" width="16" height="14" rx="3" fill="#fff" stroke="#1d2b4f" stroke-width="3"/><path d="M15 20h10" stroke="#1d2b4f" stroke-width="3" stroke-linecap="round"/></svg><span>Impresso em 3D<small>sob encomenda, peça por peça</small></span></div>
@@ -240,7 +284,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
   <div><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#dcd0ff"/><path d="M12 24h16l-3 4H15zM14 24l2-10h8l2 10" fill="#fff" stroke="#1d2b4f" stroke-width="3" stroke-linejoin="round"/></svg><span>Para todo o Brasil<small>frete no fechamento</small></span></div>
 </div>
 
-<section id="colecoes"><div class="wrap">
+<section id="colecoes"><div class="reveal wrap">
   <p class="kick">Escolha um ponto de partida</p><h2>Coleções</h2>
   <div class="scroller" id="cats"></div>
 </div></section>
@@ -250,13 +294,13 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
   <div class="txt"><p class="kick">Para quem você ama</p><h2>Presentes</h2><p style="font-size:18px;max-width:420px">Um nome, um coração e o tamanho certo do pulso de quem vai ganhar.</p><a class="shop" href="#amadas">&gt; Ver pulseiras</a></div>
 </div>
 
-<section id="amadas"><div class="wrap">
+<section id="amadas"><div class="reveal wrap">
   <p class="kick">Prontas para empilhar</p><h2>Mais amadas</h2>
   <div class="scroller strip" id="prods"></div>
   <p class="sample">Pulseiras, nomes e preços de exemplo. Tamanho padrão para pulso de 16 cm.</p>
 </div></section>
 
-<section class="how"><div class="wrap">
+<section class="how"><div class="reveal wrap">
   <p class="kick">Como funciona</p><h2>Do seu pulso para a impressora</h2>
   <div class="steps">
     <div><div class="n">1</div><h3>Você monta</h3><p>Nome, contas especiais, cores e a medida do seu pulso. O preço aparece na hora.</p></div>
@@ -279,7 +323,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
   </svg>
 </div></section>
 
-<section id="sobre"><div class="wrap about">
+<section id="sobre"><div class="reveal wrap about">
   <div><p class="kick">Feita para sorrir</p><h2>Sobre a Beadz</h2>
   <p>A Beadz faz pulseiras de miçanga do jeito que você imaginou: com o seu nome, as contas especiais que você escolher e no tamanho exato do seu pulso.</p>
   <p>Cada conta é impressa em 3D aqui, sob encomenda. Isso deixa a gente criar formatos que não existem na loja de aviamentos, como o smile, a nuvem e a flor.</p>
@@ -292,7 +336,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
   </ul></div>
 </div></section>
 
-<section class="faq" id="duvidas"><div class="wrap">
+<section class="faq" id="duvidas"><div class="reveal wrap">
   <h2>Dúvidas</h2>
   <details><summary>Como vocês sabem quantas contas colocar?</summary><p>A gente soma a medida do seu pulso com a folga do caimento e leva em conta a espessura das contas, porque o fio passa pelo meio delas. Letras e contas especiais entram com o tamanho de cada uma. Daí sai o número exato de peças.</p></details>
   <details><summary>De que material são as miçangas?</summary><p>Impressas em 3D com filamento plástico. O material exato entra aqui quando a loja definir.</p></details>
@@ -315,6 +359,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 </main>
 
 <div class="mbar" id="mbar"><div><small>Total estimado</small><b id="mTotal">R$ 0,00</b></div><button id="mAdd">Adicionar</button></div>
+<div class="beadline" aria-hidden="true" style="background-color:#fff"></div>
 <footer><div class="wrap">
   <div class="cols"><div>Miçangas e pulseiras impressas em 3D sob encomenda.</div><div>Mercado Livre, Shopee e Amazon em breve.</div></div>
   <ul class="links2"><li><a href="sobre">Sobre a Beadz</a></li><li><a href="frete">Frete e prazos</a></li><li><a href="trocas">Trocas e devoluções</a></li><li><a href="privacidade">Privacidade</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
@@ -443,16 +488,17 @@ function svgBead(shape,col,x,y,r){
  if(shape==='coracao')return heartPath(x,y,r)+` fill="${col}" ${ST}/>`;
  return`<polygon points="${starPts(x,y,r)}" fill="${col}" ${ST}/>`;
 }
+function inkOn(h){const n=parseInt(h.slice(1),16),l=(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255;return l>.6?'#1d2b4f':'#ffffff'}
 function ringSVG(o){
  const {list,R}=pieces(o.word,o.charms,o.n,o.d,LETTER_MM,o.cl||0),k=o.rx/R,cols=PALS[o.pal][1];
- let out=`<ellipse cx="${o.cx}" cy="${o.cy}" rx="${o.rx}" ry="${o.ry}" fill="none" stroke="#e5ddd3" stroke-width="2"/>`;
+ let out=`<ellipse cx="${o.cx}" cy="${o.cy}" rx="${o.rx}" ry="${o.ry}" fill="none" stroke="#ff8fb8" stroke-width="3"/>`;
  list.slice().sort((a,b)=>Math.sin(a.a)-Math.sin(b.a)).forEach(p=>{
   const x=o.cx+o.rx*Math.cos(p.a),y=o.cy+o.ry*Math.sin(p.a),r=p.w/2*k*.95;
   if(p.t==='b')out+=svgBead(o.shape||'redonda',cols[p.i%cols.length],x,y,r);
   else if(p.t==='x')out+=svgCharm(p.k,x,y,r*1.05);
   else if(p.t==='l'){const white=(o.lstyle||'branca')==='branca',col=cols[p.i%cols.length];
-   out+=`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.25}" fill="${white?'#fff':col}" ${ST}/><text x="${x}" y="${y+r*.42}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${r*1.3}" fill="${white?'#1d2b4f':'#fff'}">${esc(p.ch)}</text>`}
-  else out+=`<rect x="${x-r}" y="${y-3}" width="${2*r}" height="6" rx="3" fill="#d9b25a"/>`;
+   out+=`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.25}" fill="${white?'#fff':col}" ${ST}/><text x="${x}" y="${y+r*.42}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${r*1.3}" fill="${white?'#1d2b4f':inkOn(col)}">${esc(p.ch)}</text>`}
+  else out+=`<rect x="${x-r}" y="${y-3}" width="${2*r}" height="6" rx="3" fill="#ffd45c" stroke="#1d2b4f" stroke-width="1.5"/>`;
  });
  return out;
 }
@@ -473,28 +519,28 @@ function beadGeo(shape,r){
 function canvasTex(draw){const c=document.createElement('canvas');c.width=c.height=256;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
 function smileTex(){return canvasTex(x=>{const gr=x.createRadialGradient(95,85,10,128,128,150);gr.addColorStop(0,'#ffffff');gr.addColorStop(.6,'#bfe3fa');gr.addColorStop(1,'#9cbacd');x.fillStyle=gr;x.fillRect(0,0,256,256);x.fillStyle='#ff8fb8';x.beginPath();x.ellipse(70,150,20,11,0,0,Math.PI*2);x.ellipse(186,150,20,11,0,0,Math.PI*2);x.fill();x.fillStyle='#1d2b4f';x.beginPath();x.ellipse(92,104,13,20,0,0,Math.PI*2);x.ellipse(164,104,13,20,0,0,Math.PI*2);x.fill();x.strokeStyle='#1d2b4f';x.lineWidth=15;x.lineCap='round';x.beginPath();x.arc(128,128,62,.18*Math.PI,.82*Math.PI);x.stroke()})}
 function letterTex(ch,bg,fg){return canvasTex(x=>{x.fillStyle=bg;x.fillRect(0,0,256,256);x.fillStyle=fg;x.font='700 190px Fredoka, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,128,142)})}
-function shadowTex(){return canvasTex(x=>{x.clearRect(0,0,256,256);x.filter='blur(9px)';x.strokeStyle='rgba(29,43,79,.30)';x.lineWidth=20;x.beginPath();x.arc(128,128,95,0,Math.PI*2);x.stroke()})}
+function shadowTex(){return canvasTex(x=>{x.clearRect(0,0,256,256);const g=x.createRadialGradient(128,128,40,128,128,124);g.addColorStop(0,'rgba(29,43,79,0)');g.addColorStop(.7,'rgba(29,43,79,.12)');g.addColorStop(.84,'rgba(29,43,79,.07)');g.addColorStop(1,'rgba(29,43,79,0)');x.fillStyle=g;x.fillRect(0,0,256,256)})}
+function glintTex(){return canvasTex(x=>{x.clearRect(0,0,256,256);const g=x.createRadialGradient(128,128,0,128,128,120);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.beginPath();x.ellipse(128,128,120,80,-.6,0,Math.PI*2);x.fill()})}
+// visual "desenho animado" (toon): 3 tons de cor + contorno azul-marinho, como o logo
+function toonRamp(){const d=new Uint8Array([110,110,110,190,190,190,255,255,255]);const t=new THREE.DataTexture(d,3,1,THREE.RGBFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;return t}
+const INK='#1d2b4f';
 function init3d(){
  if(!window.THREE)return false;
  try{
   const cv=$('c3');
-  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(innerWidth<700?1.75:2,window.devicePixelRatio||1));
-  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
-  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);
-  // ambiente de estúdio para reflexos
-  const room=new THREE.Scene();
-  room.add(new THREE.Mesh(new THREE.BoxGeometry(12,12,12),new THREE.MeshBasicMaterial({color:lin('#d6ecfb'),side:THREE.BackSide})));
-  [[0,5.9,0,-Math.PI/2,0,6],[5.9,1,2,0,-Math.PI/2,3],[-5.9,2,-1,0,Math.PI/2,2],[0,1,5.9,0,Math.PI,2.4]].forEach(([x,y,z,rx,ry,s])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({color:new THREE.Color(1,1,1).multiplyScalar(5)}));m.position.set(x,y,z);m.rotation.set(rx,ry,0);room.add(m)});
-  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(room,.04).texture;
-  const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(3,8,6);scene.add(key);
-  scene.add(new THREE.HemisphereLight(0xffffff,lin('#bfe3fa'),.35));
-  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(7.4,7.4),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));
-  shadow.rotation.x=-Math.PI/2;shadow.position.y=-.75;scene.add(shadow);
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'});
+  renderer.setPixelRatio(Math.min(innerWidth<700?2:2,window.devicePixelRatio||1));
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);
+  const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(-3,7,6);scene.add(key);
+  scene.add(new THREE.AmbientLight(0xffffff,.42));
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(6.8,6.8),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2;shadow.position.y=-.9;scene.add(shadow);
   const group=new THREE.Group();scene.add(group);
-  G={renderer,scene,cam,group,rot:0,vel:0,drag:null,vis:true,shadow};
+  const glints=new THREE.Group();scene.add(glints);
+  G={renderer,scene,cam,group,glints,rot:0,vel:0,drag:null,vis:true,shadow,ramp:toonRamp(),glintMap:glintTex(),outline:new THREE.MeshBasicMaterial({color:lin(INK),side:THREE.BackSide}),t0:performance.now()};
   const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
-   const narrow=w/h<1.05;cam.position.set(0,narrow?4.4:3.8,narrow?11.5:9.6);cam.lookAt(0,narrow?.9:.45,0);cam.updateProjectionMatrix()};
+   const narrow=w/h<1.05;cam.position.set(0,narrow?4.6:4.1,narrow?12.2:10.2);cam.lookAt(0,narrow?.75:.35,0);cam.updateProjectionMatrix()};
   const ro=new ResizeObserver(resize);ro.observe(cv);resize();
   const io=new IntersectionObserver(es=>{G.vis=es[0].isIntersecting});io.observe(cv);
   let lx=0;
@@ -502,51 +548,63 @@ function init3d(){
   cv.addEventListener('pointermove',e=>{if(!G.drag)return;const dx=e.clientX-lx;lx=e.clientX;G.rot+=dx*.01;G.vel=dx*.01});
   const up=()=>{G.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   const still=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=still?0:.0045;
+  const v=new THREE.Vector3(),toCam=new THREE.Vector3(),upLeft=new THREE.Vector3();
   const tick=()=>{requestAnimationFrame(tick);if(!G.vis)return;
    if(!G.drag){G.vel+=(auto-G.vel)*.04;G.rot+=G.vel}
-   group.rotation.y=G.rot;group.rotation.x=.08;renderer.render(scene,cam)};
+   const t=(performance.now()-G.t0)/1000;
+   group.rotation.y=G.rot;group.rotation.x=.1;group.position.y=still?0:Math.sin(t*1.6)*.06;
+   shadow.scale.setScalar(1-(still?0:Math.sin(t*1.6)*.02));
+   group.updateMatrixWorld(true);
+   // brilho branco de desenho, sempre virado para a câmera
+   G.glints.children.forEach(sp=>{sp.userData.src.getWorldPosition(v);toCam.copy(cam.position).sub(v).normalize();
+    upLeft.set(-toCam.z,0,toCam.x).multiplyScalar(.32).add(new THREE.Vector3(0,.38,0));
+    sp.position.copy(v).addScaledVector(toCam,sp.userData.r*1.02).addScaledVector(upLeft,sp.userData.r)});
+   renderer.render(scene,cam)};
   requestAnimationFrame(tick);
   return true;
  }catch(e){return false}
 }
 function clearGroup(g){
  const mats=new Set(),geos=new Set();
- g.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>mats.add(m))});
- mats.forEach(m=>{if(m.map)m.map.dispose();m.dispose()});geos.forEach(x=>x.dispose());
+ g.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if(m!==G.outline)mats.add(m)})});
+ mats.forEach(m=>{if(m.map&&m.map!==G.glintMap)m.map.dispose();m.dispose()});geos.forEach(x=>x.dispose());
  while(g.children.length)g.remove(g.children[0]);
 }
 function build3d(c){
- const g=G.group;clearGroup(g);
+ const g=G.group;clearGroup(g);clearGroup(G.glints);
  const n=c.ok?c.n:MIN_BEADS,word=c.ok?S.word:'',charms=c.ok?S.charms:[];
- const {list,R}=pieces(word,charms,n,c.d,c.wl,c.cl),k=2.6/R,cols=PALS[S.pal][1],F=FINS[S.fin];
+ const {list,R}=pieces(word,charms,n,c.d,c.wl,c.cl),k=2.6/R,cols=PALS[S.pal][1];
+ const glossy=S.fin!=='Fosco',pearl=S.fin==='Perolado';
  const cache={};
- const mat=(hex,extra)=>{const key=hex+(extra?JSON.stringify(extra):'');if(!cache[key])cache[key]=new THREE.MeshPhysicalMaterial(Object.assign({color:lin(hex),roughness:F.r,metalness:F.me,clearcoat:F.cc,clearcoatRoughness:.12},extra||{}));return cache[key]};
- const ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,.022,8,200),new THREE.MeshStandardMaterial({color:lin('#f3ece4'),roughness:.8}));
- ring.rotation.x=Math.PI/2;g.add(ring);
- const bg=beadGeo(S.shape,c.d/2*k*.96),lg=new THREE.BoxGeometry(c.wl*k*.95,c.wl*k*.95,c.wl*k*.78,2,2,1);
+ const mat=(hex,map)=>{const key=hex+(map?map.uuid:'');if(!cache[key])cache[key]=new THREE.MeshToonMaterial({color:lin(hex),gradientMap:G.ramp,map:map||null,emissive:pearl?lin('#dcd0ff'):0,emissiveIntensity:pearl?.18:0});return cache[key]};
+ const outlined=(geo,m,thick)=>{const mesh=new THREE.Mesh(geo,m);const o=new THREE.Mesh(geo,G.outline);o.scale.setScalar(thick||1.09);mesh.add(o);return mesh};
+ const glint=(src,r)=>{if(!glossy)return;const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:G.glintMap,transparent:true,depthWrite:false,opacity:pearl?.8:.95}));sp.scale.setScalar(r*(pearl?.75:.6));sp.userData={src,r};G.glints.add(sp)};
+ // fio rosa, como o do logo
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,.045,10,220),mat('#ff8fb8'));ring.rotation.x=Math.PI/2;g.add(ring);
+ const br=c.d/2*k*.96,bg=beadGeo(S.shape,br),lg=new THREE.BoxGeometry(c.wl*k*.95,c.wl*k*.95,c.wl*k*.78,1,1,1);
  const cg={};
  list.forEach(p=>{
   let m;
-  if(p.t==='b')m=new THREE.Mesh(bg,mat(cols[p.i%cols.length]));
+  if(p.t==='b'){m=outlined(bg,mat(cols[p.i%cols.length]),S.shape==='redonda'?1.1:1.08);if(S.shape==='redonda'||S.shape==='cubo')glint(m,br)}
   else if(p.t==='l'){const white=S.lstyle==='branca',col=cols[p.i%cols.length],side=mat(white?'#ffffff':col);
-   const face=new THREE.MeshPhysicalMaterial({map:letterTex(p.ch,white?'#ffffff':col,white?'#1d2b4f':'#ffffff'),roughness:F.r,clearcoat:F.cc,clearcoatRoughness:.12});
-   m=new THREE.Mesh(lg,[side,side,side,side,face,side])}
+   const face=new THREE.MeshToonMaterial({map:letterTex(p.ch,white?'#ffffff':col,white?'#1d2b4f':inkOn(col)),gradientMap:G.ramp});
+   m=outlined(lg,[side,side,side,side,face,side],1.07)}
   else if(p.t==='x'){
    const r=p.w/2*k*.95,ch=CHARMS[p.k];
    if(p.k==='smile'){
-    if(!cg.smile){const geo=extrude(polarShape(()=>1,r),r,.5);const t=smileTex(),rr=r*1.14;t.repeat.set(1/(2*rr),1/(2*rr));t.offset.set(.5,.5);cg.smile=[geo,[new THREE.MeshPhysicalMaterial({map:t,roughness:.35,clearcoat:1,clearcoatRoughness:.1}),mat('#1f6fc4')]]}
-    m=new THREE.Mesh(cg.smile[0],cg.smile[1]);
+    if(!cg.smile){const geo=extrude(polarShape(()=>1,r),r,.5);const t=smileTex(),rr=r*1.14;t.repeat.set(1/(2*rr),1/(2*rr));t.offset.set(.5,.5);cg.smile=[geo,[new THREE.MeshToonMaterial({map:t,gradientMap:G.ramp}),mat('#1f6fc4')]]}
+    m=outlined(cg.smile[0],cg.smile[1],1.07);glint(m,r*.8);
    }else{
     if(!cg[p.k]){let s;
      if(p.k==='coracao')s=heartShape(r*.95);else if(p.k==='estrela')s=starShape(r*.95);
      else if(p.k==='flor')s=polarShape(a=>.58+.42*Math.abs(Math.cos(2.5*a)),r);
      else s=polarShape(a=>.8+.2*Math.abs(Math.sin(3*a+.5)),r,.78);
      cg[p.k]=extrude(s,r,.55)}
-    m=new THREE.Mesh(cg[p.k],mat(ch.c));
-    if(p.k==='flor'){const ctr=new THREE.Mesh(new THREE.SphereGeometry(r*.3,20,14),mat('#ffd84d'));ctr.position.z=r*.42;m.add(ctr)}
+    m=outlined(cg[p.k],mat(ch.c),1.07);
+    if(p.k==='flor'){const ctr=outlined(new THREE.SphereGeometry(r*.3,20,14),mat('#ffd84d'),1.12);ctr.position.z=r*.42;m.add(ctr)}
    }
   }
-  else{m=new THREE.Mesh(new THREE.CylinderGeometry(c.d*k*.22,c.d*k*.22,p.w*k,20),mat('#d9b25a',{metalness:.9,roughness:.25}))}
+  else{m=outlined(new THREE.CylinderGeometry(c.d*k*.22,c.d*k*.22,p.w*k,20),mat('#ffd45c'),1.12)}
   const x=2.6*Math.cos(p.a),z=2.6*Math.sin(p.a);m.position.set(x,0,z);
   if(p.t==='c')m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(-Math.sin(p.a),0,Math.cos(p.a)));
   else m.lookAt(2*x,0,2*z);
@@ -599,8 +657,10 @@ function render(){
 const FREE_SHIP=99; // exemplo: frete grátis acima deste valor
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
 function saveCart(){try{localStorage.setItem('beadz-cart',JSON.stringify(S.cart))}catch(e){}}
+let lastN=null;
 function renderCart(){
  saveCart();
+ if(lastN!==null&&S.cart.length>lastN){const b=$('cartN');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}lastN=S.cart.length;
  $('cartN').textContent=S.cart.length;
  const sub=S.cart.reduce((a,b)=>a+b.price,0),left=FREE_SHIP-sub;
  $('shipBar').innerHTML=S.cart.length?(left>0?`Faltam ${brl(left)} para o frete grátis (valor de exemplo).`:'Frete grátis neste pedido (valor de exemplo).')+`<div class="bar"><i style="width:${Math.min(100,sub/FREE_SHIP*100)}%"></i></div>`:'';
@@ -665,6 +725,8 @@ $('giftArt').innerHTML=[['MAMA',['coracao'],'baby',72,'#ffd6e8'],['BFF',['smile'
 $('prods').innerHTML=PRODS.map((p,i)=>`<div class="prod"><svg viewBox="0 0 220 220" aria-hidden="true">${ringSVG({word:p.w,charms:p.ch,n:stdN(p.w,p.ch),d:8,pal:p.pal,cx:110,cy:112,rx:86,ry:62})}</svg><b>${esc(p.n)}</b><span class="d">${p.w?p.w.length+' letras · ':''}${p.ch.length?p.ch.map(k=>CHARMS[k].n.toLowerCase()).join(', '):'só contas'}</span><span class="p">${brl(p.p)}</span><button data-i="${i}">Adicionar</button></div>`).join('');
 $('prods').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=PRODS[+b.dataset.i];S.cart.push({title:'Pulseira '+p.n,desc:'Tamanho padrão, pulso de 16 cm',price:p.p});render();$('cart').showModal()};
 
+// aparece ao rolar
+{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
 // 3D carrega depois da página, para abrir rápido no celular
 $('c3').style.display='none';$('c2').style.display='block';$('dragHint').style.display='none';
 function load3d(){const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.async=true;
