@@ -242,6 +242,10 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 .cat:hover svg{transform:scale(1.03) rotate(-1.5deg)}
 .cat svg,.strip .prod svg,.about .card{border:2px solid #1d2b4f;box-shadow:0 5px 0 #1d2b4f}
 .cat svg{border-radius:22px}.strip .prod svg{border-radius:20px}
+.strip .prod img{width:100%;height:auto;display:block;background:var(--plate);border:2px solid #1d2b4f;box-shadow:0 5px 0 #1d2b4f;border-radius:20px}
+.strip .prod.stk{width:clamp(260px,32vw,340px)}
+.strip .prod .p s{color:#6b7a99;font-weight:600;margin-right:4px}
+.stackh{font-family:Fredoka;font-weight:600;font-size:22px;margin:0 0 12px}
 .trust div{border:2px solid #1d2b4f;box-shadow:0 4px 0 #1d2b4f;background:#fff}
 .panel{border:2px solid #1d2b4f;box-shadow:0 6px 0 #1d2b4f}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
@@ -349,8 +353,11 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 
 <section id="amadas"><div class="reveal wrap">
   <p class="kick">Prontas para empilhar</p><h2>Mais amadas</h2>
+  <p style="max-width:560px">20 modelos que combinam entre si. Escolha duas ou três e use juntas.</p>
   <div class="scroller strip" id="prods"></div>
-  <p class="sample">Pulseiras, nomes e preços de exemplo. Tamanho padrão para pulso de 16 cm.</p>
+  <p class="kick" style="margin-top:34px">Combine em stack</p><h3 class="stackh">3 pulseiras com 10% de desconto</h3>
+  <div class="scroller strip" id="stacks"></div>
+  <p class="sample">Imagens em 3D das pulseiras. Preços de exemplo. Tamanho padrão para pulso de 16 cm.</p>
 </div></section>
 
 <section class="how"><div class="reveal wrap">
@@ -574,12 +581,39 @@ const CATS=[
  {n:'Signos',bg:'#1d2b4f',k:'leao',set:{charms:['leao','estrela'],pal:'noite',word:'LEAO'}},
  {n:'Flores',bg:'#dcd0ff',k:'flor',set:{charms:['flor','borboleta','flor'],pal:'candy',word:'FLOR'}},
  {n:'Seu nome',bg:'#ffffff',k:'letra',set:{charms:[],pal:'mono',word:'BEADZ'}}];
-const PRODS=[
+// Exemplos da primeira versão, guardados (não aparecem mais no site):
+const PRODS_EXEMPLOS_ANTIGOS=[
  {n:'Happy',w:'HAPPY',ch:['smile'],pal:'candy',p:34.9},{n:'Mama',w:'MAMA',ch:['coracao','coracao'],pal:'baby',p:36.9},
  {n:'Noite',w:'',ch:['lua','estrela','planeta'],pal:'noite',p:34.9},{n:'Jardim',w:'',ch:['flor','borboleta','flor'],pal:'candy',p:32.9},
  {n:'Tutti frutti',w:'',ch:['morango','cereja','melancia'],pal:'frutas',p:34.9},{n:'Miau',w:'MIAU',ch:['gatinho','patinha'],pal:'lilas',p:36.9},
  {n:'Proteção',w:'',ch:['olhogrego'],pal:'ocean',p:27.9},{n:'Brasil',w:'BR',ch:['coracaobr','bola'],pal:'brasil',p:34.9},
  {n:'BFF',w:'BFF',ch:['coracao','smile'],pal:'sunset',p:34.9},{n:'Clássica',w:'',ch:[],pal:'mono',p:19.9}];
+// Mais amadas: 20 pulseiras Prontas para empilhar (21/12/2026). Fotos são renders 3D; fonte e arquivos em beadz/empilhar.
+const PRODS=[
+ {k:'algodao-doce',n:'Algodão Doce',d:'Nuvem e corações · azul bebê, branco e rosa',p:39.90,img:'img/empilhar/algodao-doce.jpg'},
+ {k:'sorriso',n:'Sorriso',d:'Smile · amarelo, azul bebê, rosa e branco',p:39.90,img:'img/empilhar/sorriso.jpg'},
+ {k:'apaixonada',n:'Apaixonada',d:'Carinha apaixonada e corações · vermelho, branco e rosa',p:39.90,img:'img/empilhar/apaixonada.jpg'},
+ {k:'noite-estrelada',n:'Noite Estrelada',d:'Lua e estrela · marinho e dourado',p:39.90,img:'img/empilhar/noite-estrelada.jpg'},
+ {k:'planeta',n:'Planeta',d:'Planeta e estrelinhas · azul piscina, marinho e azul bebê',p:39.90,img:'img/empilhar/planeta.jpg'},
+ {k:'olho-grego',n:'Olho Grego',d:'Olho grego · azul, branco, azul piscina e dourado',p:39.90,img:'img/empilhar/olho-grego.jpg'},
+ {k:'trevo',n:'Trevo da Sorte',d:'Trevo · verde, branco e dourado',p:39.90,img:'img/empilhar/trevo.jpg'},
+ {k:'tutti-frutti',n:'Tutti Frutti',d:'Morango, cereja e melancia · vermelho, branco, verde e rosa',p:39.90,img:'img/empilhar/tutti-frutti.jpg'},
+ {k:'limonada',n:'Limonada',d:'Limão · amarelo, branco e verde',p:39.90,img:'img/empilhar/limonada.jpg'},
+ {k:'beira-mar',n:'Beira-Mar',d:'Concha, estrela-do-mar e onda · bege, azul piscina e branco',p:39.90,img:'img/empilhar/beira-mar.jpg'},
+ {k:'borboleta',n:'Borboleta',d:'Borboleta e florzinhas · azul piscina, azul bebê e branco',p:39.90,img:'img/empilhar/borboleta.jpg'},
+ {k:'arco-iris',n:'Arco-íris',d:'Arco-íris · vermelho, amarelo, verde, azul piscina, azul e rosa',p:39.90,img:'img/empilhar/arco-iris.jpg'},
+ {k:'raio-de-sol',n:'Raio de Sol',d:'Sol e raios · amarelo e branco',p:39.90,img:'img/empilhar/raio-de-sol.jpg'},
+ {k:'miau',n:'Miau',d:'Gatinho e patinha · rosa, branco e bege',p:39.90,img:'img/empilhar/miau.jpg'},
+ {k:'cogumelo',n:'Cogumelo',d:'Cogumelo · vermelho, branco e bege',p:39.90,img:'img/empilhar/cogumelo.jpg'},
+ {k:'brilho-dourado',n:'Brilho Dourado',d:'Só contas, facetadas e discos · dourado e branco',p:29.90,img:'img/empilhar/brilho-dourado.jpg'},
+ {k:'prata-e-gelo',n:'Prata e Gelo',d:'Só contas, facetadas e redondas · prata e azul bebê',p:29.90,img:'img/empilhar/prata-e-gelo.jpg'},
+ {k:'love',n:'LOVE',d:'Palavra LOVE e corações · rosa, vermelho e branco',p:49.90,img:'img/empilhar/love.jpg'},
+ {k:'xoxo',n:'XOXO',d:'Palavra XOXO · azul bebê, rosa e branco',p:49.90,img:'img/empilhar/xoxo.jpg'},
+ {k:'sol',n:'SOL',d:'Palavra SOL e estrelinhas · amarelo, branco e azul piscina',p:49.90,img:'img/empilhar/sol.jpg'}];
+const STACKS=[
+ {k:'stack-doce',n:'Stack Doce',d:'Rosa, azul bebê e branco: o trio mais fofo.',it:['algodao-doce', 'xoxo', 'sorriso'],p:115.90,de:129.70,img:'img/empilhar/stack-doce.jpg'},
+ {k:'stack-verao',n:'Stack Verão',d:'Amarelo com um toque de verde e azul piscina.',it:['raio-de-sol', 'sol', 'limonada'],p:115.90,de:129.70,img:'img/empilhar/stack-verao.jpg'},
+ {k:'stack-sorte',n:'Stack Sorte',d:'Proteção, sorte e um brilho dourado.',it:['olho-grego', 'trevo', 'brilho-dourado'],p:97.90,de:109.70,img:'img/empilhar/stack-sorte.jpg'}];
 const $=i=>document.getElementById(i);
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1026,8 +1060,10 @@ $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=CA
 // presentes
 $('giftArt').innerHTML=[['MAMA',['coracao'],'baby',72,'#ffd6e8'],['BFF',['smile','coracao'],'sunset',210,''],['',['estrela','nuvem','estrela'],'ocean',348,'']].map(([w,ch,p,cy])=>ringSVG({word:w,charms:ch,n:stdN(w,ch),d:8,pal:p,cx:260,cy,rx:200,ry:40})).join('');
 // mais amadas
-$('prods').innerHTML=PRODS.map((p,i)=>`<div class="prod"><svg viewBox="0 0 220 220" aria-hidden="true">${ringSVG({word:p.w,charms:p.ch,n:stdN(p.w,p.ch),d:8,pal:p.pal,cx:110,cy:112,rx:86,ry:62})}</svg><b>${esc(p.n)}</b><span class="d">${p.w?p.w.length+' letras · ':''}${p.ch.length?p.ch.map(k=>CHARMS[k].n.toLowerCase()).join(', '):'só contas'}</span><span class="p">${brl(p.p)}</span><button data-i="${i}">Adicionar</button></div>`).join('');
-$('prods').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=PRODS[+b.dataset.i];S.cart.push({title:'Pulseira '+p.n,desc:'Tamanho padrão, pulso de 16 cm',price:p.p});render();$('cart').showModal()};
+const prodCard=(p,i,t)=>`<div class="prod${t==='s'?' stk':''}"><img src="${p.img}" alt="Pulseira ${esc(p.n)}" loading="lazy" width="${t==='s'?640:480}" height="${t==='s'?303:480}"><b>${esc(p.n)}</b><span class="d">${esc(p.d)}</span><span class="p">${p.de?'<s>'+brl(p.de)+'</s> ':''}${brl(p.p)}</span><button data-t="${t}" data-i="${i}">${t==='s'?'Adicionar as 3':'Adicionar'}</button></div>`;
+$('prods').innerHTML=PRODS.map((p,i)=>prodCard(p,i,'p')).join('');
+$('stacks').innerHTML=STACKS.map((p,i)=>prodCard(p,i,'s')).join('');
+$('prods').onclick=$('stacks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const st=b.dataset.t==='s',p=(st?STACKS:PRODS)[+b.dataset.i];S.cart.push(st?{title:p.n+' (3 pulseiras)',desc:p.it.map(k=>PRODS.find(x=>x.k===k).n).join(', ')+' · tamanho padrão, pulso de 16 cm',price:p.p}:{title:'Pulseira '+p.n,desc:'Tamanho padrão, pulso de 16 cm',price:p.p});render();$('cart').showModal()};
 
 // aparece ao rolar
 {const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}
