@@ -25,18 +25,19 @@ const CHARMS={
 };
 // Temas de festa: cor do cartão, cores do título e conta especial da pulseira.
 // bg fundo · ink texto · acc destaque · tit título · ol contorno · dep sombra do título · pal cores das contas
+// pal = cores das contas na paleta Beadz (filamentos Bambu Lab, beadz/paleta)
 const THEMES={
- smile:{n:'Smile',bg:'#BFE3FA',ink:NV,acc:'#1F6FC4',dep:'#1F6FC4',charm:'smile',pal:['#BFE3FA','#FFFFFF','#FF8FB8','#FFD45C']},
- arco:{n:'Arco-íris',bg:'#DCD0FF',ink:NV,acc:'#FF5D73',dep:'#FF5D73',charm:'arcoiris',pal:['#FF5D73','#FF9F43','#FFD45C','#7EE0A8','#5BC0FF','#B9A2FF']},
- mar:{n:'Fundo do mar',bg:'#8FD8FF',ink:NV,acc:'#1F6FC4',dep:'#1F6FC4',charm:'estreladomar',pal:['#1FB5C9','#7FD8E8','#FFFFFF','#FF9F6B']},
- jardim:{n:'Jardim',bg:'#FFD6E8',ink:NV,acc:'#3A9D5D',dep:'#3A9D5D',charm:'flor',pal:['#FFD6E8','#FFFFFF','#FFD45C','#7EE0A8']},
- borboleta:{n:'Borboletas',bg:'#EDE6FF',ink:NV,acc:'#9B7BFF',dep:'#B9A2FF',charm:'borboleta',pal:['#DCD0FF','#B9A2FF','#FFFFFF','#FFD6E8']},
- espaco:{n:'Espaço',bg:'#1D2B4F',ink:'#FFFFFF',acc:'#FFD45C',tit:'#FFFFFF',ol:'#3557FF',dep:'#0B1330',charm:'planeta',pal:['#1D2B4F','#3557FF','#FFD45C','#FFFFFF']},
- estrela:{n:'Estrelinhas',bg:'#FFE57A',ink:NV,acc:'#1F6FC4',dep:'#1F6FC4',charm:'estrela',pal:['#FFD45C','#FFFFFF','#BFE3FA','#1F6FC4']},
- frutas:{n:'Frutinhas',bg:'#FFF2B3',ink:NV,acc:'#FF5D73',dep:'#FF5D73',charm:'morango',pal:['#FF5D73','#7EE0A8','#FFD45C','#FFFFFF']},
- gatinhos:{n:'Gatinhos',bg:'#FFD6E8',ink:NV,acc:'#FF8FB8',dep:'#FF8FB8',charm:'gatinho',pal:['#FFFFFF','#FFD6E8','#FF8FB8','#1D2B4F']},
- futebol:{n:'Futebol',bg:'#7EE0A8',ink:NV,acc:NV,dep:'#2E8B57',charm:'bola',pal:['#FFFFFF','#1D2B4F','#3A9D5D']},
- coracao:{n:'Corações',bg:'#FFD6E8',ink:NV,acc:'#FF5D8F',dep:'#FF5D8F',charm:'coracao',pal:['#FF8FB8','#FFFFFF','#FFD6E8','#FF5D73']}
+ smile:{n:'Smile',bg:'#BFE3FA',ink:NV,acc:'#1F6FC4',dep:'#1F6FC4',charm:'smile',pal:['#A3D8E1','#FFFFFF','#F7ADA6','#FFB549']},
+ arco:{n:'Arco-íris',bg:'#DCD0FF',ink:NV,acc:'#FF5D73',dep:'#FF5D73',charm:'arcoiris',pal:['#DE4343','#FFB549','#00BB31','#4DAFDA','#0078BF','#F7ADA6']},
+ mar:{n:'Fundo do mar',bg:'#8FD8FF',ink:NV,acc:'#1F6FC4',dep:'#1F6FC4',charm:'estreladomar',pal:['#4DAFDA','#A3D8E1','#FFFFFF','#F7ADA6']},
+ jardim:{n:'Jardim',bg:'#FFD6E8',ink:NV,acc:'#3A9D5D',dep:'#3A9D5D',charm:'flor',pal:['#F7ADA6','#FFFFFF','#FFB549','#00BB31']},
+ borboleta:{n:'Borboletas',bg:'#EDE6FF',ink:NV,acc:'#9B7BFF',dep:'#B9A2FF',charm:'borboleta',pal:['#4DAFDA','#A3D8E1','#FFFFFF','#F7ADA6']},
+ espaco:{n:'Espaço',bg:'#1D2B4F',ink:'#FFFFFF',acc:'#FFD45C',tit:'#FFFFFF',ol:'#3557FF',dep:'#0B1330',charm:'planeta',pal:['#042F56','#0078BF','#FFB549','#FFFFFF']},
+ estrela:{n:'Estrelinhas',bg:'#FFE57A',ink:NV,acc:'#1F6FC4',dep:'#1F6FC4',charm:'estrela',pal:['#FFB549','#FFFFFF','#A3D8E1','#0078BF']},
+ frutas:{n:'Frutinhas',bg:'#FFF2B3',ink:NV,acc:'#FF5D73',dep:'#FF5D73',charm:'morango',pal:['#DE4343','#00BB31','#FFB549','#FFFFFF']},
+ gatinhos:{n:'Gatinhos',bg:'#FFD6E8',ink:NV,acc:'#FF8FB8',dep:'#FF8FB8',charm:'gatinho',pal:['#FFFFFF','#F7ADA6','#A3D8E1','#042F56']},
+ futebol:{n:'Futebol',bg:'#7EE0A8',ink:NV,acc:NV,dep:'#2E8B57',charm:'bola',pal:['#FFFFFF','#042F56','#00BB31']},
+ coracao:{n:'Corações',bg:'#FFD6E8',ink:NV,acc:'#FF5D8F',dep:'#FF5D8F',charm:'coracao',pal:['#F7ADA6','#FFFFFF','#DE4343','#A3D8E1']}
 };
 // Largura no fio (mm): conta redonda de 6 mm ocupa 5,3 mm (polos achatados); letra = cubo de 7 mm; especial = 12 mm.
 const BEAD=5.3,LET=7,CH=12;
