@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beadz (rascunho)</title>
+<meta name="claude:search" content="Rascunho da loja Beadz de pulseiras de miçangas impressas em 3D, em estilo de loja de moda: títulos grandes em caixa alta, azul bebê, faixas de cor e vitrines que deslizam. O cliente escreve um nome, coloca contas especiais como smile, coração, estrela, flor e nuvem, informa a medida do pulso e vê a pulseira girando em 3D com o número exato de contas e o preço.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a2a);--ink:light-dark(#1d2b4f,#eef6ff);--soft:light-dark(#55627f,#b9c8dc);
+--baby:light-dark(#bfe3fa,#16324d);--plate:light-dark(#eef8ff,#102538);--butter:#ffe57a;--pinky:#ffd6e8;--lilac:#dcd0ff;
+--hot:light-dark(#d4497f,#ff8fb8);--blue:light-dark(#1f6fc4,#9fd4f7);--line:light-dark(#d9ecf8,#2b4560);--card:light-dark(#ffffff,#12283c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:700;line-height:1;margin:0 0 .3em}
+h1{font-size:clamp(42px,7.4vw,96px);text-transform:uppercase;letter-spacing:-1px}
+h2{font-size:clamp(34px,5.6vw,72px);text-transform:uppercase;letter-spacing:-.5px}
+h3{font-size:20px}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.kick{font-style:italic;font-weight:800;font-size:clamp(18px,2.2vw,24px);margin:0 0 4px}
+.shop{display:inline-block;font-weight:800;text-decoration:none;font-size:18px;margin-top:6px}
+.shop:hover{text-decoration:underline}
+.draft{background:var(--butter);color:#1d2b4f;text-align:center;font-size:14px;font-weight:700;padding:6px 12px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:22px;padding:12px 0}
+.logo{margin-right:auto;display:block;line-height:0}.logo img{height:52px;width:auto}
+.links{display:flex;gap:20px}
+.links a{text-decoration:none;font-weight:800;text-transform:uppercase;font-size:14px}
+.cartbtn{display:flex;align-items:center;gap:8px;background:none;border:0;font-weight:800;min-height:44px;cursor:pointer}
+.cartbtn b{background:var(--ink);color:var(--bg);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-size:14px}
+.menubtn{position:fixed;right:16px;bottom:16px;z-index:30;display:none;background:#1d2b4f;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;min-height:48px;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
+.marquee{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;font-family:Fredoka;font-weight:600;font-size:18px;padding:8px 0}
+.marquee div{display:inline-block;padding-left:100%;animation:mq 26s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.hero{background:var(--baby);padding:0 0 32px}
+.builder{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:0;align-items:stretch}
+.stage{position:relative;min-height:clamp(380px,62vw,720px)}
+#c3{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+#c3:active{cursor:grabbing}
+#c2{position:absolute;inset:0;width:100%;height:100%;display:none}
+.over{position:absolute;left:24px;top:24px;right:24px;pointer-events:none}
+.over h1{max-width:9ch}
+.tags{position:absolute;left:24px;bottom:20px;right:24px;display:flex;gap:8px;flex-wrap:wrap;font-size:14px;pointer-events:none}
+.tags span{background:var(--card);border-radius:999px;padding:6px 12px;font-weight:800}
+.drag{position:absolute;right:24px;bottom:20px;font-size:13px;font-weight:700;color:var(--soft)}
+.panel{background:var(--card);border-radius:28px;padding:22px;margin:24px 20px 0 0;align-self:start}
+.group{margin-bottom:16px}
+.lbl{display:block;font-weight:800;margin-bottom:8px;text-transform:uppercase;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.chip svg{width:26px;height:26px;flex:none}
+.mine{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mine button{border:0;background:var(--baby);border-radius:999px;padding:6px 10px;font-weight:700;min-height:36px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.mine button svg{width:20px;height:20px}
+.pal{display:flex;border-radius:999px;overflow:hidden;width:64px;height:14px}
+.pal b{flex:1}
+input[type=text],input[type=number],input[type=email]{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:16px;padding:8px 14px;background:var(--bg);width:100%}
+input#word{font-family:Fredoka;font-weight:700;font-size:22px;letter-spacing:3px;text-transform:uppercase}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+.fit{background:var(--plate);border-radius:20px;padding:14px 16px;margin:4px 0 16px}
+.fit b{font-family:Fredoka;font-size:22px;font-weight:700}
+.fit p{margin:2px 0}
+.warn{color:var(--hot)}
+.price{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:14px}
+.price b.big{font-family:Fredoka;font-size:40px;color:var(--blue);line-height:1}
+.price small{display:block;color:var(--soft)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;font-weight:800;cursor:pointer}
+.add{width:100%;margin-top:14px;background:#1f6fc4;color:#fff;border:0;border-radius:999px;min-height:54px;font-weight:800;font-size:17px;cursor:pointer}
+.add:disabled{opacity:.45;cursor:not-allowed}
+.sample{font-size:13px;color:var(--soft);margin:10px 0 0}
+section{padding:64px 0}
+.scroller{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.scroller>*{scroll-snap-align:start;flex:0 0 auto}
+.cat{width:clamp(160px,22vw,240px);background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.cat svg{width:100%;height:auto;display:block;border-radius:6px;transition:transform .3s}
+.cat:hover svg{transform:scale(1.03)}
+.cat span{display:block;margin-top:8px;color:var(--hot);font-weight:800;text-transform:uppercase}
+.banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:clamp(360px,48vw,560px)}
+.banner .art{display:grid;place-items:center;padding:24px}
+.banner .art svg{width:min(100%,520px);height:auto}
+.banner .txt{padding:clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:end}
+.gifts{background:var(--butter);color:#1d2b4f}
+.gifts .art{background:var(--pinky)}
+.strip .prod{width:clamp(170px,20vw,220px);display:flex;flex-direction:column;gap:4px}
+.strip .prod svg{width:100%;height:auto;background:var(--plate);border-radius:6px;display:block}
+.strip .prod b{font-family:Fredoka;font-weight:600}
+.strip .prod .p{color:var(--blue);font-weight:800}
+.strip .prod button{margin-top:6px;border:2px solid var(--ink);background:transparent;border-radius:999px;min-height:44px;font-weight:800;cursor:pointer}
+.how{background:#1d2b4f;color:#eef6ff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.steps .n{font-family:Fredoka;font-weight:700;font-size:64px;line-height:1;color:var(--baby)}
+:root[data-theme=dark] .how{background:#071322}
+.measure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.measure ol{padding-left:22px;margin:0;font-size:18px}.measure li{margin-bottom:10px}
+.faq details{border-top:2px solid var(--line);padding:16px 0}
+.faq summary{font-weight:800;cursor:pointer;font-size:18px}
+.news{background:var(--baby);text-align:center}
+.news form{display:flex;gap:10px;max-width:520px;margin:16px auto 0;flex-wrap:wrap}
+.news input{flex:1 1 240px}
+.news button{background:#1d2b4f;color:#fff;border:0;border-radius:999px;padding:0 22px;min-height:46px;font-weight:800;cursor:pointer}
+footer{background:#1d2b4f;color:#eef6ff;padding:40px 0 24px}
+footer .big{display:block;width:min(100%,900px);height:auto;background:#bfe3fa;border-radius:28px;padding:clamp(12px,3vw,32px)}
+footer .cols{display:flex;gap:32px;flex-wrap:wrap;justify-content:space-between;margin-bottom:24px;font-size:15px}
+dialog{border:0;border-radius:24px;padding:0;max-width:460px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(29,43,79,.5)}
+.dl{padding:22px}
+.dl nav{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:0}
+.dl nav a{font-family:Fredoka;font-weight:700;font-size:34px;text-transform:uppercase;text-decoration:none}
+.item{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item button{background:none;border:0;color:var(--hot);font-weight:800;cursor:pointer;min-height:44px}
+.close{float:right;background:none;border:2px solid var(--line);border-radius:999px;min-height:44px;min-width:44px;cursor:pointer;font-weight:800}
+.checkout{width:100%;margin-top:14px;min-height:50px;border-radius:999px;border:0;background:var(--line);color:var(--soft);font-weight:800}
+@media(max-width:900px){.builder,.banner,.measure{grid-template-columns:minmax(0,1fr)}.panel{margin:0 16px}.steps{grid-template-columns:minmax(0,1fr)}.links{display:none}.menubtn{display:block}.banner .txt{order:2}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none;padding-left:20px}.cat svg{transition:none}}
+</style>
+</head>
+<body>
+<div class="draft">Loja em construção: preços, produtos e medidas são de exemplo e nada está à venda ainda.</div>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#top"><img src="logo.svg" alt="Beadz" width="125" height="52"></a>
+  <div class="links"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a></div>
+  <button class="cartbtn" id="cartBtn">Carrinho <b id="cartN">0</b></button>
+</nav></div></header>
+<div class="marquee" aria-hidden="true"><div>Seu nome em miçanga ✦ Smile, coração, estrela, flor e nuvem ✦ Impresso em 3D sob encomenda ✦ No tamanho exato do seu pulso ✦ Seu nome em miçanga ✦ Smile, coração, estrela, flor e nuvem ✦</div></div>
+
+<main id="top">
+<div class="hero" id="monte">
+  <div class="builder">
+    <div class="stage">
+      <canvas id="c3" aria-label="Pulseira em 3D. Arraste para girar."></canvas>
+      <svg id="c2" viewBox="0 0 600 520" role="img" aria-label="Prévia da pulseira"></svg>
+      <div class="over"><p class="kick">Nova coleção</p><h1>Pulseiras que sorriem</h1></div>
+      <div class="tags" id="tags"></div>
+      <div class="drag" id="dragHint">Arraste para girar</div>
+    </div>
+    <div class="panel">
+      <div class="group"><label class="lbl" for="word">Nome ou palavra</label><input type="text" id="word" maxlength="14" value="BEADZ" autocomplete="off"><p class="hint" id="wordHint"></p></div>
+      <div class="group"><span class="lbl">Contas especiais</span><div class="chips" id="charmAdd"></div><div class="mine" id="charmMine"></div><p class="hint" id="charmHint"></p></div>
+      <div class="row group">
+        <div><label class="lbl" for="wrist">Pulso (cm)</label><input type="number" id="wrist" min="11" max="24" step="0.5" value="16" inputmode="decimal"></div>
+        <div><span class="lbl">Caimento</span><div class="chips" id="fits"></div></div>
+      </div>
+      <div class="fit" id="fitBox" aria-live="polite"></div>
+      <div class="group"><span class="lbl">Cores</span><div class="chips" id="pals"></div></div>
+      <div class="group"><span class="lbl">Formato das contas</span><div class="chips" id="shapes"></div></div>
+      <div class="row group">
+        <div><span class="lbl">Tamanho</span><div class="chips" id="sizes"></div></div>
+        <div><span class="lbl">Letras</span><div class="chips" id="lstyles"></div></div>
+      </div>
+      <div class="row group">
+        <div><span class="lbl">Acabamento</span><div class="chips" id="fins"></div></div>
+        <div><span class="lbl">Fechamento</span><div class="chips" id="clasps"></div></div>
+      </div>
+      <div class="price"><div><small>Preço estimado</small><b class="big" id="total">R$ 0,00</b><small id="each"></small></div>
+        <div><small>Quantidade</small><div class="stepper"><button id="minus" aria-label="Menos uma">−</button><b id="qty" style="font-size:22px">1</b><button id="plus" aria-label="Mais uma">+</button></div></div></div>
+      <button class="add" id="add">Adicionar ao carrinho</button>
+      <p class="sample">Preços e medidas das peças são de exemplo, só para testar.</p>
+    </div>
+  </div>
+</div>
+
+<section id="colecoes"><div class="wrap">
+  <p class="kick">Escolha um ponto de partida</p><h2>Coleções</h2>
+  <div class="scroller" id="cats"></div>
+</div></section>
+
+<div class="banner gifts">
+  <div class="art"><svg viewBox="0 0 520 420" role="img" aria-label="Pilha de pulseiras" id="giftArt"></svg></div>
+  <div class="txt"><p class="kick">Para quem você ama</p><h2>Presentes</h2><p style="font-size:18px;max-width:420px">Um nome, um coração e o tamanho certo do pulso de quem vai ganhar.</p><a class="shop" href="#amadas">&gt; Ver pulseiras</a></div>
+</div>
+
+<section id="amadas"><div class="wrap">
+  <p class="kick">Prontas para empilhar</p><h2>Mais amadas</h2>
+  <div class="scroller strip" id="prods"></div>
+  <p class="sample">Pulseiras, nomes e preços de exemplo. Tamanho padrão para pulso de 16 cm.</p>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <p class="kick">Como funciona</p><h2>Do seu pulso para a impressora</h2>
+  <div class="steps">
+    <div><div class="n">1</div><h3>Você monta</h3><p>Nome, contas especiais, cores e a medida do seu pulso. O preço aparece na hora.</p></div>
+    <div><div class="n">2</div><h3>A gente calcula</h3><p>O número de contas sai certinho para o seu pulso, nem apertada, nem sobrando.</p></div>
+    <div><div class="n">3</div><h3>Imprime e envia</h3><p>Cada conta sai da impressora 3D sob encomenda e a pulseira chega montada.</p></div>
+  </div>
+</div></section>
+
+<section id="medir"><div class="wrap measure">
+  <div><p class="kick">Leva um minuto</p><h2>Como medir</h2>
+  <ol>
+    <li>Passe uma fita métrica em volta do pulso, logo acima do ossinho, sem apertar.</li>
+    <li>Sem fita? Use um barbante, marque onde ele encontra a ponta e meça na régua.</li>
+    <li>Digite a medida e escolha o caimento: justa, confortável ou folgada.</li>
+  </ol></div>
+  <svg viewBox="0 0 400 240" role="img" aria-label="Fita em volta do pulso">
+    <path d="M30 160 Q200 70 370 160" fill="none" stroke="#f0cdb6" stroke-width="86" stroke-linecap="round"/>
+    <ellipse cx="200" cy="126" rx="58" ry="70" fill="none" stroke="#1f6fc4" stroke-width="10" stroke-dasharray="4 10"/>
+    <text x="200" y="228" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="18" fill="currentColor">logo acima do ossinho</text>
+  </svg>
+</div></section>
+
+<section class="faq" id="duvidas"><div class="wrap">
+  <h2>Dúvidas</h2>
+  <details><summary>Como vocês sabem quantas contas colocar?</summary><p>A gente soma a medida do seu pulso com a folga do caimento e leva em conta a espessura das contas, porque o fio passa pelo meio delas. Letras e contas especiais entram com o tamanho de cada uma. Daí sai o número exato de peças.</p></details>
+  <details><summary>De que material são as miçangas?</summary><p>Impressas em 3D com filamento plástico. O material exato entra aqui quando a loja definir.</p></details>
+  <details><summary>Quanto tempo leva?</summary><p>Cada pedido é impresso sob encomenda. O prazo aparece no fechamento do pedido, junto com o frete.</p></details>
+</div></section>
+
+<section class="news"><div class="wrap">
+  <h2>Entre na lista</h2><p style="font-size:18px">Novidades e coleções primeiro, no seu e-mail.</p>
+  <form id="newsForm"><input type="email" id="newsEmail" placeholder="seu@email.com" aria-label="E-mail"><button>Quero</button></form>
+  <p class="sample" id="newsMsg"></p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols"><div>Miçangas e pulseiras impressas em 3D sob encomenda.</div><div>Mercado Livre, Shopee e Amazon em breve.</div></div>
+  <img class="big" src="logo.svg" alt="Beadz">
+</div></footer>
+
+<button class="menubtn" id="menuBtn">MENU ☰</button>
+<dialog id="menu"><div class="dl"><button class="close" id="closeMenu" aria-label="Fechar menu">✕</button>
+  <nav id="menuNav"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="#duvidas">Dúvidas</a></nav>
+</div></dialog>
+<dialog id="cart"><div class="dl">
+  <button class="close" id="closeCart" aria-label="Fechar carrinho">✕</button>
+  <h3>Seu carrinho</h3>
+  <div id="items"></div>
+  <div class="price"><small>Total estimado</small><b class="big" id="cartTotal">R$ 0,00</b></div>
+  <button class="checkout" disabled>Fechar pedido (em breve)</button>
+  <p class="sample">O pagamento entra quando a loja for publicada.</p>
+</div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+// ===== Regras de tamanho: ajuste aqui com as medidas reais das peças =====
+const FIT={justa:{n:'Justa',cm:0.5},conf:{n:'Confortável',cm:1.0},folg:{n:'Folgada',cm:1.5}}; // folga somada ao pulso
+const CLASP={elastico:{n:'Elástico',mm:0},fecho:{n:'Com fecho',mm:12}}; // comprimento do fecho no fio
+const LETTER_MM=7;   // largura de cada letra ao longo do fio
+const MIN_BEADS=4;   // contas lisas mínimas
+const WRIST_MIN=11,WRIST_MAX=24;
+const CHARMS={ // contas especiais: largura no fio (mm) e cor
+ smile:{n:'Smile',mm:12,c:'#cfeaff'},coracao:{n:'Coração',mm:12,c:'#ff6fae'},estrela:{n:'Estrela',mm:12,c:'#ffcf3f'},
+ flor:{n:'Flor',mm:13,c:'#ffffff'},nuvem:{n:'Nuvem',mm:14,c:'#ffffff'}};
+// ===== Preços de exemplo =====
+const PRICE={montagem:6,conta:.45,letra:.70,especial:2.5};
+const SIZES=[[6,.85],[8,1],[10,1.25],[12,1.5]];
+const FINS={'Fosco':{m:1,r:.7,me:0,cc:0},'Brilhante':{m:1.1,r:.32,me:0,cc:1},'Perolado':{m:1.25,r:.3,me:.35,cc:.8}};
+const SHAPES=[['redonda','Redonda'],['cubo','Cubo'],['coracao','Coração'],['estrela','Estrela']];
+const PALS={baby:['Azul bebê',['#bfe3fa','#ffffff','#8fcaf5','#ffd6e8']],candy:['Candy',['#ff8fc7','#ffd45c','#8fd8ff','#b9a2ff','#7ee0a8']],sunset:['Pôr do sol',['#ff6b4a','#ff9f43','#ffd166','#ff5d8f']],ocean:['Mar',['#1fb5c9','#7fd8e8','#3557ff','#e8f7ff']],neon:['Neon',['#39ff88','#ff3df2','#fff23d','#3dd9ff']],mono:['Clássica',['#ffffff','#e9e3da','#1d2b4f']]};
+const CATS=[
+ {n:'Smiles',bg:'#bfe3fa',k:'smile',set:{charms:['smile','smile'],pal:'candy',word:'HAPPY'}},
+ {n:'Corações',bg:'#ffd6e8',k:'coracao',set:{charms:['coracao','coracao'],pal:'baby',word:'LOVE'}},
+ {n:'Estrelas',bg:'#1d2b4f',k:'estrela',set:{charms:['estrela','nuvem'],pal:'ocean',word:'STAR'}},
+ {n:'Flores',bg:'#dcd0ff',k:'flor',set:{charms:['flor','flor'],pal:'candy',word:'FLOR'}},
+ {n:'Nuvens',bg:'#ffe57a',k:'nuvem',set:{charms:['nuvem'],pal:'baby',word:'SONHO'}},
+ {n:'Seu nome',bg:'#ffffff',k:'letra',set:{charms:[],pal:'mono',word:'BEADZ'}}];
+const PRODS=[
+ {n:'Happy',w:'HAPPY',ch:['smile'],pal:'candy',p:34.9},{n:'Mama',w:'MAMA',ch:['coracao','coracao'],pal:'baby',p:36.9},
+ {n:'Céu',w:'',ch:['estrela','nuvem','estrela'],pal:'ocean',p:32.9},{n:'Jardim',w:'',ch:['flor','flor'],pal:'candy',p:29.9},
+ {n:'BFF',w:'BFF',ch:['coracao','smile'],pal:'sunset',p:34.9},{n:'Clássica',w:'',ch:[],pal:'mono',p:19.9}];
+const $=i=>document.getElementById(i);
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clean=s=>s.normalize('NFD').replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+let S={word:'BEADZ',charms:['smile','coracao'],wrist:16,fit:'conf',shape:'redonda',pal:'baby',size:8,lstyle:'branca',fin:'Brilhante',clasp:'elastico',qty:1,cart:[]};
+
+// Conta: o fio passa pelo centro das peças, então o comprimento do fio é
+// (pulso + folga) + π × espessura da conta. Letras e especiais ocupam a largura de cada uma; o resto vira contas lisas.
+function calcFor(word,charms,wrist,fitK,d,clK){
+ const wl=LETTER_MM,cl=CLASP[clK].mm,cw=charms.reduce((a,k)=>a+CHARMS[k].mm,0);
+ const w=Math.min(WRIST_MAX,Math.max(WRIST_MIN,+wrist||16));
+ const target=(w+FIT[fitK].cm)*10,thread=target+Math.PI*d;
+ const maxL=Math.max(0,Math.floor((thread-cl-cw-MIN_BEADS*d)/wl));
+ const L=word.length,n=Math.round((thread-cl-cw-L*wl)/d);
+ const ok=n>=MIN_BEADS;
+ const inner=n*d+L*wl+cw+cl-Math.PI*d;
+ return{d,wl,cl,cw,w,target,thread,maxL,L,n,ok,inner,diff:inner-target};
+}
+function calc(){
+ const c=calcFor(S.word,S.charms,S.wrist,S.fit,S.size,S.clasp);
+ const sm=SIZES.find(s=>s[0]===S.size)[1],fm=FINS[S.fin].m;
+ c.each=(PRICE.montagem+c.n*PRICE.conta*sm+c.L*PRICE.letra+S.charms.length*PRICE.especial)*fm;
+ c.disc=S.qty>=5?.15:S.qty>=3?.1:0;c.total=c.each*S.qty*(1-c.disc);return c;
+}
+function canAddCharm(k){return calcFor(S.word,S.charms.concat(k),S.wrist,S.fit,S.size,S.clasp).ok}
+// Ordem no fio: contas, especiais (lado esquerdo), letras, especiais (lado direito), contas, fecho
+function pieces(word,charms,n,d,wl,cl){
+ const h=Math.floor(n/2),out=[],left=[],right=[];
+ charms.forEach((k,i)=>(i%2?left:right).push({t:'x',k,w:CHARMS[k].mm}));
+ left.reverse();
+ for(let i=0;i<h;i++)out.push({t:'b',w:d,i});
+ out.push(...left);
+ word.split('').forEach((ch,i)=>out.push({t:'l',w:wl,ch,i}));
+ out.push(...right);
+ for(let i=h;i<n;i++)out.push({t:'b',w:d,i});
+ if(cl)out.push({t:'c',w:cl});
+ const C=out.reduce((a,p)=>a+p.w,0),R=C/(2*Math.PI);
+ const lw=left.reduce((a,p)=>a+p.w,0),rw=right.reduce((a,p)=>a+p.w,0),L=word.length*wl;
+ const mid=h*d+(L?lw+L/2:(lw+rw)/2);
+ let cum=0;out.forEach(p=>{p.a=Math.PI/2+(mid-(cum+p.w/2))/R;cum+=p.w});
+ return{list:out,R};
+}
+
+// ---------- desenhos 2D (SVG) ----------
+function heartPath(x,y,r){const s=r/12;return`<path transform="translate(${x} ${y+r*.1}) scale(${s})" d="M0 10C-8 4-13 0-13-5.5c0-4.2 3.2-7.5 7-7.5 2.6 0 4.7 1.4 6 3.5 1.3-2.1 3.4-3.5 6-3.5 3.8 0 7 3.3 7 7.5C13 0 8 4 0 10z"`}
+function starPts(x,y,r){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.5:r*1.08;p.push((x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1))}return p.join(' ')}
+const ST='stroke="rgba(29,43,79,.18)" stroke-width="1.5"';
+function svgCharm(k,x,y,r){
+ if(k==='smile')return`<circle cx="${x}" cy="${y}" r="${r}" fill="#cfeaff" stroke="#1f6fc4" stroke-width="${r*.12}"/><ellipse cx="${x-r*.5}" cy="${y+r*.18}" rx="${r*.16}" ry="${r*.09}" fill="#ff8fb8"/><ellipse cx="${x+r*.5}" cy="${y+r*.18}" rx="${r*.16}" ry="${r*.09}" fill="#ff8fb8"/><ellipse cx="${x-r*.33}" cy="${y-r*.2}" rx="${r*.1}" ry="${r*.16}" fill="#1d2b4f"/><ellipse cx="${x+r*.33}" cy="${y-r*.2}" rx="${r*.1}" ry="${r*.16}" fill="#1d2b4f"/><path d="M${x-r*.48} ${y+r*.12} Q${x} ${y+r*.72} ${x+r*.48} ${y+r*.12}" fill="none" stroke="#1d2b4f" stroke-width="${r*.12}" stroke-linecap="round"/>`;
+ if(k==='coracao')return heartPath(x,y,r)+` fill="#ff6fae" ${ST}/>`;
+ if(k==='estrela')return`<polygon points="${starPts(x,y,r)}" fill="#ffcf3f" ${ST} stroke-linejoin="round"/>`;
+ if(k==='flor'){let s='';for(let i=0;i<5;i++){const a=-Math.PI/2+i*2*Math.PI/5;s+=`<circle cx="${x+r*.55*Math.cos(a)}" cy="${y+r*.55*Math.sin(a)}" r="${r*.48}" fill="#fff" ${ST}/>`}return s+`<circle cx="${x}" cy="${y}" r="${r*.36}" fill="#ffd84d"/>`}
+ if(k==='nuvem')return`<g fill="#fff" ${ST}><circle cx="${x-r*.45}" cy="${y+r*.12}" r="${r*.48}"/><circle cx="${x+r*.1}" cy="${y-r*.18}" r="${r*.62}"/><circle cx="${x+r*.58}" cy="${y+r*.15}" r="${r*.44}"/></g><rect x="${x-r*.45}" y="${y+r*.1}" width="${r*1.03}" height="${r*.49}" fill="#fff"/>`;
+ return'';
+}
+function svgBead(shape,col,x,y,r){
+ if(shape==='redonda')return`<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" ${ST}/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.22}" fill="#fff" opacity=".6"/>`;
+ if(shape==='cubo')return`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.3}" fill="${col}" ${ST}/>`;
+ if(shape==='coracao')return heartPath(x,y,r)+` fill="${col}" ${ST}/>`;
+ return`<polygon points="${starPts(x,y,r)}" fill="${col}" ${ST}/>`;
+}
+function ringSVG(o){
+ const {list,R}=pieces(o.word,o.charms,o.n,o.d,LETTER_MM,o.cl||0),k=o.rx/R,cols=PALS[o.pal][1];
+ let out=`<ellipse cx="${o.cx}" cy="${o.cy}" rx="${o.rx}" ry="${o.ry}" fill="none" stroke="#e5ddd3" stroke-width="2"/>`;
+ list.slice().sort((a,b)=>Math.sin(a.a)-Math.sin(b.a)).forEach(p=>{
+  const x=o.cx+o.rx*Math.cos(p.a),y=o.cy+o.ry*Math.sin(p.a),r=p.w/2*k*.95;
+  if(p.t==='b')out+=svgBead(o.shape||'redonda',cols[p.i%cols.length],x,y,r);
+  else if(p.t==='x')out+=svgCharm(p.k,x,y,r*1.05);
+  else if(p.t==='l'){const white=(o.lstyle||'branca')==='branca',col=cols[p.i%cols.length];
+   out+=`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*.25}" fill="${white?'#fff':col}" ${ST}/><text x="${x}" y="${y+r*.42}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="${r*1.3}" fill="${white?'#1d2b4f':'#fff'}">${esc(p.ch)}</text>`}
+  else out+=`<rect x="${x-r}" y="${y-3}" width="${2*r}" height="6" rx="3" fill="#d9b25a"/>`;
+ });
+ return out;
+}
+function stdN(word,charms){return calcFor(word,charms,16,'conf',8,'elastico').n}
+
+// ---------- 3D ----------
+let G=null;
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();
+function polarShape(f,R,sy){const s=new THREE.Shape(),N=120;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2,r=R*f(a),x=r*Math.cos(a),y=r*Math.sin(a)*(sy||1);i?s.lineTo(x,y):s.moveTo(x,y)}return s}
+function extrude(s,r,depth){const g=new THREE.ExtrudeGeometry(s,{depth:r*(depth||.6),bevelEnabled:true,bevelThickness:r*.22,bevelSize:r*.14,bevelSegments:4,curveSegments:24});g.center();return g}
+function heartShape(k){const s=new THREE.Shape();s.moveTo(0,-1*k);s.bezierCurveTo(-1.7*k,-.1*k,-1.1*k,1.25*k,0,.45*k);s.bezierCurveTo(1.1*k,1.25*k,1.7*k,-.1*k,0,-1*k);return s}
+function starShape(k){const s=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,rr=i%2?k*.5:k*1.1;i?s.lineTo(rr*Math.cos(a),rr*Math.sin(a)):s.moveTo(rr*Math.cos(a),rr*Math.sin(a))}s.closePath();return s}
+function beadGeo(shape,r){
+ if(shape==='redonda')return new THREE.SphereGeometry(r,32,22);
+ if(shape==='cubo'){const g=new THREE.BoxGeometry(r*1.7,r*1.7,r*1.7,2,2,2);return g}
+ return extrude(shape==='coracao'?heartShape(r):starShape(r),r,.7);
+}
+function canvasTex(draw){const c=document.createElement('canvas');c.width=c.height=256;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t}
+function smileTex(){return canvasTex(x=>{const gr=x.createRadialGradient(95,85,10,128,128,150);gr.addColorStop(0,'#ffffff');gr.addColorStop(.6,'#bfe3fa');gr.addColorStop(1,'#9cbacd');x.fillStyle=gr;x.fillRect(0,0,256,256);x.fillStyle='#ff8fb8';x.beginPath();x.ellipse(70,150,20,11,0,0,Math.PI*2);x.ellipse(186,150,20,11,0,0,Math.PI*2);x.fill();x.fillStyle='#1d2b4f';x.beginPath();x.ellipse(92,104,13,20,0,0,Math.PI*2);x.ellipse(164,104,13,20,0,0,Math.PI*2);x.fill();x.strokeStyle='#1d2b4f';x.lineWidth=15;x.lineCap='round';x.beginPath();x.arc(128,128,62,.18*Math.PI,.82*Math.PI);x.stroke()})}
+function letterTex(ch,bg,fg){return canvasTex(x=>{x.fillStyle=bg;x.fillRect(0,0,256,256);x.fillStyle=fg;x.font='700 190px Fredoka, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,128,142)})}
+function shadowTex(){return canvasTex(x=>{x.clearRect(0,0,256,256);x.filter='blur(9px)';x.strokeStyle='rgba(29,43,79,.30)';x.lineWidth=20;x.beginPath();x.arc(128,128,95,0,Math.PI*2);x.stroke()})}
+function init3d(){
+ if(!window.THREE)return false;
+ try{
+  const cv=$('c3');
+  const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,100);
+  // ambiente de estúdio para reflexos
+  const room=new THREE.Scene();
+  room.add(new THREE.Mesh(new THREE.BoxGeometry(12,12,12),new THREE.MeshBasicMaterial({color:lin('#d6ecfb'),side:THREE.BackSide})));
+  [[0,5.9,0,-Math.PI/2,0,6],[5.9,1,2,0,-Math.PI/2,3],[-5.9,2,-1,0,Math.PI/2,2],[0,1,5.9,0,Math.PI,2.4]].forEach(([x,y,z,rx,ry,s])=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(s,s),new THREE.MeshBasicMaterial({color:new THREE.Color(1,1,1).multiplyScalar(5)}));m.position.set(x,y,z);m.rotation.set(rx,ry,0);room.add(m)});
+  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(room,.04).texture;
+  const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(3,8,6);scene.add(key);
+  scene.add(new THREE.HemisphereLight(0xffffff,lin('#bfe3fa'),.35));
+  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(7.4,7.4),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false}));
+  shadow.rotation.x=-Math.PI/2;shadow.position.y=-.75;scene.add(shadow);
+  const group=new THREE.Group();scene.add(group);
+  G={renderer,scene,cam,group,rot:0,vel:0,drag:null,vis:true,shadow};
+  const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
+   const narrow=w/h<1.05;cam.position.set(0,narrow?4.4:3.8,narrow?11.5:9.6);cam.lookAt(0,narrow?.9:.45,0);cam.updateProjectionMatrix()};
+  const ro=new ResizeObserver(resize);ro.observe(cv);resize();
+  const io=new IntersectionObserver(es=>{G.vis=es[0].isIntersecting});io.observe(cv);
+  let lx=0;
+  cv.addEventListener('pointerdown',e=>{G.drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId);$('dragHint').style.opacity=0});
+  cv.addEventListener('pointermove',e=>{if(!G.drag)return;const dx=e.clientX-lx;lx=e.clientX;G.rot+=dx*.01;G.vel=dx*.01});
+  const up=()=>{G.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,auto=still?0:.0045;
+  const tick=()=>{requestAnimationFrame(tick);if(!G.vis)return;
+   if(!G.drag){G.vel+=(auto-G.vel)*.04;G.rot+=G.vel}
+   group.rotation.y=G.rot;group.rotation.x=.08;renderer.render(scene,cam)};
+  requestAnimationFrame(tick);
+  return true;
+ }catch(e){return false}
+}
+function clearGroup(g){
+ const mats=new Set(),geos=new Set();
+ g.traverse(o=>{if(o.geometry)geos.add(o.geometry);if(o.material)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>mats.add(m))});
+ mats.forEach(m=>{if(m.map)m.map.dispose();m.dispose()});geos.forEach(x=>x.dispose());
+ while(g.children.length)g.remove(g.children[0]);
+}
+function build3d(c){
+ const g=G.group;clearGroup(g);
+ const n=c.ok?c.n:MIN_BEADS,word=c.ok?S.word:'',charms=c.ok?S.charms:[];
+ const {list,R}=pieces(word,charms,n,c.d,c.wl,c.cl),k=2.6/R,cols=PALS[S.pal][1],F=FINS[S.fin];
+ const cache={};
+ const mat=(hex,extra)=>{const key=hex+(extra?JSON.stringify(extra):'');if(!cache[key])cache[key]=new THREE.MeshPhysicalMaterial(Object.assign({color:lin(hex),roughness:F.r,metalness:F.me,clearcoat:F.cc,clearcoatRoughness:.12},extra||{}));return cache[key]};
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,.022,8,200),new THREE.MeshStandardMaterial({color:lin('#f3ece4'),roughness:.8}));
+ ring.rotation.x=Math.PI/2;g.add(ring);
+ const bg=beadGeo(S.shape,c.d/2*k*.96),lg=new THREE.BoxGeometry(c.wl*k*.95,c.wl*k*.95,c.wl*k*.78,2,2,1);
+ const cg={};
+ list.forEach(p=>{
+  let m;
+  if(p.t==='b')m=new THREE.Mesh(bg,mat(cols[p.i%cols.length]));
+  else if(p.t==='l'){const white=S.lstyle==='branca',col=cols[p.i%cols.length],side=mat(white?'#ffffff':col);
+   const face=new THREE.MeshPhysicalMaterial({map:letterTex(p.ch,white?'#ffffff':col,white?'#1d2b4f':'#ffffff'),roughness:F.r,clearcoat:F.cc,clearcoatRoughness:.12});
+   m=new THREE.Mesh(lg,[side,side,side,side,face,side])}
+  else if(p.t==='x'){
+   const r=p.w/2*k*.95,ch=CHARMS[p.k];
+   if(p.k==='smile'){
+    if(!cg.smile){const geo=extrude(polarShape(()=>1,r),r,.5);const t=smileTex(),rr=r*1.14;t.repeat.set(1/(2*rr),1/(2*rr));t.offset.set(.5,.5);cg.smile=[geo,[new THREE.MeshPhysicalMaterial({map:t,roughness:.35,clearcoat:1,clearcoatRoughness:.1}),mat('#1f6fc4')]]}
+    m=new THREE.Mesh(cg.smile[0],cg.smile[1]);
+   }else{
+    if(!cg[p.k]){let s;
+     if(p.k==='coracao')s=heartShape(r*.95);else if(p.k==='estrela')s=starShape(r*.95);
+     else if(p.k==='flor')s=polarShape(a=>.58+.42*Math.abs(Math.cos(2.5*a)),r);
+     else s=polarShape(a=>.8+.2*Math.abs(Math.sin(3*a+.5)),r,.78);
+     cg[p.k]=extrude(s,r,.55)}
+    m=new THREE.Mesh(cg[p.k],mat(ch.c));
+    if(p.k==='flor'){const ctr=new THREE.Mesh(new THREE.SphereGeometry(r*.3,20,14),mat('#ffd84d'));ctr.position.z=r*.42;m.add(ctr)}
+   }
+  }
+  else{m=new THREE.Mesh(new THREE.CylinderGeometry(c.d*k*.22,c.d*k*.22,p.w*k,20),mat('#d9b25a',{metalness:.9,roughness:.25}))}
+  const x=2.6*Math.cos(p.a),z=2.6*Math.sin(p.a);m.position.set(x,0,z);
+  if(p.t==='c')m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(-Math.sin(p.a),0,Math.cos(p.a)));
+  else m.lookAt(2*x,0,2*z);
+  g.add(m);
+ });
+}
+function draw2d(c){
+ const n=c.ok?c.n:MIN_BEADS;
+ $('c2').innerHTML=ringSVG({word:c.ok?S.word:'',charms:c.ok?S.charms:[],n,d:c.d,cl:c.cl,pal:S.pal,shape:S.shape,lstyle:S.lstyle,cx:300,cy:330,rx:240,ry:120});
+}
+
+// ---------- painel ----------
+function chipRow(el,items,isOn,pick,label){
+ el.innerHTML=items.map((it,i)=>`<button class="chip" data-i="${i}" aria-pressed="${isOn(it)}">${label(it)}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(b){pick(items[+b.dataset.i]);render()}};
+}
+const icon=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${svgCharm(k,20,20,15)}</svg>`;
+let has3d=false;
+function render(){
+ chipRow($('fits'),Object.keys(FIT),k=>k===S.fit,k=>S.fit=k,k=>FIT[k].n);
+ chipRow($('shapes'),SHAPES,s=>s[0]===S.shape,s=>S.shape=s[0],s=>s[1]);
+ chipRow($('sizes'),SIZES,s=>s[0]===S.size,s=>S.size=s[0],s=>s[0]+' mm');
+ chipRow($('lstyles'),['branca','colorida'],s=>s===S.lstyle,s=>S.lstyle=s,s=>s==='branca'?'Brancas':'Coloridas');
+ chipRow($('fins'),Object.keys(FINS),s=>s===S.fin,s=>S.fin=s,s=>s);
+ chipRow($('clasps'),Object.keys(CLASP),s=>s===S.clasp,s=>S.clasp=s,s=>CLASP[s].n);
+ chipRow($('pals'),Object.keys(PALS),s=>s===S.pal,s=>S.pal=s,s=>`${PALS[s][0]}<span class="pal">${PALS[s][1].map(c=>`<b style="background:${c}"></b>`).join('')}</span>`);
+ const ks=Object.keys(CHARMS);
+ $('charmAdd').innerHTML=ks.map((k,i)=>`<button class="chip" data-i="${i}" ${canAddCharm(k)?'':'disabled'} aria-label="Adicionar ${CHARMS[k].n}">${icon(k)}+ ${CHARMS[k].n}</button>`).join('');
+ $('charmAdd').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=ks[+b.dataset.i];if(canAddCharm(k)){S.charms.push(k);render()}};
+ $('charmMine').innerHTML=S.charms.map((k,i)=>`<button data-i="${i}" aria-label="Tirar ${CHARMS[k].n}">${icon(k)}${CHARMS[k].n} ✕</button>`).join('');
+ $('charmMine').onclick=e=>{const b=e.target.closest('button');if(b){S.charms.splice(+b.dataset.i,1);render()}};
+ if(document.activeElement!==$('word'))$('word').value=S.word;
+ if(document.activeElement!==$('wrist'))$('wrist').value=S.wrist;
+ const c=calc();
+ $('charmHint').textContent=`Cada uma ocupa entre ${Math.min(...ks.map(k=>CHARMS[k].mm))} e ${Math.max(...ks.map(k=>CHARMS[k].mm))} mm no fio e entra na conta do pulso.`;
+ $('wordHint').textContent=`Cabem até ${c.maxL} letras com essas escolhas.`;
+ const fitTxt=Math.abs(c.diff)<1?'Fica no tamanho certinho.':`Fica ${Math.abs(c.diff).toFixed(0)} mm mais ${c.diff>0?'folgada':'justa'} que a medida ideal, porque as contas são inteiras.`;
+ const parts=[`${c.n} contas`];if(c.L)parts.push(`${c.L} letras`);if(S.charms.length)parts.push(`${S.charms.length} especia${S.charms.length>1?'is':'l'}`);if(c.cl)parts.push('fecho');
+ $('fitBox').innerHTML=c.ok
+  ?`<b>${parts.join(' + ')}</b><p>Volta interna de ${(c.inner/10).toFixed(1)} cm para um pulso de ${c.w.toFixed(1)} cm (${FIT[S.fit].n.toLowerCase()}).</p><p>${fitTxt}</p>`
+  :`<b class="warn">Não cabe tudo nesse pulso</b><p>Tire ${c.L-c.maxL>0?`${c.L-c.maxL} letra${c.L-c.maxL>1?'s':''}`:'uma conta especial'} ou escolha um caimento mais folgado.</p>`;
+ $('tags').innerHTML=c.ok?`<span>${c.n+c.L+S.charms.length} peças</span><span>${(c.inner/10).toFixed(1)} cm por dentro</span>`:'';
+ $('qty').textContent=S.qty;
+ $('total').textContent=brl(c.ok?c.total:0);
+ $('each').textContent=c.ok?`${brl(c.each)} cada${c.disc?` · ${Math.round(c.disc*100)}% de desconto`:''}`:'';
+ $('add').disabled=!c.ok;
+ if(has3d)build3d(c);else draw2d(c);
+ renderCart();
+}
+function renderCart(){
+ $('cartN').textContent=S.cart.length;
+ $('items').innerHTML=S.cart.length?S.cart.map((it,i)=>`<div class="item"><div><b>${esc(it.title)}</b><br><small>${esc(it.desc)}</small><br>${brl(it.price)}</div><button data-i="${i}">Remover</button></div>`).join(''):'<p>Seu carrinho está vazio.</p>';
+ $('cartTotal').textContent=brl(S.cart.reduce((a,b)=>a+b.price,0));
+}
+$('word').oninput=e=>{let w=clean(e.target.value).slice(0,calc().maxL);S.word=w;e.target.value=w;render()};
+$('wrist').oninput=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(v>=WRIST_MIN&&v<=WRIST_MAX){S.wrist=v;render()}};
+$('wrist').onchange=e=>{const v=parseFloat(String(e.target.value).replace(',','.'));S.wrist=Math.min(WRIST_MAX,Math.max(WRIST_MIN,v||16));e.target.value=S.wrist;render()};
+$('minus').onclick=()=>{S.qty=Math.max(1,S.qty-1);render()};
+$('plus').onclick=()=>{S.qty=Math.min(50,S.qty+1);render()};
+$('add').onclick=()=>{const c=calc();if(!c.ok)return;
+ const sp=S.charms.length?' + '+S.charms.map(k=>CHARMS[k].n.toLowerCase()).join(', '):'';
+ S.cart.push({title:`${S.qty}× pulseira ${S.word||'sem nome'}`,desc:`Pulso ${c.w} cm, ${FIT[S.fit].n.toLowerCase()} · ${c.n} contas ${c.d} mm${sp} · ${PALS[S.pal][0]} · ${S.fin}`,price:+c.total.toFixed(2)});
+ render();$('cart').showModal()};
+$('cartBtn').onclick=()=>$('cart').showModal();
+$('closeCart').onclick=()=>$('cart').close();
+$('items').onclick=e=>{const b=e.target.closest('button');if(b){S.cart.splice(+b.dataset.i,1);render()}};
+$('menuBtn').onclick=()=>$('menu').showModal();
+$('closeMenu').onclick=()=>$('menu').close();
+$('menuNav').onclick=e=>{if(e.target.closest('a'))$('menu').close()};
+$('newsForm').onsubmit=e=>{e.preventDefault();$('newsMsg').textContent='A lista abre quando a loja for publicada. Nada foi enviado.'};
+
+// coleções
+$('cats').innerHTML=CATS.map((c,i)=>{const dark=c.bg==='#1d2b4f';
+ let art=c.k==='letra'?['B','E','A','D','Z'].map((ch,j)=>`<rect x="${22+j*33}" y="80" width="28" height="28" rx="6" fill="#fff" stroke="#1d2b4f" stroke-opacity=".2"/><text x="${36+j*33}" y="101" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#1d2b4f">${ch}</text>`).join(''):svgCharm(c.k,100,96,58);
+ if(c.k==='letra')art=`<rect width="200" height="200" fill="#f3f7fb"/>`+art;
+ return`<button class="cat" data-i="${i}"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" fill="${c.bg}"/>${art}${dark?'<circle cx="40" cy="44" r="4" fill="#fff"/><circle cx="160" cy="150" r="3" fill="#fff"/><circle cx="150" cy="40" r="2" fill="#fff"/>':''}</svg><span>${esc(c.n)}</span></button>`}).join('');
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=CATS[+b.dataset.i];Object.assign(S,{word:c.set.word,charms:c.set.charms.slice(),pal:c.set.pal});render();$('monte').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+// presentes
+$('giftArt').innerHTML=[['MAMA',['coracao'],'baby',150,'#ffd6e8'],['BFF',['smile','coracao'],'sunset',240,''],['',['estrela','nuvem','estrela'],'ocean',330,'']].map(([w,ch,p,cy])=>ringSVG({word:w,charms:ch,n:stdN(w,ch),d:8,pal:p,cx:260,cy,rx:200,ry:52})).join('');
+// mais amadas
+$('prods').innerHTML=PRODS.map((p,i)=>`<div class="prod"><svg viewBox="0 0 220 220" aria-hidden="true">${ringSVG({word:p.w,charms:p.ch,n:stdN(p.w,p.ch),d:8,pal:p.pal,cx:110,cy:112,rx:86,ry:62})}</svg><b>${esc(p.n)}</b><span>${p.w?p.w.length+' letras · ':''}${p.ch.length?p.ch.map(k=>CHARMS[k].n.toLowerCase()).join(', '):'só contas'}</span><span class="p">${brl(p.p)}</span><button data-i="${i}">Adicionar</button></div>`).join('');
+$('prods').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=PRODS[+b.dataset.i];S.cart.push({title:'Pulseira '+p.n,desc:'Tamanho padrão, pulso de 16 cm',price:p.p});render();$('cart').showModal()};
+
+has3d=init3d();
+if(!has3d){$('c3').style.display='none';$('c2').style.display='block';$('dragHint').style.display='none'}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{if(d&&d.word!==undefined){S=Object.assign(S,d);if(!Array.isArray(S.charms))S.charms=[]}render();document.fonts?.ready?.then(()=>{if(has3d)render()})};
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
