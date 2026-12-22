@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#bfe3fa">
+<title>Como a Beadz cria: desenhadas em código, impressas em 3D | Beadz</title>
+<meta name="description" content="Cada conta da Beadz é um programa em Python, escrito com ajuda de inteligência artificial, impresso em 3D e montado à mão. Veja o modelo 3D e o código de cada peça.">
+<link rel="canonical" href="https://beadz.com.br/como-nasce">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:title" content="Desenhadas em código. Impressas em 3D. Montadas à mão.">
+<meta property="og:description" content="Veja como nasce cada conta da Beadz: do código ao 3D, da impressora ao seu pulso.">
+<meta property="og:image" content="https://beadz.com.br/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:ital,wght@0,400;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/pagina.css">
+<style>
+.hero h1{max-width:760px}
+.hero .sub{font-size:19px;max-width:640px;margin:10px 0 0}
+.code-tag{display:inline-block;font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;background:#1d2b4f;color:#bfe3fa;border-radius:8px;padding:6px 9px;margin-bottom:12px}
+.mine{background:#fff;border:3px solid #1d2b4f;box-shadow:6px 6px 0 #1d2b4f;border-radius:22px;padding:16px 20px;margin:22px 0 0;max-width:640px}
+.mine b{font-family:Fredoka,Nunito,sans-serif;font-size:24px;display:block;line-height:1.15}
+.mine .serial{font:800 15px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#1f6fc4;margin-top:6px}
+.lab{display:grid;gap:22px;grid-template-columns:1fr;margin-top:18px}
+@media(min-width:820px){.lab{grid-template-columns:1.05fr 1fr}}
+.stage{position:relative;background:radial-gradient(circle at 50% 42%,#fff 0,#eef8ff 62%,#dff0fc 100%);border:3px solid #1d2b4f;border-radius:26px;box-shadow:6px 6px 0 #1d2b4f;aspect-ratio:1/1;overflow:hidden;touch-action:pan-y}
+.stage canvas{width:100%;height:100%;display:block;cursor:grab}
+.stage .hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:13px;font-weight:800;color:#3e4a68;pointer-events:none}
+.stage .badge{position:absolute;left:12px;top:12px;background:#ffe57a;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px}
+.stage .fall{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.chips button{font:800 15px Nunito,sans-serif;border:2px solid #1d2b4f;background:#fff;color:#1d2b4f;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#1f6fc4;color:#fff;border-color:#1f6fc4}
+.chips button:focus-visible{outline:3px solid #ff8fb8;outline-offset:2px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.acts button{font:800 15px Nunito,sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;background:#ffd6e8;color:#1d2b4f}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.facts div{background:#eef8ff;border-radius:14px;padding:10px 12px}
+.facts small{display:block;font-size:13px;color:#3e4a68;font-weight:700}
+.facts b{font-family:Fredoka,Nunito,sans-serif;font-size:20px}
+pre.code{background:#1d2b4f;color:#e8f4ff;border-radius:18px;padding:16px 18px;overflow:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 4px;max-height:340px}
+pre.code .k{color:#ffb549}pre.code .s{color:#a3d8e1}pre.code .n{color:#f7ada6}pre.code .c{color:#8fa3c4;font-style:italic}
+.cap{font-size:14px;color:#3e4a68;margin:4px 0 0}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.steps{grid-template-columns:1fr 1fr}}
+.steps li{counter-increment:s;background:#fff;border:2px solid #cfe3f3;border-radius:20px;padding:16px 18px 16px 66px;position:relative;margin:0}
+.steps li:before{content:counter(s);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:50%;background:#bfe3fa;border:2px solid #1d2b4f;display:grid;place-items:center;font:700 18px Fredoka,sans-serif}
+.steps h3{font-family:Fredoka,Nunito,sans-serif;margin:0 0 4px;font-size:20px}
+.steps p{margin:0}
+.ai{background:#1d2b4f;color:#fff;border-radius:26px;padding:22px 22px 18px;margin:26px 0}
+.ai h2{margin-top:0;color:#bfe3fa}
+.ai .cols{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.ai .cols{grid-template-columns:1fr 1fr}}
+.ai .cols div{background:rgba(255,255,255,.08);border-radius:18px;padding:14px 16px}
+.ai h3{font-family:Fredoka,Nunito,sans-serif;margin:0 0 6px;color:#ffe57a}
+.ai a{color:#ffd6e8}
+.ai .fine{font-size:13px;opacity:.85;margin:14px 0 0}
+.eds{display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:720px){.eds{grid-template-columns:1fr 1fr}}
+.ed{border:3px solid #1d2b4f;border-radius:22px;padding:16px 18px;background:#fff}
+.ed .v{font:800 14px ui-monospace,Menlo,Consolas,monospace;background:#ffe57a;border-radius:8px;padding:3px 8px}
+.ed h3{font-family:Fredoka,Nunito,sans-serif;font-size:24px;margin:8px 0 4px}
+.ed p{margin:0}
+.ticket{display:flex;gap:14px;align-items:center;background:#eef8ff;border-radius:22px;padding:14px 16px;margin:18px 0}
+.ticket svg{flex:0 0 auto}
+</style>
+</head>
+<body>
+<div class="draft">Loja em construção: nada está à venda ainda, e os textos abaixo são um rascunho.</div>
+<header><div class="in"><a href="/"><img src="/logo.svg" alt="Beadz, voltar para a loja" width="110" height="46"></a><a class="go" href="/#monte">Monte a sua</a></div></header>
+<div class="hero"><div class="in">
+  <span class="code-tag">beadz.criar(ideia)</span>
+  <p class="kick">Como a Beadz cria</p>
+  <h1>Desenhadas em código. Impressas em 3D. Montadas à mão.</h1>
+  <p class="sub">Cada conta da Beadz é um programa de computador antes de virar peça. A gente escreve esse código com ajuda de inteligência artificial, confere cada medida, imprime e monta a sua pulseira à mão.</p>
+  <div class="mine" id="mine" hidden></div>
+</div></div>
+<main>
+
+<h2 id="pecas">Veja como cada peça nasceu</h2>
+<p>Este é o modelo 3D de verdade, o mesmo arquivo que vai para a impressora. Gire com o dedo e escolha outra conta.</p>
+<div class="chips" id="pick" role="group" aria-label="Escolha a peça"></div>
+<div class="lab">
+  <div>
+    <div class="stage" id="stage"><span class="badge" id="badge">Modelo 3D real</span><canvas id="cv" aria-label="Modelo 3D da conta. Arraste para girar."></canvas><span class="hint" id="hint">Arraste para girar</span></div>
+    <div class="acts"><button id="layers" type="button">Ver camada por camada</button><button id="spin" type="button">Pausar giro</button></div>
+    <p class="cap" id="layCap">A impressora faz a conta subindo uma camada fina de cada vez. A animação simula isso a partir do modelo.</p>
+  </div>
+  <div>
+    <h3 id="pName" style="font-family:Fredoka,Nunito,sans-serif;font-size:30px;margin:0"></h3>
+    <p id="pIdea" style="margin:6px 0 0"></p>
+    <div class="facts" id="facts"></div>
+    <p style="margin:0;font-weight:800">O código desta peça</p>
+    <pre class="code" id="pCode" tabindex="0" aria-label="Trecho do código em Python"></pre>
+    <p class="cap">Trecho real do programa em Python que gera esta conta. Os números são medidas em milímetros.</p>
+  </div>
+</div>
+
+<h2 id="processo">Do código ao seu pulso</h2>
+<ol class="steps">
+  <li><h3>Ideia</h3><p>Tudo começa com uma ideia nossa: um smile, um pandeiro para o Carnaval, uma coleção nova. A gente escolhe o tamanho e as cores da paleta Beadz.</p></li>
+  <li><h3>Código, com ajuda de IA</h3><p>Cada conta é um programa em Python. A gente escreve esse código junto com o Claude Code, uma ferramenta de inteligência artificial que programa. A gente descreve a peça, a IA propõe o código, e a gente confere, muda e decide até ela ficar do nosso jeito.</p></li>
+  <li><h3>Conferência</h3><p>O próprio código mede a peça antes de imprimir: se o modelo está fechado, se o furo de 2 mm passa de um lado a outro, se as paredes aguentam e quantos gramas de filamento ela gasta.</p></li>
+  <li><h3>Render</h3><p>A conta aparece em 3D no computador. As imagens da loja são esses renders, feitos no Blender, também a partir de código.</p></li>
+  <li><h3>Impressão</h3><p>Uma impressora 3D Bambu Lab imprime as contas camada por camada, em filamento PLA, várias de uma vez na mesma placa.</p></li>
+  <li><h3>À mão</h3><p>A gente separa, confere e monta a sua pulseira no tamanho do seu pulso, com o seu nome.</p></li>
+</ol>
+
+<section class="ai" id="ia" aria-labelledby="iaT">
+  <h2 id="iaT">A IA ajuda. Quem decide é gente.</h2>
+  <p>A Beadz é uma marca pequena que usa inteligência artificial como ferramenta de trabalho, do mesmo jeito que usa a impressora 3D. A gente prefere contar exatamente o que ela faz.</p>
+  <div class="cols">
+    <div><h3>O que a IA faz</h3><ul>
+      <li>Ajuda a escrever e corrigir o código em Python que gera o 3D de cada conta.</li>
+      <li>Ajuda a escrever os programas que conferem medidas, furo e paredes.</li>
+      <li>Ajuda a montar as cenas dos renders e dos vídeos.</li>
+    </ul></div>
+    <div><h3>O que fica com a gente</h3><ul>
+      <li>Ter a ideia e decidir o que a Beadz cria.</li>
+      <li>Escolher as cores e aprovar cada desenho.</li>
+      <li>Imprimir, separar, montar e conferir a sua pulseira.</li>
+    </ul></div>
+  </div>
+  <p>As imagens das pulseiras no site são renders 3D dos modelos, não fotos. Quando a loja abrir, as fotos das peças impressas entram aqui também.</p>
+  <p class="fine">Claude e Claude Code são produtos da Anthropic. A Beadz usa a ferramenta como qualquer pessoa pode usar, sem parceria nem patrocínio.</p>
+</section>
+
+<h2 id="edicoes">Edições numeradas</h2>
+<p>As coleções da Beadz têm versão, como programa de computador. Quando uma conta melhora, sai uma nova versão. Cada pulseira leva no cartão a edição e o seu número de série, e o QR do cartão abre esta página mostrando a sua peça.</p>
+<div class="eds">
+  <div class="ed"><span class="v">essenciais-v1</span><h3>Essenciais v1</h3><p>Smile, coração, estrela, flor, nuvem e as letras do seu nome. A primeira edição da Beadz.</p></div>
+  <div class="ed"><span class="v">carnaval-v1</span><h3>Carnaval v1</h3><p>Pandeiro, máscara, confete, serpentina, sombrinha de frevo, coroa e beijo, para a folia de 2027.</p></div>
+</div>
+<div class="ticket"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="12" fill="#fff" stroke="#1d2b4f" stroke-width="4"/><path d="M14 14h12v12H14zM38 14h12v12H38zM14 38h12v12H14z" fill="#1d2b4f"/><path d="M38 38h5v5h-5zM45 45h5v5h-5zM38 47h4v3h-4zM46 38h4v4h-4z" fill="#1f6fc4"/></svg>
+<p style="margin:0"><b>Peça única:</b> cada pulseira é montada para uma pessoa só. O configurador dá um código para a sua montagem, e o cartão diz para quem ela foi feita.</p></div>
+<div class="box"><a href="/#monte">Monte a sua pulseira</a> · <a href="/sobre">Sobre a Beadz</a></div>
+</main>
+<footer><div class="in"><a href="/">Loja</a><a href="/como-nasce">Como a Beadz cria</a><a href="/sobre">Sobre</a><a href="/frete">Frete e prazos</a><a href="/trocas">Trocas e devoluções</a><a href="/privacidade">Privacidade</a></div></footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const EDS={'essenciais-v1':'Essenciais v1','carnaval-v1':'Carnaval v1'};
+let PECAS=[],cur=null,G=null,spinning=!matchMedia('(prefers-reduced-motion: reduce)').matches,layerT=-1;
+const q=new URLSearchParams(location.search);
+// Cartão com QR: ?p=smile&ed=essenciais-v1&n=0007&para=Ana&c=BZ-7K2QX9
+function mine(){
+ const ed=EDS[q.get('ed')]?q.get('ed'):null,n=(q.get('n')||'').replace(/\D/g,'').slice(0,5),
+  para=(q.get('para')||'').replace(/[^\p{L}\p{M} '.-]/gu,'').trim().slice(0,24),c=(q.get('c')||'').toUpperCase().replace(/[^A-Z0-9-]/g,'').slice(0,12);
+ if(!ed&&!n&&!para&&!c)return;
+ const box=$('mine');box.hidden=false;box.textContent='';
+ const b=document.createElement('b');b.textContent=para?'Esta pulseira foi criada só para '+para+'.':'Esta é a sua peça Beadz.';box.appendChild(b);
+ const p=document.createElement('p');p.style.margin='6px 0 0';p.textContent='Ela começou como código, saiu da impressora 3D e foi montada à mão. Veja abaixo como a conta nasceu.';box.appendChild(p);
+ const s=document.createElement('div');s.className='serial';s.textContent=[ed?'Edição '+EDS[ed]:'',n?'nº '+n.padStart(4,'0'):'',c].filter(Boolean).join('  ·  ');if(s.textContent)box.appendChild(s);
+}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function hl(code){
+ return esc(code).split('\n').map(l=>{const i=l.indexOf('#');let a=l,c='';if(i>=0&&!/["']/.test(l.slice(0,i).replace(/"[^"]*"/g,''))){a=l.slice(0,i);c='<span class="c">'+l.slice(i)+'</span>'}
+  a=a.replace(/("[^"]*")/g,'<span class="s">$1</span>').replace(/\b(def|return|for|in|from|import|if)\b/g,'<span class="k">$1</span>').replace(/(?<![\w#])(-?\d+\.?\d*)(?![\w"])/g,'<span class="n">$1</span>');return a+c}).join('\n');
+}
+const nf=(x,d=1)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function show(p){
+ cur=p;document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===p.k)));
+ $('pName').textContent=p.n;$('pIdea').textContent=p.ideia+' Edição '+EDS[p.ed]+'.';
+ $('facts').innerHTML=`<div><small>Medidas</small><b>${p.mm.map(x=>nf(x)).join(' × ')} mm</b></div><div><small>Furo para o fio</small><b>${nf(p.furo)} mm</b></div>`+
+  `<div><small>Parede mais fina</small><b>${nf(p.parede,2)} mm</b></div><div><small>Filamento</small><b>${nf(p.g,2)} g</b></div>`+
+  `<div><small>Cabem numa placa</small><b>${p.placa} contas</b></div><div><small>Conferência</small><b>${p.ok?'Aprovada':'Revisar'}</b></div>`;
+ $('pCode').innerHTML=hl(p.code||'');
+ if(G)loadMesh(p.k);
+}
+// --- 3D (three.js r128, estilo desenho com contorno azul-marinho, igual ao configurador)
+function lin(h){return new THREE.Color(h).convertSRGBToLinear()}
+function ramp(){const d=new Uint8Array([90,90,90,255,175,175,175,255,255,255,255,255]);const t=new THREE.DataTexture(d,3,1,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t}
+function b64(s,T){const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer)}
+const CACHE={};
+async function loadMesh(k){
+ const want=k;let j=CACHE[k];
+ if(!j){try{j=CACHE[k]=await (await fetch('/modelos/'+k+'.json')).json()}catch(e){return}}
+ if(cur.k!==want)return;
+ const g=G.group;while(g.children.length){const o=g.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose()})}
+ const s=1/Math.max(...j.mm),R=G.ramp;
+ j.parts.forEach(pt=>{
+  const v=b64(pt.v,Int16Array),f=b64(pt.f,pt.u32?Uint32Array:Uint16Array),pos=new Float32Array(v.length);
+  for(let i=0;i<v.length;i++)pos[i]=v[i]*j.q*s;
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setIndex(new THREE.BufferAttribute(f,1));geo.computeVertexNormals();
+  const m=new THREE.Mesh(geo,new THREE.MeshToonMaterial({color:lin(pt.hex),gradientMap:R,clippingPlanes:[G.clip]}));
+  // contorno: mesma malha empurrada pela normal, só o lado de dentro, em azul-marinho
+  const n=geo.attributes.normal.array,op=new Float32Array(pos.length),w=.018;for(let i=0;i<pos.length;i++)op[i]=pos[i]+n[i]*w;
+  const og=new THREE.BufferGeometry();og.setAttribute('position',new THREE.BufferAttribute(op,3));og.setIndex(new THREE.BufferAttribute(f,1));
+  m.add(new THREE.Mesh(og,G.outline));g.add(m);
+ });
+ G.zmin=-j.mm[2]/2*s;G.zmax=j.mm[2]/2*s;G.clip.constant=10;
+}
+function init3d(){
+ const cv=$('cv');let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){r=null}
+ if(!r||!r.getContext()){$('stage').insertAdjacentHTML('beforeend','<div class="fall">Seu navegador não abriu o 3D. O código da peça continua aqui ao lado.</div>');return}
+ r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.outputEncoding=THREE.sRGBEncoding;r.localClippingEnabled=true;
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.05,20);cam.position.set(0,.55,2.6);cam.lookAt(0,0,0);
+ const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(-2,4,5);scene.add(key);scene.add(new THREE.AmbientLight(0xffffff,.45));
+ const pivot=new THREE.Group(),group=new THREE.Group();pivot.add(group);scene.add(pivot);
+ const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),10); // corta tudo acima de z = constante (no espaço da peça)
+ G={r,scene,cam,group,pivot,clip,ramp:ramp(),outline:new THREE.MeshBasicMaterial({color:lin('#1d2b4f'),side:THREE.BackSide,clippingPlanes:[clip]}),rot:0,vel:0,drag:false,vis:true};
+ const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ new ResizeObserver(resize).observe(cv);resize();
+ new IntersectionObserver(es=>{G.vis=es[0].isIntersecting}).observe(cv);
+ let lx=0;cv.addEventListener('pointerdown',e=>{G.drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId);$('hint').style.opacity=0});
+ cv.addEventListener('pointermove',e=>{if(!G.drag)return;const dx=e.clientX-lx;lx=e.clientX;G.rot+=dx*.012;G.vel=dx*.012});
+ const up=()=>{G.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ const v=new THREE.Vector3();
+ const tick=t=>{requestAnimationFrame(tick);if(!G.vis)return;
+  if(!G.drag){G.vel*=.95;G.rot+=G.vel+(spinning&&layerT<0?.006:0)}
+  if(layerT>=0){ // simulação da impressão: a peça deitada como na mesa, subindo camada por camada
+   layerT=Math.min(1,layerT+.004);group.rotation.set(-1.05,0,0);pivot.rotation.y=G.rot;
+   const mm=Math.max(...(CACHE[cur.k]||{mm:[12]}).mm),step=.12/mm,tot=Math.round((G.zmax-G.zmin)/step);
+   const k=Math.min(tot,Math.ceil(layerT*1.15*tot)),c=G.zmin+k*step;
+   pivot.updateMatrixWorld(true);const nrm=new THREE.Vector3(0,0,-1).transformDirection(group.matrixWorld),p=new THREE.Vector3(0,0,c+1e-4).applyMatrix4(group.matrixWorld);
+   G.clip.setFromNormalAndCoplanarPoint(nrm,p);
+   $('badge').textContent='Camada '+Math.max(1,k)+' de '+tot+' (0,12 mm cada)';
+   if(layerT>=1){layerT=-1;$('badge').textContent='Modelo 3D real';$('layers').disabled=false}
+  }else{group.rotation.set(0,0,0);pivot.rotation.y=G.rot;G.clip.normal.set(0,0,-1);G.clip.constant=10}
+  group.position.y=0;r.render(scene,cam)};
+ requestAnimationFrame(tick);
+ if(cur)loadMesh(cur.k);
+}
+$('layers').onclick=()=>{if(!G)return;layerT=0;$('layers').disabled=true;$('hint').style.opacity=0};
+$('spin').onclick=()=>{spinning=!spinning;$('spin').textContent=spinning?'Pausar giro':'Girar sozinho'};
+if(!spinning)$('spin').textContent='Girar sozinho';
+mine();
+fetch('/modelos/pecas.json').then(r=>r.json()).then(L=>{PECAS=L;
+ $('pick').innerHTML=L.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="false">${p.n}</button>`).join('');
+ $('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(PECAS.find(p=>p.k===b.dataset.k))};
+ show(L.find(p=>p.k===q.get('p'))||L[0]);
+});
+const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=init3d;document.head.appendChild(sc);
+})();
+</script>
+</body>
+</html>

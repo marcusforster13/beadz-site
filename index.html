@@ -88,6 +88,8 @@ input#word{font-family:Fredoka;font-weight:700;font-size:22px;letter-spacing:3px
 .fit b{font-family:Fredoka;font-size:22px;font-weight:700}
 .fit p{margin:2px 0}
 .warn{color:var(--ink)}.fit.bad{background:var(--pinky)}
+.uniq{border:2px dashed #1d2b4f;border-radius:18px;padding:10px 14px;margin:-6px 0 16px;font-size:15px}.uniq p{margin:2px 0}.uniq .t{display:inline-block;background:var(--butter);border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px;margin-right:6px}.uniq code{font:800 15px ui-monospace,Menlo,Consolas,monospace;color:var(--blue)}
+.tech{background:var(--ink);color:#fff}.tech .wrap{display:grid;gap:22px;align-items:center}@media(min-width:820px){.tech .wrap{grid-template-columns:1.1fr .9fr}}.tech h2{color:#bfe3fa}.tech .kick{color:#ffe57a}.tech a.shop{color:#ffd6e8}.tech pre{margin:0;background:rgba(255,255,255,.07);border-radius:20px;padding:16px 18px;overflow:auto;font:13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#e8f4ff}.tech pre .s{color:#a3d8e1}.tech pre .n{color:#f7ada6}.tech pre .c{color:#8fa3c4;font-style:italic}
 .price{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px dashed var(--line);padding-top:14px}
 .price b.big{font-family:Fredoka;font-size:40px;color:var(--blue);line-height:1}
 .price small{display:block;color:var(--soft)}
@@ -260,11 +262,11 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 <div class="draft">Loja em construção: preços, produtos e medidas são de exemplo e nada está à venda ainda.</div>
 <header><div class="wrap"><nav>
   <a class="logo" href="#top"><img src="logo.svg" alt="Beadz" width="125" height="52"></a>
-  <div class="links"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="aniversario">Aniversário</a><a href="#sobre">Sobre</a></div>
+  <div class="links"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="aniversario">Aniversário</a><a href="como-nasce">Como criamos</a><a href="#sobre">Sobre</a></div>
   <button class="cartbtn" id="cartBtn" aria-label="Abrir carrinho">Carrinho <b id="cartN">0</b></button>
   <button class="menubtn" id="menuBtn" aria-label="Abrir menu">☰</button>
 </nav></div></header>
-<div class="marquee" aria-hidden="true"><div>Seu nome em miçanga ✦ Smile, coração, estrela, flor e nuvem ✦ Impresso em 3D sob encomenda ✦ No tamanho exato do seu pulso ✦ Seu nome em miçanga ✦ Smile, coração, estrela, flor e nuvem ✦</div></div>
+<div class="marquee" aria-hidden="true"><div>Seu nome em miçanga ✦ Smile, coração, estrela, flor e nuvem ✦ Desenhadas em código ✦ Impresso em 3D sob encomenda ✦ No tamanho exato do seu pulso ✦ Seu nome em miçanga ✦ Smile, coração, estrela, flor e nuvem ✦</div></div>
 
 <main id="top">
 <div class="hero" id="monte">
@@ -324,6 +326,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
         <div class="group"><span class="lbl">Fechamento</span><div class="chips" id="clasps"></div></div>
       </div>
       <div class="fit" id="fitBox" aria-live="polite"></div>
+      <div class="uniq" id="uniqBox"></div>
       <div class="price"><div><small>Preço estimado</small><b class="big" id="total" aria-live="polite">R$ 0,00</b><small id="each"></small></div>
         <div><small>Quantidade</small><div class="stepper"><button id="minus" aria-label="Menos uma">−</button><b id="qty" style="font-size:22px">1</b><button id="plus" aria-label="Mais uma">+</button></div></div></div>
       <button class="add" id="add">Adicionar ao carrinho</button>
@@ -365,8 +368,19 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
   <div class="steps">
     <div><div class="n">1</div><h3>Você monta</h3><p>Nome, contas especiais, cores e a medida do seu pulso. O preço aparece na hora.</p></div>
     <div><div class="n">2</div><h3>A gente calcula</h3><p>O número de contas sai certinho para o seu pulso, nem apertada, nem sobrando.</p></div>
-    <div><div class="n">3</div><h3>Imprime e envia</h3><p>Cada conta sai da impressora 3D sob encomenda e a pulseira chega montada.</p></div>
+    <div><div class="n">3</div><h3>Imprime e envia</h3><p>Cada conta sai da impressora 3D sob encomenda e a pulseira é montada à mão.</p></div>
   </div>
+</div></section>
+
+<section class="tech" id="codigo"><div class="reveal wrap">
+  <div><p class="kick">Como a Beadz cria</p><h2>Desenhadas em código. Impressas em 3D. Montadas à mão.</h2>
+  <p style="font-size:18px">Cada conta da Beadz nasce como um programa em Python, que a gente escreve com ajuda de inteligência artificial. O código desenha a peça, confere o furo e as paredes, e o arquivo vai direto para a impressora 3D.</p>
+  <p><a class="shop" href="como-nasce">&gt; Veja o modelo 3D e o código de cada peça</a></p></div>
+  <pre aria-label="Trecho do código da conta smile"><span class="c"># a conta smile, em Python (resumido)</span>
+D = circle(<span class="n">0</span>, <span class="n">0</span>, <span class="n">6</span>)
+eyes = ellipse(<span class="n">-2.0</span>, <span class="n">1.4</span>, <span class="n">0.75</span>, <span class="n">1.1</span>) + ...
+S(<span class="s">"smile"</span>, <span class="s">"Smile"</span>, <span class="n">12</span>, <span class="s">"azul-bebe"</span>, D,
+  reliefs=[(<span class="s">"rosto"</span>, eyes + smile_mouth())])</pre>
 </div></section>
 
 <section id="medir"><div class="wrap measure">
@@ -399,6 +413,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 <section class="faq" id="duvidas"><div class="reveal wrap">
   <h2>Dúvidas</h2>
   <details><summary>Como vocês sabem quantas contas colocar?</summary><p>A gente soma a medida do seu pulso com a folga do caimento e leva em conta a espessura das contas, porque o fio passa pelo meio delas. Letras e contas especiais entram com o tamanho de cada uma. Daí sai o número exato de peças.</p></details>
+  <details><summary>Vocês usam inteligência artificial?</summary><p>Usamos para ajudar a escrever o código em Python que gera o 3D de cada conta. A ideia, as cores, a aprovação de cada desenho, a impressão e a montagem ficam com a gente. Tudo está explicado em <a href="como-nasce">como a Beadz cria</a>.</p></details>
   <details><summary>De que material são as miçangas?</summary><p>Impressas em 3D com filamento plástico. O material exato entra aqui quando a loja definir.</p></details>
   <details><summary>Quanto tempo leva?</summary><p>Cada pedido é impresso sob encomenda. O prazo aparece no fechamento do pedido, junto com o frete. Veja <a href="frete">frete e prazos</a>.</p></details>
   <details><summary>Posso trocar se não servir?</summary><p>Como a pulseira é feita na medida que você informa, vale conferir o pulso com calma. As regras completas estão em <a href="trocas">trocas e devoluções</a>.</p></details>
@@ -422,13 +437,13 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 <div class="beadline" aria-hidden="true" style="background-color:#fff"></div>
 <footer><div class="wrap">
   <div class="cols"><div>Miçangas e pulseiras impressas em 3D sob encomenda.</div><div>Mercado Livre, Shopee e Amazon em breve.</div></div>
-  <ul class="links2"><li><a href="aniversario">Lembrancinhas de aniversário</a></li><li><a href="sobre">Sobre a Beadz</a></li><li><a href="frete">Frete e prazos</a></li><li><a href="trocas">Trocas e devoluções</a></li><li><a href="privacidade">Privacidade</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
+  <ul class="links2"><li><a href="aniversario">Lembrancinhas de aniversário</a></li><li><a href="como-nasce">Como a Beadz cria</a></li><li><a href="sobre">Sobre a Beadz</a></li><li><a href="frete">Frete e prazos</a></li><li><a href="trocas">Trocas e devoluções</a></li><li><a href="privacidade">Privacidade</a></li><li><a href="#duvidas">Dúvidas</a></li></ul>
   <img class="big" src="logo.svg" alt="Beadz" loading="lazy">
   <p class="legal">Beadz · loja em construção · CNPJ e endereço entram aqui antes de abrir as vendas.</p>
 </div></footer>
 
 <dialog id="menu"><div class="dl"><button class="close" id="closeMenu" aria-label="Fechar menu">✕</button>
-  <nav id="menuNav"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="aniversario">Lembrancinhas de aniversário</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="frete">Frete e prazos</a><a href="trocas">Trocas</a></nav>
+  <nav id="menuNav"><a href="#monte">Monte a sua</a><a href="#colecoes">Coleções</a><a href="#amadas">Mais amadas</a><a href="#medir">Como medir</a><a href="aniversario">Lembrancinhas de aniversário</a><a href="como-nasce">Como a Beadz cria</a><a href="#sobre">Sobre</a><a href="#duvidas">Dúvidas</a><a href="frete">Frete e prazos</a><a href="trocas">Trocas</a></nav>
 </div></dialog>
 <dialog id="cart"><div class="dl" id="cartBox">
   <button class="close" id="closeCart" aria-label="Fechar carrinho">✕</button>
@@ -882,6 +897,10 @@ function chipRow(el,items,isOn,pick,label){
 }
 const icon=k=>`<svg viewBox="0 0 40 40" aria-hidden="true">${svgCharm(k,20,20,15)}</svg>`;
 let has3d=false,ctab='todos',sel=null,pending=null,hist=[],hi=-1,restoring=false;
+// Peça única: código curto e estável da montagem (mesmas escolhas = mesmo código)
+function pieceCode(){const o={};['word','charms','wrist','fit','shape','pal','size','lstyle','fin','clasp','order'].forEach(k=>o[k]=S[k]);
+ const j=JSON.stringify(o);let h1=0x811c9dc5,h2=0x1b873593;for(let i=0;i<j.length;i++){const c=j.charCodeAt(i);h1=Math.imul(h1^c,16777619)>>>0;h2=Math.imul(h2^c,2246822507)>>>0}
+ const A='0123456789ABCDEFGHJKMNPQRSTVWXYZ';let v=(h1^(h2<<7))>>>0,out='';for(let i=0;i<6;i++){out+=A[v&31];v=Math.floor(v/32)^(i===2?h2:0)}return 'BZ-'+out}
 function render(){
  chipRow($('fits'),Object.keys(FIT),k=>k===S.fit,k=>S.fit=k,k=>FIT[k].n);
  chipRow($('shapes'),SHAPES,s=>s[0]===S.shape,s=>S.shape=s[0],s=>s[1]);
@@ -917,6 +936,7 @@ function render(){
  $('fitBox').className='fit'+(c.ok?'':' bad');$('fitBox').innerHTML=c.ok
   ?`<b>${parts.join(' + ')}</b><p>Volta interna de ${cm(c.inner/10)} cm para um pulso de ${cm(c.w)} cm (${FIT[S.fit].n.toLowerCase()}).</p><p>${fitTxt}</p>`
   :`<b class="warn">Não cabe tudo nesse pulso</b><p>Tire ${c.L-c.maxL>0?`${c.L-c.maxL} letra${c.L-c.maxL>1?'s':''}`:'uma conta especial'} ou escolha um caimento mais folgado.</p>`;
+ $('uniqBox').hidden=!c.ok;if(c.ok)$('uniqBox').innerHTML=`<p><span class="t">Peça única</span>Código da sua montagem: <code>${pieceCode()}</code></p><p>Cada pulseira é montada para uma pessoa só. O código vai no cartão, com o QR que mostra como as contas nasceram. <a href="como-nasce">Como a Beadz cria</a></p>`;
  $('tags').innerHTML=c.ok?`<span>${c.n+c.L+S.charms.length} peças</span><span>${cm(c.inner/10)} cm por dentro</span>`:'';
  $('qty').textContent=S.qty;
  $('total').textContent=brl(c.ok?c.total:0);
@@ -1009,7 +1029,7 @@ $('minus').onclick=()=>{S.qty=Math.max(1,S.qty-1);render()};
 $('plus').onclick=()=>{S.qty=Math.min(50,S.qty+1);render()};
 $('add').onclick=()=>{const c=calc();if(!c.ok)return;
  const sp=S.charms.length?' + '+S.charms.map(k=>CHARMS[k].n.toLowerCase()).join(', '):'';
- S.cart.push({title:`${S.qty}× pulseira ${S.word||'sem nome'}`,desc:`${S.order?'Ordem escolhida peça a peça · ':''}Pulso ${cm(c.w)} cm, ${FIT[S.fit].n.toLowerCase()} · ${c.n} contas ${c.d} mm${sp} · ${PALS[S.pal][0]} · ${S.fin}`,price:+c.total.toFixed(2)});
+ S.cart.push({title:`${S.qty}× pulseira ${S.word||'sem nome'}`,desc:`${S.order?'Ordem escolhida peça a peça · ':''}Pulso ${cm(c.w)} cm, ${FIT[S.fit].n.toLowerCase()} · ${c.n} contas ${c.d} mm${sp} · ${PALS[S.pal][0]} · ${S.fin} · Peça única ${pieceCode()}`,price:+c.total.toFixed(2)});
  render();$('cart').showModal()};
 $('cartBtn').onclick=()=>$('cart').showModal();
 $('mAdd').onclick=()=>$('add').click();
