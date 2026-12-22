@@ -92,7 +92,7 @@ pre.code .k{color:#ffb549}pre.code .s{color:#a3d8e1}pre.code .n{color:#f7ada6}pr
 <div class="chips" id="pick" role="group" aria-label="Escolha a peça"></div>
 <div class="lab">
   <div>
-    <div class="stage" id="stage"><span class="badge" id="badge">Modelo 3D real</span><img class="poster" id="poster" alt="" src="/modelos/img/smile.png" width="640" height="640"><canvas id="cv" aria-label="Modelo 3D da conta. Arraste para girar."></canvas><span class="hint" id="hint">Arraste para girar</span></div>
+    <div class="stage" id="stage"><span class="badge" id="badge">Modelo 3D real</span><img class="poster" id="poster" alt="" src="/modelos/foto/smile.webp" width="640" height="640"><canvas id="cv" aria-label="Modelo 3D da conta. Arraste para girar."></canvas><span class="hint" id="hint">Arraste para girar</span></div>
     <div class="acts"><button id="layers" type="button">Ver camada por camada</button><button id="spin" type="button">Pausar giro</button></div>
     <p class="cap" id="layCap">A impressora faz a conta subindo uma camada fina de cada vez. A animação simula isso a partir do modelo.</p>
   </div>
@@ -177,7 +177,7 @@ function show(p){
   `<div><small>Parede mais fina</small><b>${nf(p.parede,2)} mm</b></div><div><small>Filamento</small><b>${nf(p.g,2)} g</b></div>`+
   `<div><small>Cabem numa placa</small><b>${p.placa} contas</b></div><div><small>Conferência</small><b>${p.ok?'Aprovada':'Revisar'}</b></div>`;
  $('pCode').innerHTML=hl(p.code||'');
- const po=$('poster');po.src='/modelos/img/'+p.k+'.png';po.alt='Modelo da conta '+p.n;po.classList.remove('off');
+ const po=$('poster');po.src='/modelos/foto/'+p.k+'.webp';po.alt='Modelo da conta '+p.n;po.classList.remove('off');
  loadMesh(p.k);
 }
 // --- 3D: modelos GLB limpos (viewer3d.js), plástico com luz de estúdio
