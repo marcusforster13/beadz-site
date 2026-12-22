@@ -11,7 +11,10 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <meta property="og:title" content="Desenhadas em código. Impressas em 3D. Montadas à mão.">
 <meta property="og:description" content="Veja como nasce cada conta da Beadz: do código ao 3D, da impressora ao seu pulso.">
-<meta property="og:image" content="https://beadz.com.br/og.png">
+<meta property="og:image" content="https://beadz.com.br/og-como-nasce.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/modelos/pecas.json" as="fetch" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:ital,wght@0,400;0,700;0,800;1,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/pagina.css">
@@ -29,7 +32,12 @@
 .stage canvas{width:100%;height:100%;display:block;cursor:grab}
 .stage .hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:13px;font-weight:800;color:#3e4a68;pointer-events:none}
 .stage .badge{position:absolute;left:12px;top:12px;background:#ffe57a;border-radius:999px;padding:5px 12px;font-weight:800;font-size:13px}
-.stage .fall{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;font-weight:700}
+.stage .poster{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain;transition:opacity .4s;pointer-events:none}
+.stage .poster.off{opacity:0}
+.stage .fall{position:absolute;left:12px;right:12px;bottom:10px;text-align:center;font-size:13px;font-weight:700;color:#3e4a68}
+.film{display:grid;gap:18px;align-items:center;grid-template-columns:1fr;margin:8px 0 22px}@media(min-width:720px){.film{grid-template-columns:300px 1fr}}
+.film video{width:100%;max-width:300px;aspect-ratio:9/16;border-radius:24px;border:3px solid #1d2b4f;box-shadow:6px 6px 0 #1d2b4f;background:#1d2b4f;justify-self:center}
+@media(max-width:520px){pre.code{font-size:12px;padding:14px}.facts b{font-size:18px}}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 .chips button{font:800 15px Nunito,sans-serif;border:2px solid #1d2b4f;background:#fff;color:#1d2b4f;border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
 .chips button[aria-pressed=true]{background:#1f6fc4;color:#fff;border-color:#1f6fc4}
@@ -84,7 +92,7 @@ pre.code .k{color:#ffb549}pre.code .s{color:#a3d8e1}pre.code .n{color:#f7ada6}pr
 <div class="chips" id="pick" role="group" aria-label="Escolha a peça"></div>
 <div class="lab">
   <div>
-    <div class="stage" id="stage"><span class="badge" id="badge">Modelo 3D real</span><canvas id="cv" aria-label="Modelo 3D da conta. Arraste para girar."></canvas><span class="hint" id="hint">Arraste para girar</span></div>
+    <div class="stage" id="stage"><span class="badge" id="badge">Modelo 3D real</span><img class="poster" id="poster" alt="" src="/modelos/img/smile.png" width="640" height="640"><canvas id="cv" aria-label="Modelo 3D da conta. Arraste para girar."></canvas><span class="hint" id="hint">Arraste para girar</span></div>
     <div class="acts"><button id="layers" type="button">Ver camada por camada</button><button id="spin" type="button">Pausar giro</button></div>
     <p class="cap" id="layCap">A impressora faz a conta subindo uma camada fina de cada vez. A animação simula isso a partir do modelo.</p>
   </div>
@@ -99,6 +107,8 @@ pre.code .k{color:#ffb549}pre.code .s{color:#a3d8e1}pre.code .n{color:#f7ada6}pr
 </div>
 
 <h2 id="processo">Do código ao seu pulso</h2>
+<div class="film"><video src="/img/video/do-codigo-a-peca.mp4" poster="/img/video/do-codigo-a-peca.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Vídeo: o código da conta smile vira modelo 3D e é impresso camada por camada"></video>
+<p style="margin:0">Em 14 segundos: o código da conta smile sendo escrito, virando modelo 3D e subindo na impressora camada por camada. A impressão do vídeo é uma simulação feita a partir do modelo.</p></div>
 <ol class="steps">
   <li><h3>Ideia</h3><p>Tudo começa com uma ideia nossa: um smile, um pandeiro para o Carnaval, uma coleção nova. A gente escolhe o tamanho e as cores da paleta Beadz.</p></li>
   <li><h3>Código, com ajuda de IA</h3><p>Cada conta é um programa em Python. A gente escreve esse código junto com o Claude Code, uma ferramenta de inteligência artificial que programa. A gente descreve a peça, a IA propõe o código, e a gente confere, muda e decide até ela ficar do nosso jeito.</p></li>
@@ -167,6 +177,7 @@ function show(p){
   `<div><small>Parede mais fina</small><b>${nf(p.parede,2)} mm</b></div><div><small>Filamento</small><b>${nf(p.g,2)} g</b></div>`+
   `<div><small>Cabem numa placa</small><b>${p.placa} contas</b></div><div><small>Conferência</small><b>${p.ok?'Aprovada':'Revisar'}</b></div>`;
  $('pCode').innerHTML=hl(p.code||'');
+ const po=$('poster');po.src='/modelos/img/'+p.k+'.png';po.alt='Modelo da conta '+p.n;if(!G)po.classList.remove('off');
  if(G)loadMesh(p.k);
 }
 // --- 3D (three.js r128, estilo desenho com contorno azul-marinho, igual ao configurador)
@@ -190,11 +201,11 @@ async function loadMesh(k){
   const og=new THREE.BufferGeometry();og.setAttribute('position',new THREE.BufferAttribute(op,3));og.setIndex(new THREE.BufferAttribute(f,1));
   m.add(new THREE.Mesh(og,G.outline));g.add(m);
  });
- G.zmin=-j.mm[2]/2*s;G.zmax=j.mm[2]/2*s;G.clip.constant=10;
+ G.zmin=-j.mm[2]/2*s;G.zmax=j.mm[2]/2*s;G.clip.constant=10;$('poster').classList.add('off');
 }
 function init3d(){
  const cv=$('cv');let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){r=null}
- if(!r||!r.getContext()){$('stage').insertAdjacentHTML('beforeend','<div class="fall">Seu navegador não abriu o 3D. O código da peça continua aqui ao lado.</div>');return}
+ if(!r||!r.getContext()){$('stage').insertAdjacentHTML('beforeend','<div class="fall">Imagem do modelo. Em navegadores com 3D, a peça gira com o dedo.</div>');$('hint').hidden=true;$('layers').hidden=true;$('spin').hidden=true;$('layCap').hidden=true;return}
  r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.outputEncoding=THREE.sRGBEncoding;r.localClippingEnabled=true;
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.05,20);cam.position.set(0,.55,2.6);cam.lookAt(0,0,0);
  const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(-2,4,5);scene.add(key);scene.add(new THREE.AmbientLight(0xffffff,.45));
