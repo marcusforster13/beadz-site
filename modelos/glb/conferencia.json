@@ -1,0 +1,218 @@
+{
+ "smile": {
+  "arquivo": "smile.glb",
+  "kb": 90.5,
+  "mm": [
+   12.0,
+   12.0,
+   5.48
+  ],
+  "partes": [
+   {
+    "cor": "azul-bebe",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 1760,
+    "faces_antes": 1760
+   },
+   {
+    "cor": "marinho",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 1412,
+    "faces_antes": 1412
+   }
+  ]
+ },
+ "coracao": {
+  "arquivo": "coracao.glb",
+  "kb": 112.1,
+  "mm": [
+   12.0,
+   10.2,
+   5.0
+  ],
+  "partes": [
+   {
+    "cor": "rosa",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 3944,
+    "faces_antes": 3944
+   }
+  ]
+ },
+ "estrela": {
+  "arquivo": "estrela.glb",
+  "kb": 99.9,
+  "mm": [
+   12.0,
+   11.5,
+   5.0
+  ],
+  "partes": [
+   {
+    "cor": "amarelo",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 3508,
+    "faces_antes": 3508
+   }
+  ]
+ },
+ "nuvem": {
+  "arquivo": "nuvem.glb",
+  "kb": 170.1,
+  "mm": [
+   14.0,
+   7.65,
+   5.0
+  ],
+  "partes": [
+   {
+    "cor": "branco",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 6000,
+    "faces_antes": 6744
+   }
+  ]
+ },
+ "flor": {
+  "arquivo": "flor.glb",
+  "kb": 172.6,
+  "mm": [
+   13.0,
+   11.9,
+   5.48
+  ],
+  "partes": [
+   {
+    "cor": "branco",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 5806,
+    "faces_antes": 7544
+   },
+   {
+    "cor": "amarelo",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 252,
+    "faces_antes": 252
+   }
+  ]
+ },
+ "letra-b": {
+  "arquivo": "letra-b.glb",
+  "kb": 20.8,
+  "mm": [
+   7.0,
+   7.0,
+   7.48
+  ],
+  "partes": [
+   {
+    "cor": "branco",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 248,
+    "faces_antes": 248
+   },
+   {
+    "cor": "marinho",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 400,
+    "faces_antes": 400
+   }
+  ]
+ },
+ "pandeiro": {
+  "arquivo": "pandeiro.glb",
+  "kb": 117.6,
+  "mm": [
+   12.0,
+   12.0,
+   5.48
+  ],
+  "partes": [
+   {
+    "cor": "branco",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 992,
+    "faces_antes": 992
+   },
+   {
+    "cor": "rosa",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 1536,
+    "faces_antes": 1536
+   },
+   {
+    "cor": "dourado",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 1112,
+    "faces_antes": 1112
+   },
+   {
+    "cor": "amarelo",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 436,
+    "faces_antes": 436
+   }
+  ]
+ },
+ "mascara": {
+  "arquivo": "mascara.glb",
+  "kb": 306.4,
+  "mm": [
+   16.0,
+   7.2,
+   5.48
+  ],
+  "partes": [
+   {
+    "cor": "roxo",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 9114,
+    "faces_antes": 13040
+   },
+   {
+    "cor": "marinho",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 760,
+    "faces_antes": 760
+   },
+   {
+    "cor": "dourado",
+    "estanque": true,
+    "normais_para_fora": true,
+    "coerente": true,
+    "faces": 800,
+    "faces_antes": 900
+   }
+  ]
+ }
+}

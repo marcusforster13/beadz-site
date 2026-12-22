@@ -152,7 +152,7 @@ pre.code .k{color:#ffb549}pre.code .s{color:#a3d8e1}pre.code .n{color:#f7ada6}pr
 (()=>{
 const $=id=>document.getElementById(id);
 const EDS={'essenciais-v1':'Essenciais v1','carnaval-v1':'Carnaval v1'};
-let PECAS=[],cur=null,G=null,spinning=!matchMedia('(prefers-reduced-motion: reduce)').matches,layerT=-1;
+let PECAS=[],cur=null,spinning=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const q=new URLSearchParams(location.search);
 // Cartão com QR: ?p=smile&ed=essenciais-v1&n=0007&para=Ana&c=BZ-7K2QX9
 function mine(){
@@ -167,7 +167,7 @@ function mine(){
 function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function hl(code){
  return esc(code).split('\n').map(l=>{const i=l.indexOf('#');let a=l,c='';if(i>=0&&!/["']/.test(l.slice(0,i).replace(/"[^"]*"/g,''))){a=l.slice(0,i);c='<span class="c">'+l.slice(i)+'</span>'}
-  a=a.replace(/("[^"]*")/g,'<span class="s">$1</span>').replace(/\b(def|return|for|in|from|import|if)\b/g,'<span class="k">$1</span>').replace(/(?<![\w#])(-?\d+\.?\d*)(?![\w"])/g,'<span class="n">$1</span>');return a+c}).join('\n');
+  a=a.replace(/("[^"]*")/g,'<span class="s">$1</span>').replace(/\b(def|return|for|in|from|import|if)\b/g,'<span class="k">$1</span>').replace(/(^|[^\w#])(-?\d+\.?\d*)(?![\w"])/g,'$1<span class="n">$2</span>');return a+c}).join('\n');
 }
 const nf=(x,d=1)=>x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 function show(p){
@@ -177,65 +177,29 @@ function show(p){
   `<div><small>Parede mais fina</small><b>${nf(p.parede,2)} mm</b></div><div><small>Filamento</small><b>${nf(p.g,2)} g</b></div>`+
   `<div><small>Cabem numa placa</small><b>${p.placa} contas</b></div><div><small>Conferência</small><b>${p.ok?'Aprovada':'Revisar'}</b></div>`;
  $('pCode').innerHTML=hl(p.code||'');
- const po=$('poster');po.src='/modelos/img/'+p.k+'.png';po.alt='Modelo da conta '+p.n;if(!G)po.classList.remove('off');
- if(G)loadMesh(p.k);
+ const po=$('poster');po.src='/modelos/img/'+p.k+'.png';po.alt='Modelo da conta '+p.n;po.classList.remove('off');
+ loadMesh(p.k);
 }
-// --- 3D (three.js r128, estilo desenho com contorno azul-marinho, igual ao configurador)
-function lin(h){return new THREE.Color(h).convertSRGBToLinear()}
-function ramp(){const d=new Uint8Array([90,90,90,255,175,175,175,255,255,255,255,255]);const t=new THREE.DataTexture(d,3,1,THREE.RGBAFormat);t.minFilter=t.magFilter=THREE.NearestFilter;t.needsUpdate=true;return t}
-function b64(s,T){const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new T(u.buffer)}
-const CACHE={};
-async function loadMesh(k){
- const want=k;let j=CACHE[k];
- if(!j){try{j=CACHE[k]=await (await fetch('/modelos/'+k+'.json')).json()}catch(e){return}}
- if(cur.k!==want)return;
- const g=G.group;while(g.children.length){const o=g.children.pop();o.traverse(x=>{if(x.geometry)x.geometry.dispose()})}
- const s=1/Math.max(...j.mm),R=G.ramp;
- j.parts.forEach(pt=>{
-  const v=b64(pt.v,Int16Array),f=b64(pt.f,pt.u32?Uint32Array:Uint16Array),pos=new Float32Array(v.length);
-  for(let i=0;i<v.length;i++)pos[i]=v[i]*j.q*s;
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setIndex(new THREE.BufferAttribute(f,1));geo.computeVertexNormals();
-  const m=new THREE.Mesh(geo,new THREE.MeshToonMaterial({color:lin(pt.hex),gradientMap:R,clippingPlanes:[G.clip]}));
-  // contorno: mesma malha empurrada pela normal, só o lado de dentro, em azul-marinho
-  const n=geo.attributes.normal.array,op=new Float32Array(pos.length),w=.018;for(let i=0;i<pos.length;i++)op[i]=pos[i]+n[i]*w;
-  const og=new THREE.BufferGeometry();og.setAttribute('position',new THREE.BufferAttribute(op,3));og.setIndex(new THREE.BufferAttribute(f,1));
-  m.add(new THREE.Mesh(og,G.outline));g.add(m);
- });
- G.zmin=-j.mm[2]/2*s;G.zmax=j.mm[2]/2*s;G.clip.constant=10;$('poster').classList.add('off');
+// --- 3D: modelos GLB limpos (viewer3d.js), plástico com luz de estúdio
+let V=null,MM={};
+function loadMesh(k){
+ if(!V||!MM[k])return;const want=k;
+ V.carregar('/modelos/glb/'+k+'.glb',MM[k]).then(()=>{if(cur.k===want)$('poster').classList.add('off')}).catch(()=>{});
 }
+function semTresD(){$('stage').insertAdjacentHTML('beforeend','<div class="fall">Imagem do modelo. Em navegadores com 3D, a peça gira com o dedo.</div>');$('hint').hidden=true;$('layers').hidden=true;$('spin').hidden=true;$('layCap').hidden=true}
 function init3d(){
- const cv=$('cv');let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){r=null}
- if(!r||!r.getContext()){$('stage').insertAdjacentHTML('beforeend','<div class="fall">Imagem do modelo. Em navegadores com 3D, a peça gira com o dedo.</div>');$('hint').hidden=true;$('layers').hidden=true;$('spin').hidden=true;$('layCap').hidden=true;return}
- r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.outputEncoding=THREE.sRGBEncoding;r.localClippingEnabled=true;
- const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.05,20);cam.position.set(0,.55,2.6);cam.lookAt(0,0,0);
- const key=new THREE.DirectionalLight(0xffffff,.95);key.position.set(-2,4,5);scene.add(key);scene.add(new THREE.AmbientLight(0xffffff,.45));
- const pivot=new THREE.Group(),group=new THREE.Group();pivot.add(group);scene.add(pivot);
- const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),10); // corta tudo acima de z = constante (no espaço da peça)
- G={r,scene,cam,group,pivot,clip,ramp:ramp(),outline:new THREE.MeshBasicMaterial({color:lin('#1d2b4f'),side:THREE.BackSide,clippingPlanes:[clip]}),rot:0,vel:0,drag:false,vis:true};
- const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
- new ResizeObserver(resize).observe(cv);resize();
- new IntersectionObserver(es=>{G.vis=es[0].isIntersecting}).observe(cv);
- let lx=0;cv.addEventListener('pointerdown',e=>{G.drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId);$('hint').style.opacity=0});
- cv.addEventListener('pointermove',e=>{if(!G.drag)return;const dx=e.clientX-lx;lx=e.clientX;G.rot+=dx*.012;G.vel=dx*.012});
- const up=()=>{G.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
- const v=new THREE.Vector3();
- const tick=t=>{requestAnimationFrame(tick);if(!G.vis)return;
-  if(!G.drag){G.vel*=.95;G.rot+=G.vel+(spinning&&layerT<0?.006:0)}
-  if(layerT>=0){ // simulação da impressão: a peça deitada como na mesa, subindo camada por camada
-   layerT=Math.min(1,layerT+.004);group.rotation.set(-1.05,0,0);pivot.rotation.y=G.rot;
-   const mm=Math.max(...(CACHE[cur.k]||{mm:[12]}).mm),step=.12/mm,tot=Math.round((G.zmax-G.zmin)/step);
-   const k=Math.min(tot,Math.ceil(layerT*1.15*tot)),c=G.zmin+k*step;
-   pivot.updateMatrixWorld(true);const nrm=new THREE.Vector3(0,0,-1).transformDirection(group.matrixWorld),p=new THREE.Vector3(0,0,c+1e-4).applyMatrix4(group.matrixWorld);
-   G.clip.setFromNormalAndCoplanarPoint(nrm,p);
-   $('badge').textContent='Camada '+Math.max(1,k)+' de '+tot+' (0,12 mm cada)';
-   if(layerT>=1){layerT=-1;$('badge').textContent='Modelo 3D real';$('layers').disabled=false}
-  }else{group.rotation.set(0,0,0);pivot.rotation.y=G.rot;G.clip.normal.set(0,0,-1);G.clip.constant=10}
-  group.position.y=0;r.render(scene,cam)};
- requestAnimationFrame(tick);
+ const cv=$('cv');
+ try{V=BeadzViewer.criar(cv,{giro:spinning,aoTocar:()=>{$('hint').style.opacity=0}})}catch(e){V=null}
+ if(!V||!V.r.getContext()){V=null;semTresD();return}
+ const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(w&&h)V.tamanho(w,h)};
+ if(window.ResizeObserver)new ResizeObserver(resize).observe(cv);else addEventListener('resize',resize);resize();
+ let vis=true;if(window.IntersectionObserver)new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+ V.onCamada=(k,tot,fim)=>{$('badge').textContent=fim?'Modelo 3D real':'Camada '+k+' de '+tot+' (0,12 mm cada)';if(fim)$('layers').disabled=false};
+ const tick=()=>{requestAnimationFrame(tick);if(vis&&!document.hidden)V.quadro()};requestAnimationFrame(tick);
  if(cur)loadMesh(cur.k);
 }
-$('layers').onclick=()=>{if(!G)return;layerT=0;$('layers').disabled=true;$('hint').style.opacity=0};
-$('spin').onclick=()=>{spinning=!spinning;$('spin').textContent=spinning?'Pausar giro':'Girar sozinho'};
+$('layers').onclick=()=>{if(!V)return;V.camadas();$('layers').disabled=true;$('hint').style.opacity=0};
+$('spin').onclick=()=>{spinning=!spinning;if(V)V.giro=spinning;$('spin').textContent=spinning?'Pausar giro':'Girar sozinho'};
 if(!spinning)$('spin').textContent='Girar sozinho';
 mine();
 fetch('/modelos/pecas.json').then(r=>r.json()).then(L=>{PECAS=L;
@@ -243,7 +207,10 @@ fetch('/modelos/pecas.json').then(r=>r.json()).then(L=>{PECAS=L;
  $('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(PECAS.find(p=>p.k===b.dataset.k))};
  show(L.find(p=>p.k===q.get('p'))||L[0]);
 });
-const sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.onload=init3d;document.head.appendChild(sc);
+fetch('/modelos/glb/conferencia.json').then(r=>r.json()).then(c=>{for(const k in c)MM[k]=c[k].mm;if(cur)loadMesh(cur.k)}).catch(()=>{});
+// carrega o three.js e os complementos em ordem, só depois da página pronta
+const SCR=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','/vendor/three-r128/GLTFLoader.js','/vendor/three-r128/RoomEnvironment.js','/viewer3d.js'];
+(function prox(i){if(i>=SCR.length)return init3d();const sc=document.createElement('script');sc.src=SCR[i];sc.onload=()=>prox(i+1);sc.onerror=semTresD;document.head.appendChild(sc)})(0);
 })();
 </script>
 </body>
