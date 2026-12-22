@@ -83,7 +83,7 @@ nav{display:flex;align-items:center;gap:22px;padding:12px 0}
 input[type=text],input[type=number],input[type=email]{font-size:16px;min-height:46px;border:2px solid var(--line);border-radius:16px;padding:8px 14px;background:var(--bg);width:100%}
 input#word{font-family:Fredoka;font-weight:700;font-size:22px;letter-spacing:3px;text-transform:uppercase}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
+.nw{white-space:nowrap}.hint{font-size:14px;color:var(--soft);margin:6px 0 0}
 .fit{background:var(--plate);border-radius:20px;padding:14px 16px;margin:4px 0 16px}
 .fit b{font-family:Fredoka;font-size:22px;font-weight:700}
 .fit p{margin:2px 0}
@@ -368,7 +368,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
   <div class="steps">
     <div><div class="n">1</div><h3>Você monta</h3><p>Nome, contas especiais, cores e a medida do seu pulso. O preço aparece na hora.</p></div>
     <div><div class="n">2</div><h3>A gente calcula</h3><p>O número de contas sai certinho para o seu pulso, nem apertada, nem sobrando.</p></div>
-    <div><div class="n">3</div><h3>Imprime e envia</h3><p>Cada conta sai da impressora 3D sob encomenda e a pulseira é montada à mão.</p></div>
+    <div><div class="n">3</div><h3>Imprime e envia</h3><p>Cada conta sai da impressora 3D sob encomenda, em camadas finas de 0,12 mm, e a pulseira é montada e conferida à mão.</p></div>
   </div>
 </div></section>
 
@@ -930,7 +930,7 @@ function render(){
  const c=calc();
  if(S.order&&c.ok)S.order=syncOrder(S.order,S.word,S.charms,c.n);
  $('charmHint').textContent=S.charms.length>=8?'Máximo de 8 contas especiais por pulseira.':`Cada uma ocupa de ${Math.min(...ks.map(k=>CHARMS[k].mm))} a ${Math.max(...ks.map(k=>CHARMS[k].mm))} mm no fio e entra na conta do pulso.`;
- $('wordHint').textContent=`Cabem até ${c.maxL} letras com essas escolhas.`;
+ $('wordHint').textContent=c.maxL>=14?'Até 14 letras ou números.':`Cabem até ${c.maxL} letras com essas escolhas.`;
  const fitTxt=Math.abs(c.diff)<1?'Fica no tamanho certinho.':`Fica ${Math.abs(c.diff).toFixed(0)} mm mais ${c.diff>0?'folgada':'justa'} que a medida ideal, porque as contas são inteiras.`;
  const parts=[`${c.n} contas`];if(c.L)parts.push(`${c.L} letras`);if(S.charms.length)parts.push(`${S.charms.length} especia${S.charms.length>1?'is':'l'}`);if(c.cl)parts.push('fecho');
  $('fitBox').className='fit'+(c.ok?'':' bad');$('fitBox').innerHTML=c.ok
@@ -960,7 +960,7 @@ function renderCart(){
  $('shipBar').style.display=S.cart.length?'':'none';
  $('toStep2').disabled=!S.cart.length;$('toStep2').classList.toggle('go',!!S.cart.length);
  $('cartTotal2').textContent=brl(sub);
- $('items').innerHTML=S.cart.length?S.cart.map((it,i)=>`<div class="item"><div><b>${esc(it.title)}</b><br><small>${esc(it.desc)}</small><br>${brl(it.price)}</div><button data-i="${i}">Remover</button></div>`).join(''):'<p>Seu carrinho está vazio.</p>';
+ $('items').innerHTML=S.cart.length?S.cart.map((it,i)=>`<div class="item"><div><b>${esc(it.title)}</b><br><small>${esc(it.desc).replace(/(BZ-[0-9A-Z]{6})/g,'<span class="nw">$1</span>')}</small><br>${brl(it.price)}</div><button data-i="${i}">Remover</button></div>`).join(''):'<p>Seu carrinho está vazio.</p>';
  $('cartTotal').textContent=brl(S.cart.reduce((a,b)=>a+b.price,0));
 }
 

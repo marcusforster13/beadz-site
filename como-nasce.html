@@ -114,8 +114,8 @@ pre.code .k{color:#ffb549}pre.code .s{color:#a3d8e1}pre.code .n{color:#f7ada6}pr
   <li><h3>Código, com ajuda de IA</h3><p>Cada conta é um programa em Python. A gente escreve esse código junto com o Claude Code, uma ferramenta de inteligência artificial que programa. A gente descreve a peça, a IA propõe o código, e a gente confere, muda e decide até ela ficar do nosso jeito.</p></li>
   <li><h3>Conferência</h3><p>O próprio código mede a peça antes de imprimir: se o modelo está fechado, se o furo de 2 mm passa de um lado a outro, se as paredes aguentam e quantos gramas de filamento ela gasta.</p></li>
   <li><h3>Render</h3><p>A conta aparece em 3D no computador. As imagens da loja são esses renders, feitos no Blender, também a partir de código.</p></li>
-  <li><h3>Impressão</h3><p>Uma impressora 3D Bambu Lab imprime as contas camada por camada, em filamento PLA, várias de uma vez na mesma placa.</p></li>
-  <li><h3>À mão</h3><p>A gente separa, confere e monta a sua pulseira no tamanho do seu pulso, com o seu nome.</p></li>
+  <li><h3>Impressão</h3><p>Uma impressora 3D Bambu Lab imprime as contas em filamento PLA, várias de uma vez na mesma placa, em camadas finas de 0,12 mm: assim a superfície sai lisinha e os detalhes do rosto e das letras saem nítidos.</p></li>
+  <li><h3>À mão</h3><p>A gente separa as contas, olha uma por uma o acabamento e monta a sua pulseira no tamanho do seu pulso, com o seu nome.</p></li>
 </ol>
 
 <section class="ai" id="ia" aria-labelledby="iaT">
@@ -206,7 +206,7 @@ fetch('/modelos/pecas.json').then(r=>r.json()).then(L=>{PECAS=L;
  $('pick').innerHTML=L.map(p=>`<button type="button" data-k="${p.k}" aria-pressed="false">${p.n}</button>`).join('');
  $('pick').onclick=e=>{const b=e.target.closest('button');if(b)show(PECAS.find(p=>p.k===b.dataset.k))};
  show(L.find(p=>p.k===q.get('p'))||L[0]);
-});
+}).catch(()=>{$('pick').innerHTML='<p style="margin:0">A conexão falhou e as peças não carregaram. <a href="">Tentar de novo</a></p>'});
 fetch('/modelos/glb/conferencia.json').then(r=>r.json()).then(c=>{for(const k in c)MM[k]=c[k].mm;if(cur)loadMesh(cur.k)}).catch(()=>{});
 // carrega o three.js e os complementos em ordem, só depois da página pronta
 const SCR=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','/vendor/three-r128/GLTFLoader.js','/vendor/three-r128/RoomEnvironment.js','/viewer3d.js'];
