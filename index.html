@@ -214,6 +214,40 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 .seqbar .sw[aria-pressed=true]{outline:3px solid #ff5d8f;outline-offset:2px}
 .seqbar p{margin:0;color:var(--soft);font-size:14px}
 .pending{background:var(--butter);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px;margin-bottom:8px}
+/* ===== mais fácil e mais divertido ===== */
+.dice{position:absolute;right:24px;bottom:52px;display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 8px;border-radius:999px;border:2px solid #1d2b4f;background:#fff;color:#1d2b4f;font-weight:800;box-shadow:0 4px 0 #1d2b4f;cursor:pointer;z-index:3}
+.dice svg{width:30px;height:30px;transition:transform .5s}
+.dice.roll svg{animation:roll .6s ease-out}
+@keyframes roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(1.2)}100%{transform:rotate(360deg) scale(1)}}
+.dice:active{transform:translateY(2px);box-shadow:0 2px 0 #1d2b4f}
+.shrink{display:none}
+.ideas{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.ideas button{min-height:36px;padding:0 12px;border-radius:999px;border:2px dashed #8fcaf5;background:#fff;color:#1d2b4f;font-weight:700;font-size:14px;cursor:pointer}
+.ideas button[aria-pressed=true]{border-style:solid;border-color:#1d2b4f;background:#bfe3fa}
+.quizcta{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;max-width:560px;margin:4px 0 18px;padding:14px 18px;border-radius:20px;border:2px solid #1d2b4f;background:#ffe57a;box-shadow:0 5px 0 #1d2b4f;color:#1d2b4f;text-align:left;cursor:pointer;font-size:15px}
+.quizcta b{font-family:Fredoka;font-size:20px}
+.quizcta:active{transform:translateY(2px);box-shadow:0 3px 0 #1d2b4f}
+.qz h3{font-family:Fredoka;font-size:26px;margin:0 0 14px}
+.qopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.qopts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:18px;border:2px solid #1d2b4f;background:#fff;color:#1d2b4f;font-weight:800;cursor:pointer;min-height:110px;text-align:center}
+.qopts button:active{transform:scale(.96)}
+.qopts svg{width:56px;height:56px}
+.qopts .sw{display:flex;gap:3px}.qopts .sw i{width:18px;height:18px;border-radius:50%;border:2px solid #1d2b4f}
+.qres{text-align:center}.qres svg{width:100%;max-width:340px;height:auto}
+.qres .add{margin-top:10px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80}
+@media(max-width:900px){
+ .dice{right:12px;bottom:12px;min-height:42px;padding:0 12px 0 6px;font-size:14px}.dice svg{width:26px;height:26px}
+ .tags{right:150px}
+ /* editando: a pulseira fica presa no alto e o título some, para ver cada mudança */
+ body.editing .builder{align-items:start}
+ body.editing .stage{position:sticky;top:var(--hh,64px);z-index:6;min-height:0;height:min(42vh,340px);background:#bfe3fa;border-bottom:2px solid #1d2b4f;box-shadow:0 6px 12px rgba(29,43,79,.12)}
+ body.editing .stage .over,body.editing .stage .deco{opacity:0;pointer-events:none}
+ body.editing .stage .tags{bottom:10px}
+ body.editing .shrink{display:block;position:absolute;left:12px;top:10px;z-index:3;min-height:34px;padding:0 12px;border-radius:999px;border:2px solid #1d2b4f;background:#fff;color:#1d2b4f;font-weight:800;font-size:13px;cursor:pointer}
+ .stage .over,.stage .deco{transition:opacity .25s}
+}
+@media(prefers-reduced-motion:reduce){.dice.roll svg{animation:none}}
 /* ===== direção de arte: detalhes no estilo do logo ===== */
 .stage{background:radial-gradient(60% 55% at 50% 62%,#e6f5ff 0,rgba(230,245,255,0) 70%)}
 .over h1{color:#1f6fc4;text-shadow:0 .06em 0 #1d2b4f;letter-spacing:-.5px}
@@ -284,6 +318,8 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
       <div class="over"><p class="kick">Nova coleção</p><h1>Pulseiras que sorriem<svg class="smile" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#bfe3fa" stroke="#1d2b4f" stroke-width="3.5"/><ellipse cx="14.5" cy="16" rx="2.2" ry="3.2" fill="#1d2b4f"/><ellipse cx="25.5" cy="16" rx="2.2" ry="3.2" fill="#1d2b4f"/><path d="M12 23q8 8 16 0" fill="none" stroke="#1d2b4f" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="10" cy="23" rx="3" ry="1.8" fill="#ff8fb8"/><ellipse cx="30" cy="23" rx="3" ry="1.8" fill="#ff8fb8"/></svg></h1></div>
       <div class="tags" id="tags"></div>
       <div class="drag" id="dragHint">Arraste para girar</div>
+      <button class="dice" id="diceBtn" type="button" aria-label="Surpreenda-me: sortear uma pulseira"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="8" fill="#fff" stroke="#1d2b4f" stroke-width="3"/><circle cx="13" cy="13" r="3" fill="#ff8fb8"/><circle cx="27" cy="13" r="3" fill="#1d2b4f"/><circle cx="20" cy="20" r="3" fill="#1f6fc4"/><circle cx="13" cy="27" r="3" fill="#1d2b4f"/><circle cx="27" cy="27" r="3" fill="#ffd45c"/></svg><span>Surpreenda-me</span></button>
+      <button class="shrink" id="shrinkBtn" type="button" aria-label="Mostrar a pulseira grande">Ver grande</button>
     </div>
     <div class="panel">
       <div class="tabs" role="tablist" id="tabs">
@@ -294,9 +330,9 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
         <button role="tab" data-t="acab" aria-selected="false">Fecho</button>
       </div>
       <div class="tab" data-t="nome">
-        <div class="group"><label class="lbl" for="word">Nome, palavra ou número</label><input type="text" id="word" maxlength="14" value="BEADZ" autocomplete="off"><p class="hint" id="wordHint"></p></div>
+        <div class="group"><label class="lbl" for="word">Nome, palavra ou número</label><input type="text" id="word" maxlength="14" value="BEADZ" autocomplete="off"><p class="hint" id="wordHint"></p><div class="ideas" id="nameIdeas" aria-label="Ideias de nome"></div></div>
         <div class="row group">
-          <div><label class="lbl" for="wrist">Pulso (cm)</label><input type="number" id="wrist" min="11" max="24" step="0.5" value="16" inputmode="decimal"></div>
+          <div><label class="lbl" for="wrist">Pulso (cm)</label><input type="number" id="wrist" min="11" max="24" step="0.5" value="16" inputmode="decimal"><div class="ideas" id="wristQuick" aria-label="Medidas comuns"></div></div>
           <div><span class="lbl">Caimento</span><div class="chips" id="fits"></div></div>
         </div>
         <div class="group"><span class="lbl">Letras</span><div class="chips" id="lstyles"></div></div>
@@ -330,7 +366,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
       <div class="price"><div><small>Preço estimado</small><b class="big" id="total" aria-live="polite">R$ 0,00</b><small id="each"></small></div>
         <div><small>Quantidade</small><div class="stepper"><button id="minus" aria-label="Menos uma">−</button><b id="qty" style="font-size:22px">1</b><button id="plus" aria-label="Mais uma">+</button></div></div></div>
       <button class="add" id="add">Adicionar ao carrinho</button>
-      <div class="share"><button id="shareBtn" type="button">Compartilhar minha pulseira</button></div>
+      <div class="share"><button id="shareBtn" type="button">Compartilhar</button><button id="storyBtn" type="button">Salvar imagem</button></div>
       <p class="sample">Preços e medidas das peças são de exemplo, só para testar.</p>
     </div>
   </div>
@@ -346,6 +382,7 @@ footer .legal{font-size:13px;opacity:.9;margin:18px 0 0}
 
 <section id="colecoes"><div class="reveal wrap">
   <p class="kick">Escolha um ponto de partida</p><h2>Coleções</h2>
+  <button class="quizcta" id="quizBtn" type="button"><span>Não sabe por onde começar?</span><b>Descubra a pulseira com a sua cara</b></button>
   <div class="scroller" id="cats"></div>
 </div></section>
 
@@ -472,6 +509,11 @@ S(<span class="s">"smile"</span>, <span class="s">"Smile"</span>, <span class="n
   </div>
 </div></dialog>
 <div class="toast" id="toast" role="status"></div>
+<dialog id="quiz" aria-labelledby="quizTitle"><div class="dl qz">
+  <button class="close" id="closeQuiz" aria-label="Fechar teste">✕</button>
+  <p class="kick" id="quizStep">Pergunta 1 de 3</p><h3 id="quizTitle"></h3>
+  <div class="qopts" id="quizOpts"></div>
+</div></dialog>
 
 <script>
 {
@@ -792,7 +834,7 @@ function init3d(){
   G={focus:0,outlineSel:new THREE.MeshBasicMaterial({color:lin('#ff8fb8'),side:THREE.BackSide}),renderer,scene,cam,group,glints,rot:0,vel:0,drag:null,vis:true,shadow,ramp:toonRamp(),glintMap:glintTex(),outline:new THREE.MeshBasicMaterial({color:lin(INK),side:THREE.BackSide}),t0:performance.now()};
   const resize=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;
    // celular: o título ocupa o alto, então a pulseira desce e usa a parte de baixo da tela
-   const narrow=w/h<1.05,frac=narrow?.62:.8,elev=.36,margin=1.1,Rb=2.6+.55;
+   const narrow=w/h<1.05,frac=document.body.classList.contains('editing')?.92:narrow?.62:.8,elev=.36,margin=1.1,Rb=2.6+.55;
    const vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*cam.aspect);
    const halfH=Rb*Math.sin(elev)+.75;
    const dist=Math.max(Rb*margin/Math.tan(hf)+Rb*Math.cos(elev)*.5,halfH*margin/(Math.tan(vf)*frac));
@@ -944,6 +986,7 @@ function render(){
  $('add').disabled=!c.ok;$('mAdd').disabled=!c.ok;$('mTotal').textContent=brl(c.ok?c.total:0);
  if(has3d)build3d(c);else draw2d(c);
  renderSeq(c);
+ renderHelpers();
  remember();
  renderCart();
 }
@@ -964,6 +1007,97 @@ function renderCart(){
  $('cartTotal').textContent=brl(S.cart.reduce((a,b)=>a+b.price,0));
 }
 
+
+// ===== mais fácil e mais divertido =====
+const IDEAS=['LOVE','AMOR','BFF','MAMAE','SORTE','XOXO','FE','2027'];
+const WRISTS=[['Criança',13],['P',14.5],['M',16],['G',17.5]];
+function renderHelpers(){
+ $('nameIdeas').innerHTML=IDEAS.map(w=>`<button type="button" data-w="${w}" aria-pressed="${S.word===w}">${w}</button>`).join('');
+ $('wristQuick').innerHTML=WRISTS.map(([n,v])=>`<button type="button" data-v="${v}" aria-pressed="${S.wrist===v}">${n} · ${cm(v).replace(',0','')}</button>`).join('');
+}
+$('nameIdeas').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.word=clean(b.dataset.w).slice(0,calc().maxL||14);render()};
+$('wristQuick').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.wrist=+b.dataset.v;render()};
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(_){}};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+// sorteia uma pulseira que combina: paleta, formato e até 3 especiais de um mesmo tema
+$('diceBtn').onclick=()=>{
+ const d=$('diceBtn');d.classList.remove('roll');void d.offsetWidth;d.classList.add('roll');buzz(15);
+ const tema=pick(['fofos','ceu','bichinhos','natureza','frutas','praia','sorte']);
+ const ks=Object.keys(CHARMS).filter(k=>CHARMS[k].cat.split(' ').includes(tema));
+ const pals=Object.keys(PALS).filter(k=>!['alvinegro','rubronegro','alviverde','tricolor'].includes(k));
+ const shapes=['redonda','redonda','redonda','facetada','cubo','disco','coracao','estrela'];
+ const lst=LSTYLES.map(x=>x[0]);
+ for(let t=0;t<12;t++){
+  const n=1+Math.floor(Math.random()*3),ch=[];for(let i=0;i<n;i++)ch.push(pick(ks));
+  const cand={pal:pick(pals),shape:pick(shapes),lstyle:pick(lst),charms:ch};
+  if(calcFor(S.word,ch,S.wrist,S.fit,S.size,S.clasp,cand.shape).ok){Object.assign(S,cand,{order:null});sel=null;break}
+ }
+ render();toast(pick(['Que tal essa?','Ficou a sua cara!','Olha que fofa!','Mais uma? Toque de novo.']));
+};
+// no celular, ao mexer no painel a pulseira fica presa no alto da tela
+function setHH(){const h=document.querySelector('header');if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px')}
+setHH();addEventListener('resize',setHH);
+const panelEl=document.querySelector('.panel');
+// liga depois do toque (no click), e segura a rolagem para o painel não pular de lugar
+const startEdit=()=>{if(innerWidth>=900||document.body.classList.contains('editing'))return;
+ const t0=panelEl.getBoundingClientRect().top;document.body.classList.add('editing');
+ const t1=panelEl.getBoundingClientRect().top;if(Math.abs(t1-t0)>1)scrollBy(0,t1-t0)};
+panelEl.addEventListener('click',startEdit);
+panelEl.addEventListener('focusin',startEdit);
+$('shrinkBtn').onclick=()=>{document.body.classList.remove('editing');$('monte').scrollIntoView({behavior:'smooth'})};
+// confete nas cores da Beadz
+function confetti(host){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.createElement('canvas');c.className='confetti';(host||document.body).appendChild(c);
+ const W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,x=c.getContext('2d'),cols=['#ff8fb8','#ffd45c','#8fcaf5','#1f6fc4','#ffffff','#7ee0a8'];
+ const ps=Array.from({length:90},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.55,vx:(Math.random()-.5)*W*.018,vy:-H*(.012+Math.random()*.014),r:(4+Math.random()*5)*devicePixelRatio,c:pick(cols),a:Math.random()*6,s:Math.random()<.5}));
+ let f=0;(function tick(){x.clearRect(0,0,W,H);ps.forEach(p=>{p.vy+=H*.0006;p.x+=p.vx;p.y+=p.vy;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.strokeStyle='#1d2b4f';x.lineWidth=devicePixelRatio;
+  if(p.s){x.beginPath();x.arc(0,0,p.r,0,7);x.fill();x.stroke()}else{x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.strokeRect(-p.r,-p.r/2,p.r*2,p.r)}x.restore()});
+  if(++f<80)requestAnimationFrame(tick);else c.remove()})();
+}
+// imagem para stories: a pulseira, o nome e o endereço da loja
+function loadImg(src){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src})}
+async function storyImage(){
+ const W=1080,H=1920,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#e6f5ff');g.addColorStop(1,'#bfe3fa');x.fillStyle=g;x.fillRect(0,0,W,H);
+ try{await document.fonts.ready}catch(_){}
+ try{const lg=await loadImg('logo.svg');const lw=520,lh=lw*lg.height/lg.width;x.drawImage(lg,(W-lw)/2,150,lw,lh)}catch(_){}
+ x.fillStyle='#1d2b4f';x.textAlign='center';x.font='700 64px Fredoka, sans-serif';x.fillText('Minha pulseira',W/2,480);
+ let art=null;
+ if(has3d&&G){G.renderer.render(G.scene,G.cam);art=G.renderer.domElement}
+ else{const c=calc();const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="1200" height="1040">${ringSVG({word:c.ok?S.word:'',charms:c.ok?S.charms:[],n:c.ok?c.n:MIN_BEADS,d:c.d,cl:c.cl,pal:S.pal,shape:S.shape,lstyle:S.lstyle,order:c.ok?S.order:null,cx:300,cy:300,rx:250,ry:130})}</svg>`;
+  try{art=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg))}catch(_){}}
+ if(art){const aw=art.width||1200,ah=art.height||1040,sc=Math.min(1000/aw,900/ah);x.drawImage(art,(W-aw*sc)/2,560,aw*sc,ah*sc)}
+ x.font='800 44px Nunito, sans-serif';x.fillStyle='#1d2b4f';x.fillText('Monte a sua em beadz.com.br',W/2,1640);
+ x.font='700 34px Nunito, sans-serif';x.fillStyle='#3e4a68';x.fillText('Pulseiras de miçanga impressas em 3D',W/2,1700);
+ return new Promise(ok=>cv.toBlob(ok,'image/png'));
+}
+$('storyBtn').onclick=async()=>{const b=$('storyBtn');b.disabled=true;b.textContent='Gerando…';
+ try{const blob=await storyImage();const file=new File([blob],'minha-pulseira-beadz.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Minha pulseira Beadz'})}catch(_){}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Imagem salva. É só postar!')}}
+ catch(_){toast('Não consegui gerar a imagem agora.')}
+ b.disabled=false;b.textContent='Salvar imagem'};
+// teste: qual pulseira tem a sua cara
+const QUIZ=[
+ {q:'Qual é o seu lugar favorito?',o:[['Praia','concha',{ch:'concha',pal:'praia'}],['Céu estrelado','lua',{ch:'lua',pal:'noite'}],['Piquenique','morango',{ch:'morango',pal:'frutas'}],['Festa','apaixonado',{ch:'apaixonado',pal:'candy'}]]},
+ {q:'Escolha uma cor',o:[['Azul bebê',null,{pal:'baby'}],['Algodão doce',null,{pal:'lilas'}],['Pôr do sol',null,{pal:'sunset'}],['Arco-íris',null,{pal:'arco'}]]},
+ {q:'E um amuleto?',o:[['Gatinho','gatinho',{ch:'gatinho'}],['Borboleta','borboleta',{ch:'borboleta'}],['Trevo','trevo',{ch:'trevo'}],['Coração','coracao',{ch:'coracao'}]]}];
+let qi=0,qa={ch:[]};
+function quizStep(){
+ if(qi>=QUIZ.length){
+  const ch=qa.ch.filter(k=>CHARMS[k]),pal=PALS[qa.pal]?qa.pal:'baby';const c=calcFor(S.word,ch,S.wrist,S.fit,S.size,S.clasp,'redonda');
+  $('quizStep').textContent='Resultado';$('quizTitle').textContent='Essa é a sua cara!';
+  $('quizOpts').className='qres';
+  $('quizOpts').innerHTML=`<svg viewBox="0 0 600 420" role="img" aria-label="Pulseira sugerida">${ringSVG({word:S.word,charms:ch,n:c.ok?c.n:MIN_BEADS,d:c.d,cl:c.cl,pal,shape:'redonda',lstyle:S.lstyle,cx:300,cy:210,rx:240,ry:120})}</svg><p>${ch.map(k=>CHARMS[k].n).join(', ')} · ${PALS[pal][0]}</p><button class="add" id="quizUse">Montar essa pulseira</button>`;
+  $('quizUse').onclick=()=>{Object.assign(S,{charms:ch,pal,shape:'redonda',order:null});sel=null;$('quiz').close();render();$('monte').scrollIntoView({behavior:'smooth'});confetti();toast('Pronto! Agora é só ajustar o que quiser.')};
+  return}
+ const st=QUIZ[qi];$('quizOpts').className='qopts';$('quizStep').textContent=`Pergunta ${qi+1} de ${QUIZ.length}`;$('quizTitle').textContent=st.q;
+ $('quizOpts').innerHTML=st.o.map(([n,k,v],i)=>`<button type="button" data-i="${i}">${k&&CHARMS[k]?`<svg viewBox="-52 -52 104 104" aria-hidden="true">${charmArt(k)}</svg>`:v.pal&&PALS[v.pal]?`<span class="sw">${PALS[v.pal][1].slice(0,4).map(c=>`<i style="background:${c}"></i>`).join('')}</span>`:''}${n}</button>`).join('');
+}
+$('quizOpts').onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const v=QUIZ[qi].o[+b.dataset.i][2];if(v.ch)qa.ch.push(v.ch);if(v.pal)qa.pal=v.pal;buzz(10);qi++;quizStep()};
+$('quizBtn').onclick=()=>{qi=0;qa={ch:[]};quizStep();$('quiz').showModal()};
+$('closeQuiz').onclick=()=>$('quiz').close();
 // ===== montagem peça a peça =====
 const charmsFrom=o=>o.filter(t=>t.startsWith('x:')).map(t=>t.slice(2));
 function curTokens(c){return S.order||autoOrder(c.ok?S.word:'',c.ok?S.charms:[],c.ok?c.n:MIN_BEADS)}
@@ -1030,7 +1164,7 @@ $('plus').onclick=()=>{S.qty=Math.min(50,S.qty+1);render()};
 $('add').onclick=()=>{const c=calc();if(!c.ok)return;
  const sp=S.charms.length?' + '+S.charms.map(k=>CHARMS[k].n.toLowerCase()).join(', '):'';
  S.cart.push({title:`${S.qty}× pulseira ${S.word||'sem nome'}`,desc:`${S.order?'Ordem escolhida peça a peça · ':''}Pulso ${cm(c.w)} cm, ${FIT[S.fit].n.toLowerCase()} · ${c.n} contas ${c.d} mm${sp} · ${PALS[S.pal][0]} · ${S.fin} · Peça única ${pieceCode()}`,price:+c.total.toFixed(2)});
- render();$('cart').showModal()};
+ render();$('cart').showModal();confetti($('cart'));buzz(20)};
 $('cartBtn').onclick=()=>$('cart').showModal();
 $('mAdd').onclick=()=>$('add').click();
 new IntersectionObserver(es=>$('mbar').classList.toggle('on',es[0].isIntersecting),{threshold:.05}).observe($('monte'));
